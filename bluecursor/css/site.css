@@ -17,8 +17,8 @@
   --yellow: #ffd23f;
   --green: #3fc27a;
   --u: 4px;
-  --display: "Pixelify Sans", "Silkscreen", ui-monospace, monospace;
-  --label: "Silkscreen", "Pixelify Sans", ui-monospace, monospace;
+  --display: "Jersey 25", "Silkscreen", ui-monospace, monospace;
+  --label: "Silkscreen", ui-monospace, monospace;
   --body: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --gutter: clamp(16px, 4vw, 56px);
   --section: clamp(72px, 9vw, 136px);
@@ -76,8 +76,8 @@ canvas.px { image-rendering: pixelated; image-rendering: crisp-edges; display: b
 .eyebrow, .kicker { margin: 0; font-family: var(--label); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 10px; }
 .blink { width: 8px; height: 8px; background: var(--green); box-shadow: 0 0 0 2px var(--ink); animation: blink 1.2s steps(1) infinite; }
 @keyframes blink { 50% { background: var(--paper); } }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; }
-h1 { font-size: min(clamp(2.5rem, 1.2rem + 5.6vw, 6rem), 11.5svh); line-height: .92; letter-spacing: -.01em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; }
+h1 { font-size: min(clamp(3.2rem, 1.4rem + 7.4vw, 8.5rem), 15svh); line-height: .8; letter-spacing: 0; text-wrap: balance; }
 .blue { color: var(--blue); }
 .lede { margin: 0; max-width: 58ch; color: var(--ink-soft); font-size: clamp(.9rem, .82rem + .3vw, 1.05rem); text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 14px clamp(18px, 3vw, 40px); margin-top: clamp(2px, 1svh, 10px); }
@@ -114,8 +114,8 @@ h1 { font-size: min(clamp(2.5rem, 1.2rem + 5.6vw, 6rem), 11.5svh); line-height: 
 /* ---------- sections ---------- */
 .block { padding-block: var(--section); }
 .block-head { display: grid; gap: 12px; justify-items: start; margin-bottom: clamp(32px, 4vw, 56px); }
-h2 { font-size: clamp(2rem, 1.3rem + 3vw, 4rem); line-height: .98; text-wrap: balance; }
-h3 { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.6rem); line-height: 1.05; }
+h2 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5.25rem); line-height: .86; text-wrap: balance; }
+h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 .kicker { color: var(--blue); }
 .block-lede { margin: 0; max-width: 56ch; color: var(--ink-soft); }
 
@@ -125,7 +125,7 @@ h3 { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.6rem); line-height: 1.05; }
 .beast .stage { height: 132px; display: grid; place-items: end center; background: var(--paper); box-shadow: inset 0 -4px 0 0 var(--paper-2); position: relative; overflow: hidden; padding-bottom: 12px; }
 .beast .mon { transition: transform .12s steps(2); }
 .beast:hover .mon { transform: translateY(-4px); }
-.beast .name { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1; }
+.beast .name { font-family: var(--display); font-weight: 400; font-size: 1.9rem; line-height: .9; }
 .beast .desc { margin: 0; color: var(--ink-soft); font-size: 13.5px; line-height: 1.5; }
 .beast .weak { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--ink); }
 .beast .weak b { display: block; font-family: var(--label); font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); font-weight: 400; margin-bottom: 2px; }
@@ -180,7 +180,7 @@ h3 { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.6rem); line-height: 1.05; }
 .cta { display: grid; justify-items: center; text-align: center; gap: 16px; padding-block: calc(var(--section) * 1.1); }
 .duo { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 8px; }
 .duo canvas:nth-child(2) { margin-bottom: 70px; }
-.cta h2 { font-size: clamp(3rem, 1.6rem + 6vw, 7rem); }
+.cta h2 { font-size: clamp(4rem, 2rem + 9vw, 10rem); }
 .cta-lede { margin: 0; max-width: 48ch; color: var(--ink-soft); }
 .mail { margin: 0; font-size: 13px; color: var(--mute); }
 .mail a { color: var(--ink); }
@@ -201,7 +201,7 @@ h3 { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.6rem); line-height: 1.05; }
 @media (max-width: 760px) {
   :root { --bar-h: 52px; }
   .bar nav a:not(.nav-cta) { display: none; }
-  h1 { font-size: min(9.2vw, 3rem); }
+  h1 { font-size: min(14.5vw, 4.4rem); }
   .lede { font-size: .86rem; }
   .scene { height: clamp(210px, 33svh, 300px); }
   .hero-actions { flex-direction: column; align-items: center; }
