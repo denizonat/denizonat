@@ -24,7 +24,7 @@
     <a href="#bestiary">What we fix</a>
     <a href="#inventory">What we do</a>
     <a href="#levels">How it works</a>
-    <a class="nav-cta" href="#contact">Start</a>
+    <a class="nav-cta" href="#contact" data-newgame>Start</a>
   </nav>
 </header>
 
@@ -36,7 +36,7 @@
       <h1 id="hero-h">You keep walking.<br><span class="blue">We clear the path.</span></h1>
       <p class="lede">Blue Cursor is the product design partner that walks right next to you and deals with bad UX, ugly UI and scary spacing before they ever reach you.</p>
       <div class="hero-actions">
-        <a class="btn btn-blue" href="#contact">Start a project</a>
+        <a class="btn btn-blue" href="#contact" data-newgame>Start a project</a>
       </div>
     </div>
     <div class="scene" id="scene" role="img" aria-label="A pixel art scene. A small character labelled YOU walks calmly to the right. Next to them walks Blue Cursor, a blue cursor with legs, who kicks, clicks and deletes monsters labelled Bad UX, Ugly UI, Scary Spacing and more before they reach YOU."></div>
@@ -57,7 +57,7 @@
   <!-- ===== BESTIARY ===== -->
   <section class="block wrap" id="bestiary" aria-labelledby="bestiary-h">
     <header class="block-head reveal">
-      <p class="kicker">World 1 · Bestiary</p>
+      <p class="kicker type">World 1 · Bestiary</p>
       <h2 id="bestiary-h">Problems we take care of</h2>
       <p class="block-lede">Every product meets these on the road. You do not have to fight them. Click one and see what happens.</p>
     </header>
@@ -67,7 +67,7 @@
   <!-- ===== INVENTORY ===== -->
   <section class="block wrap" id="inventory" aria-labelledby="inventory-h">
     <header class="block-head reveal">
-      <p class="kicker">Inventory</p>
+      <p class="kicker type">Inventory</p>
       <h2 id="inventory-h">What we bring along</h2>
     </header>
     <div class="items">
@@ -101,7 +101,7 @@
   <!-- ===== LEVELS ===== -->
   <section class="block wrap" id="levels" aria-labelledby="levels-h">
     <header class="block-head reveal">
-      <p class="kicker">World map</p>
+      <p class="kicker type">World map</p>
       <h2 id="levels-h">Three levels. No boss fights.</h2>
     </header>
     <div class="map" id="map">
@@ -136,14 +136,98 @@
       <canvas class="px" data-sprite="heart" data-anim="idle" data-fps="2" data-scale="3"></canvas>
       <canvas class="px" data-sprite="cursor" data-anim="cheer" data-fps="3" data-scale="4"></canvas>
     </div>
-    <p class="kicker reveal">Ready, player one?</p>
-    <h2 class="reveal" id="contact-h">Press start.</h2>
+    <p class="kicker type reveal">Ready, player one?</p>
+    <h2 class="reveal coin-op" id="contact-h">Press start.</h2>
     <p class="cta-lede reveal">Tell us what you are building and what keeps getting in the way. We reply with a plan, a timeline and a price.</p>
     <!-- PLACEHOLDER email: replace hello@bluecursor.agency with the real address (here and in js/site.js) -->
-    <a class="btn btn-blue btn-big reveal" id="start" href="mailto:hello@bluecursor.agency?subject=New%20project%20for%20Blue%20Cursor">Start a project</a>
+    <a class="btn btn-blue btn-big reveal" id="start" data-newgame href="mailto:hello@bluecursor.agency?subject=New%20project%20for%20Blue%20Cursor">Start a project</a>
     <p class="mail reveal">or write to <a href="mailto:hello@bluecursor.agency">hello@bluecursor.agency</a></p>
   </section>
 </main>
+
+<!-- ===== NEW GAME: the project form ===== -->
+<dialog class="ng" id="newgame" aria-labelledby="ng-title">
+  <form class="ng-form" id="ng-form" novalidate autocomplete="on">
+    <header class="ng-bar">
+      <p class="ng-tab"><canvas class="px" data-sprite="logo" data-scale="1" aria-hidden="true"></canvas>Blue Cursor · New game</p>
+      <button class="ng-x" type="button" data-close aria-label="Close the form">Esc <span aria-hidden="true">x</span></button>
+    </header>
+    <div class="ng-body">
+      <div class="ng-coach">
+        <canvas class="px" id="ng-face" data-sprite="cursor" data-anim="idle" data-fps="2" data-scale="2" aria-hidden="true"></canvas>
+        <p class="ng-say" id="ng-say" aria-hidden="true">Player one! Tell me about the quest.</p>
+      </div>
+      <h2 id="ng-title">New game</h2>
+      <p class="ng-lede">Four quick questions. We reply by email with a plan, a timeline and a price.</p>
+
+      <div class="ng-field" data-say="Who are we walking with?">
+        <label for="ng-company"><span class="ng-n">1</span> Player name</label>
+        <input id="ng-company" name="company" type="text" autocomplete="organization" placeholder="Your company or product" required maxlength="80">
+        <p class="ng-err" id="ng-company-err" hidden>We need a name for the save file.</p>
+      </div>
+
+      <div class="ng-field" data-say="Where do I send the plan?">
+        <label for="ng-email"><span class="ng-n">2</span> Email</label>
+        <input id="ng-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="120" inputmode="email" spellcheck="false">
+        <p class="ng-err" id="ng-email-err" hidden>That does not look like an email. We reply there, so it has to work.</p>
+      </div>
+
+      <fieldset class="ng-field" data-say="Pick everything that hurts.">
+        <legend><span class="ng-n">3</span> Choose your quests <small>pick any</small></legend>
+        <div class="ng-chips">
+          <label class="chip"><input type="checkbox" name="needs" value="Onboarding flow"><span>Onboarding flow</span></label>
+          <label class="chip"><input type="checkbox" name="needs" value="Product UI"><span>Product UI</span></label>
+          <label class="chip"><input type="checkbox" name="needs" value="Design system"><span>Design system</span></label>
+          <label class="chip"><input type="checkbox" name="needs" value="Prototype"><span>Prototype</span></label>
+          <label class="chip"><input type="checkbox" name="needs" value="Website"><span>Website</span></label>
+          <label class="chip"><input type="checkbox" name="needs" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+        <p class="ng-err" id="ng-needs-err" hidden>Pick at least one quest. "Not sure yet" counts.</p>
+      </fieldset>
+
+      <!-- PLACEHOLDER budget ranges: edit the four values and labels to match how you price -->
+      <fieldset class="ng-field" data-say="No wrong answer. It helps me scope.">
+        <legend><span class="ng-n">4</span> Coins <small>budget, in USD</small></legend>
+        <div class="ng-coins">
+          <label class="coinopt"><input type="radio" name="budget" value="Under $5k"><span><i class="coins" data-n="1"></i>Under $5k</span></label>
+          <label class="coinopt"><input type="radio" name="budget" value="$5k to $10k"><span><i class="coins" data-n="2"></i>$5k to $10k</span></label>
+          <label class="coinopt"><input type="radio" name="budget" value="$10k to $25k"><span><i class="coins" data-n="3"></i>$10k to $25k</span></label>
+          <label class="coinopt"><input type="radio" name="budget" value="$25k and up"><span><i class="coins" data-n="4"></i>$25k and up</span></label>
+          <label class="coinopt"><input type="radio" name="budget" value="Not sure yet"><span><i class="coins" data-n="0"></i>Not sure yet</span></label>
+        </div>
+        <p class="ng-err" id="ng-budget-err" hidden>Pick a range. "Not sure yet" is a fine answer.</p>
+      </fieldset>
+
+      <div class="ng-field" data-say="Describe the boss. I'll bring the right shoes.">
+        <label for="ng-boss"><span class="ng-n">+</span> The boss you are fighting <small>optional</small></label>
+        <textarea id="ng-boss" name="boss" rows="2" maxlength="600" placeholder="What keeps getting in the way?"></textarea>
+      </div>
+    </div>
+    <footer class="ng-foot">
+      <p class="ng-status" id="ng-status" role="status"></p>
+      <button class="btn btn-blue" type="submit">Press start</button>
+    </footer>
+  </form>
+
+  <div class="ng-done" id="ng-done" hidden>
+    <header class="ng-bar">
+      <p class="ng-tab">Blue Cursor · Save file</p>
+      <button class="ng-x" type="button" data-close aria-label="Close">Esc <span aria-hidden="true">x</span></button>
+    </header>
+    <div class="ng-body ng-center">
+      <canvas class="px" id="ng-cheer" data-sprite="cursor" data-anim="cheer" data-fps="5" data-scale="3" aria-hidden="true"></canvas>
+      <h2 id="ng-done-title" tabindex="-1">Quest ready.</h2>
+      <p class="ng-lede" id="ng-done-lede">One step left: send this save file to us and we take it from there.</p>
+      <pre class="ng-save" id="ng-save"></pre>
+      <div class="ng-actions">
+        <a class="btn btn-blue" id="ng-mail" href="mailto:hello@bluecursor.agency">Open my email app</a>
+        <button class="btn btn-ink" type="button" id="ng-copy">Copy save file</button>
+      </div>
+      <p class="ng-addr">Send it to <b id="ng-addr">hello@bluecursor.agency</b></p>
+      <button class="ng-back" type="button" data-close>&lt; Back to the road</button>
+    </div>
+  </div>
+</dialog>
 
 <footer class="foot wrap">
   <a class="brand" href="#top"><canvas class="px" data-sprite="logo" data-scale="2" aria-hidden="true"></canvas><span>Blue Cursor</span></a>
