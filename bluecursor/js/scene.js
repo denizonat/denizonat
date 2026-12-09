@@ -100,6 +100,7 @@
     this.you = { sip: 0, nextSip: 7 };
     this.resize();
     root.addEventListener('resize', function () { self.resize(); });
+    if ('ResizeObserver' in root) new ResizeObserver(function () { self.resize(); }).observe(el);
     this.canvas.addEventListener('pointerdown', function (e) { self.pointer(e); });
     this.canvas.addEventListener('pointermove', function (e) { var p = self.toLocal(e); self.canvas.style.cursor = self.enemyAt(p.x, p.y) ? 'pointer' : ''; });
     this.visible = true; this.running = false;
@@ -110,7 +111,8 @@
   var P = Scene.prototype;
   P.resize = function () {
     var r = this.el.getBoundingClientRect(), cssW = Math.max(200, r.width), cssH = Math.max(120, r.height);
-    var s = Math.max(2, Math.min(Math.floor(cssH / 92), Math.max(2, Math.round(cssW / 380))));
+    if (cssW === this.cssW && cssH === this.cssH) return; this.cssW = cssW; this.cssH = cssH;
+    var s = Math.max(2, Math.min(Math.floor(cssH / 80), Math.max(2, Math.round(cssW / 380))));
     this.scale = s; this.W = Math.ceil(cssW / s); this.H = Math.floor(cssH / s);
     this.canvas.width = this.W; this.canvas.height = this.H;
     this.canvas.style.width = (this.W * s) + 'px'; this.canvas.style.height = (this.H * s) + 'px';
@@ -163,6 +165,7 @@
     this.fixed++;
     if (Math.random() < .45 || e.mine) this.say('bc', pick(QUIPS));
     this.words.push({ str: '+1', x: this.bc.x + 6, y: this.ground - sprite('cursor').h - 22, vy: -14, life: .9, color: PAL.b || '#2a5bff', font: 'small' });
+    if (this.fixed % 10 === 0) { this.bc.cheer = .9; this.say('you', 'smooth road.'); this.fx.push({ sprite: 'heart', anim: 'idle', x: this.youX + 14, y: this.ground - 50, t: 0, fps: 4, center: true, loops: 3, vy: -7 }); }
     if (this.opts.onFix) this.opts.onFix(this.fixed, e);
   };
 
@@ -184,7 +187,7 @@
     if (you.whistle > 0) { you.noteIn -= dt; if (you.noteIn <= 0) { you.noteIn = .55; var ym = (sprite('you').meta || {}).mouth || [13, 13], yb = box('you'); this.fx.push({ sprite: 'note', anim: 'idle', x: this.youX - yb.ax + ym[0] + 5, y: this.ground - sprite('you').h + ym[1] - 4, t: 0, fps: 4, center: true, loops: 3, vy: -9, vx: 5 }); } }
     this.youTalk -= dt; if (this.youTalk <= 0 && you.whistle <= 0 && you.sip <= 0) { this.say('you', pick(YOU_LINES)); this.youTalk = 9 + Math.random() * 7; }
     /* BLUE CURSOR */
-    bc.t += dt;
+    bc.t += dt; bc.cheer = Math.max(0, (bc.cheer || 0) - (bc.state === 'return' ? dt : 0));
     var live = this.enemies.filter(alive).sort(function (a, b) { return (b.priority ? 1 : 0) - (a.priority ? 1 : 0) || a.x - b.x; });
     if (bc.state === 'escort' || bc.state === 'return') {
       var want = live[0];
@@ -324,6 +327,7 @@
     /* BLUE CURSOR */
     var bc = this.bc, cs = sprite('cursor'), cb = box('cursor'), anim = 'walk', fi = Math.floor(t * 6), cf;
     if (bc.state === 'dash') fi = Math.floor(t * 14);
+    else if (bc.state === 'return' && bc.cheer > 0) { anim = 'cheer'; fi = Math.floor(t * 6); }
     else if (bc.state === 'return') { anim = 'idle'; fi = Math.floor(t * 2); }
     else if (bc.state === 'kick') { anim = 'kick'; fi = bc.t < .09 ? 0 : bc.t < .26 ? 1 : bc.t < .36 ? 2 : 3; }
     else if (bc.state === 'click') { anim = 'click'; fi = bc.t < .12 ? 0 : bc.t < .36 ? 1 : 2; }
@@ -341,9 +345,9 @@
     this.bubbles.forEach(function (b) { if (b.life > 2.1) return; if (b.who === 'you') self.bubble(b.str, self.youX + 2, youTop - 5); else self.bubble(b.str, bcTagX, bcTop - 5); });
     /* HUD */
     k.setTransform(1, 0, 0, 1, 0, 0);
-    var n = ('000' + this.fixed).slice(-4);
-    this.text('small', 'PROBLEMS FIXED', 6, 6, PAL.g || '#8f8a7f'); this.text('small', n, 6, 14, PAL.b || '#2a5bff');
-    this.text('small', 'YOUR EFFORT', W - 6, 6, PAL.g || '#8f8a7f', 'right'); this.text('small', '0', W - 6, 14, PAL.k || '#16151f', 'right');
+    var n = ('000' + this.fixed).slice(-4), hy = g + 9, lw = this.text('small', W < 230 ? 'FIXED' : 'PROBLEMS FIXED', 5, hy, PAL.g || '#8f8a7f');
+    this.text('small', n, 5 + lw + 4, hy, PAL.b || '#2a5bff');
+    var rw = this.text('small', '0', W - 5, hy, PAL.k || '#16151f', 'right'); this.text('small', 'YOUR EFFORT', W - 5 - rw - 4, hy, PAL.g || '#8f8a7f', 'right');
   };
 
   root.BCScene = Scene;
