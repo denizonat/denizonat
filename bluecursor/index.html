@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blue Cursor</title>
+<meta name="description" content="Blue Cursor is a product design studio that walks next to your team. You keep walking, we clear the path: onboarding flows, product UI, design systems and prototypes.">
+<meta name="theme-color" content="#f3f1ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2316151f' d='M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2H7v1h1v2h1v2H6v-2H5v-2H4v1H3v1H2v1H0z'/%3E%3Cpath fill='%232a5bff' d='M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v1h1v2h1v1H7v-1H6v-2H5v-2H4v1H3v1H2v1H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="Blue Cursor, back to top">
+    <canvas class="px" data-sprite="logo" data-scale="2" aria-hidden="true"></canvas>
+    <span>Blue Cursor</span>
+  </a>
+  <nav aria-label="Site">
+    <a href="#bestiary">What we fix</a>
+    <a href="#inventory">What we do</a>
+    <a href="#levels">How it works</a>
+    <a href="#player2">Player 2</a>
+    <a class="nav-cta" href="#contact">Start</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero-copy wrap">
+      <p class="eyebrow"><span class="blink" aria-hidden="true"></span>Player 2 has joined your team</p>
+      <h1 id="hero-h">You keep walking.<br><span class="blue">We clear the path.</span></h1>
+      <p class="lede">Blue Cursor is the product design partner that walks right next to you and deals with bad UX, ugly UI and scary spacing before they ever reach you.</p>
+      <div class="hero-actions">
+        <a class="btn btn-blue" href="#contact">Start a project</a>
+        <form class="throw" id="throw" autocomplete="off">
+          <label for="problem">Got a design problem? Type it. We'll kick it.</label>
+          <div class="throw-row">
+            <input id="problem" name="problem" type="text" maxlength="18" placeholder="our checkout flow" enterkeyhint="send" spellcheck="false">
+            <button class="btn btn-ink" type="submit">Throw it <span aria-hidden="true">&gt;</span></button>
+          </div>
+          <p class="throw-note" id="throw-note" aria-live="polite">Or click any monster. Or do nothing. That is the point.</p>
+        </form>
+      </div>
+    </div>
+    <div class="scene" id="scene" role="img" aria-label="A pixel art scene. A small character labelled YOU walks calmly to the right. Next to them walks Blue Cursor, a blue cursor with legs, who kicks, clicks and deletes monsters labelled Bad UX, Ugly UI, Scary Spacing and more before they reach YOU."></div>
+    <p class="sr-only" id="score" aria-live="polite"></p>
+  </section>
+
+  <!-- ===== BESTIARY ===== -->
+  <section class="block wrap" id="bestiary" aria-labelledby="bestiary-h">
+    <header class="block-head reveal">
+      <p class="kicker">World 1 · Bestiary</p>
+      <h2 id="bestiary-h">Problems we take care of</h2>
+      <p class="block-lede">Every product meets these on the road. You do not have to fight them. Click one and see what happens.</p>
+    </header>
+    <div class="beasts" id="beasts"></div>
+  </section>
+
+  <!-- ===== INVENTORY ===== -->
+  <section class="block wrap" id="inventory" aria-labelledby="inventory-h">
+    <header class="block-head reveal">
+      <p class="kicker">Inventory</p>
+      <h2 id="inventory-h">What we bring along</h2>
+    </header>
+    <div class="items">
+      <article class="item reveal">
+        <div class="slot"><canvas class="px" data-sprite="item_onboarding" data-scale="3" aria-hidden="true"></canvas></div>
+        <h3>Onboarding flows</h3>
+        <p>The first five minutes of your product, mapped and designed screen by screen.</p>
+        <p class="stat">+ fewer lost signups</p>
+      </article>
+      <article class="item reveal">
+        <div class="slot"><canvas class="px" data-sprite="item_ui" data-scale="3" aria-hidden="true"></canvas></div>
+        <h3>Product UI</h3>
+        <p>Dashboards, settings, billing. The everyday screens where products are won.</p>
+        <p class="stat">+ clarity on every screen</p>
+      </article>
+      <article class="item reveal">
+        <div class="slot"><canvas class="px" data-sprite="item_system" data-scale="3" aria-hidden="true"></canvas></div>
+        <h3>Design systems</h3>
+        <p>Tokens, components and rules, so designers and developers ship the same thing.</p>
+        <p class="stat">+ one look, every feature</p>
+      </article>
+      <article class="item reveal">
+        <div class="slot"><canvas class="px" data-sprite="item_prototype" data-scale="3" aria-hidden="true"></canvas></div>
+        <h3>Prototypes</h3>
+        <p>Clickable in days. Test the idea with real users before anyone writes code.</p>
+        <p class="stat">+ answers before the sprint</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== LEVELS ===== -->
+  <section class="block wrap" id="levels" aria-labelledby="levels-h">
+    <header class="block-head reveal">
+      <p class="kicker">World map</p>
+      <h2 id="levels-h">Three levels. No boss fights.</h2>
+    </header>
+    <div class="map" id="map">
+      <div class="path" aria-hidden="true"><canvas class="px walker" id="walker" data-sprite="cursor" data-anim="walk" data-fps="9" data-scale="2"></canvas></div>
+      <ol class="stops">
+        <li class="stop reveal">
+          <div class="pin"><canvas class="px" data-sprite="step_talk" data-scale="3" aria-hidden="true"></canvas></div>
+          <p class="lvl">Level 1</p>
+          <h3>Talk</h3>
+          <p>One call to understand the product, the users and the deadline.</p>
+        </li>
+        <li class="stop reveal">
+          <div class="pin"><canvas class="px" data-sprite="step_design" data-scale="3" aria-hidden="true"></canvas></div>
+          <p class="lvl">Level 2</p>
+          <h3>Design</h3>
+          <p>Weekly rounds. You review real screens, not slide decks.</p>
+        </li>
+        <li class="stop reveal">
+          <div class="pin"><canvas class="px" data-sprite="step_ship" data-anim="idle" data-fps="6" data-scale="3" aria-hidden="true"></canvas></div>
+          <p class="lvl">Level 3</p>
+          <h3>Ship</h3>
+          <p>Clean handoff with specs, and we stay close while it goes live.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== PLAYER 2 ===== -->
+  <section class="block wrap" id="player2" aria-labelledby="player2-h">
+    <div class="card reveal">
+      <div class="portrait" aria-hidden="true">
+        <canvas class="px" data-sprite="cursor" data-anim="idle" data-fps="2" data-scale="5"></canvas>
+      </div>
+      <div class="sheet">
+        <p class="kicker">Character select</p>
+        <h2 id="player2-h">Player 2: Blue Cursor</h2>
+        <dl class="stats">
+          <div><dt>Class</dt><dd>Product design studio</dd></div>
+          <div><dt>Home base</dt><dd>Antalya, Turkey</dd></div>
+          <div><dt>Played by</dt><dd>Deniz Onat</dd></div>
+          <div><dt>Special move</dt><dd>Kicking problems off your road</dd></div>
+        </dl>
+        <p class="bio">Blue Cursor is run by Deniz Onat, a product designer based in Antalya. You talk to the person who designs, from the first onboarding screen to the full design system.</p>
+        <p class="links"><a href="https://denizonat.com" target="_blank" rel="noopener">Portfolio</a><a href="https://dribbble.com/denizonat" target="_blank" rel="noopener">Dribbble</a><a href="https://github.com/denizonat" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="block wrap cta" id="contact" aria-labelledby="contact-h">
+    <div class="duo reveal" aria-hidden="true">
+      <canvas class="px" data-sprite="you" data-anim="sip" data-fps="2" data-scale="4"></canvas>
+      <canvas class="px" data-sprite="heart" data-anim="idle" data-fps="2" data-scale="3"></canvas>
+      <canvas class="px" data-sprite="cursor" data-anim="cheer" data-fps="3" data-scale="4"></canvas>
+    </div>
+    <p class="kicker reveal">Ready, player one?</p>
+    <h2 class="reveal" id="contact-h">Press start.</h2>
+    <p class="cta-lede reveal">Tell us what you are building and what keeps getting in the way. We reply with a plan, a timeline and a price.</p>
+    <!-- PLACEHOLDER email: replace hello@bluecursor.agency with the real address (here and in js/site.js) -->
+    <a class="btn btn-blue btn-big reveal" id="start" href="mailto:hello@bluecursor.agency?subject=New%20project%20for%20Blue%20Cursor">Start a project</a>
+    <p class="mail reveal">or write to <a href="mailto:hello@bluecursor.agency">hello@bluecursor.agency</a></p>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <a class="brand" href="#top"><canvas class="px" data-sprite="logo" data-scale="2" aria-hidden="true"></canvas><span>Blue Cursor</span></a>
+  <p>Problems fixed on this visit: <b id="foot-score">0</b>. Your effort: <b>0</b>.</p>
+  <p>© 2026 Blue Cursor · Antalya</p>
+</footer>
+
+<script src="js/sprites.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
