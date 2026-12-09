@@ -42,7 +42,7 @@
     var el = document.createElement('button'); el.type = 'button'; el.className = 'beast reveal'; el.setAttribute('aria-label', b.name + '. ' + b.desc + ' Weakness: ' + b.weak + ' Press to let Blue Cursor handle it.');
     var dots = ''; for (var i = 1; i <= 5; i++) dots += '<i' + (i <= b.danger ? ' class="on"' : '') + '></i>';
     el.innerHTML = '<span class="danger" title="Danger ' + b.danger + ' of 5" aria-hidden="true">' + dots + '</span>' +
-      '<span class="stage"><canvas class="px mon" data-sprite="' + b.id + '" data-anim="move" data-fps="6" data-scale="3" data-flip="" aria-hidden="true"></canvas><span class="stamp" aria-hidden="true">Handled</span></span>' +
+      '<span class="stage"><canvas class="px mon" data-sprite="' + b.id + '" data-anim="move" data-fps="6" data-scale="' + (matchMedia('(max-width: 760px)').matches ? 2 : 3) + '" data-flip="" aria-hidden="true"></canvas><span class="stamp" aria-hidden="true">Handled</span></span>' +
       '<span class="name">' + b.name + '</span><p class="desc">' + b.desc + '</p><p class="weak"><b>Weakness</b>' + b.weak + '</p>';
     var mon = el.querySelector('.mon'); mon.removeAttribute('data-flip');
     el.addEventListener('pointerenter', function () { if (!el.classList.contains('kicked')) mon.dataset.anim = 'hit'; });

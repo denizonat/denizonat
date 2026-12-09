@@ -206,7 +206,15 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
   .hero-actions { flex-direction: column; align-items: center; }
   .throw { justify-items: center; text-align: center; }
   .throw input { width: min(56vw, 230px); }
-  .beast .stage { height: 120px; }
+  .beasts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 5); }
+  .beast { padding: 10px 10px 12px; gap: 6px; }
+  .beast .stage { height: 92px; padding-bottom: 8px; }
+  .beast .name { font-size: 1.5rem; }
+  .beast .desc { font-size: 12px; line-height: 1.45; }
+  .beast .weak { font-size: 11.5px; }
+  .beast .danger { right: 8px; top: 8px; gap: 2px; }
+  .beast .danger i { width: 6px; height: 6px; }
+  .beast .stamp { font-size: 11px; padding: 4px 6px; }
 }
 @media (max-height: 780px) and (min-width: 761px) { .lede { display: none; } }
 @media (max-height: 720px) and (max-width: 760px) { .lede { display: none; } }
