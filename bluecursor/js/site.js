@@ -65,6 +65,7 @@
   function bump() { total++; footScore.textContent = total; hudFixed.textContent = ('000' + total).slice(-4); }
   var scene = new window.BCScene($('scene'), {
     hud: false,
+    onUlt: function () { var c = document.querySelector('.console'); if (!c || reduce) return; c.classList.remove('ult'); void c.offsetWidth; c.classList.add('ult'); note.innerHTML = '<b>ULTIMATE.</b> Select all. Delete.'; },
     onFix: function (n, e) {
       bump();
       if (n % 5 === 0) score.textContent = 'Problems fixed: ' + n + '. Your effort: 0.';

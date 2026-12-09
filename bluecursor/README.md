@@ -26,6 +26,7 @@ Open `index.html` in a browser. There is no build step for the page itself.
 - Type a problem in the bar under the scene and press Enter: it walks in as a monster with your label and gets handled.
 - Click a monster in the scene to send Blue Cursor after it (aim brackets show what you are pointing at); click empty road to call one in.
 - Blue Cursor has seven moves, chosen per monster: kick, punch (the muscular arms), click, select and DEL, drag to the trash, Ctrl+Z, and shrink (for "Logo bigger").
+- The ultimate: when five monsters pile up, or after a quick burst of clicks, Blue Cursor presses Ctrl+A, selects them all and fires a rainbow beam.
 - The road has six stages (IDEA, MVP, BETA, LAUNCH, V2, SCALE). Each signpost changes the sky, the far scenery and what flies around.
 - Click a bestiary card to have it handled. Point at a level on the map and Blue Cursor walks there.
 - "Start a project" opens the New game form (company, email, needs, budget, optional note).

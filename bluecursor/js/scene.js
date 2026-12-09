@@ -185,6 +185,8 @@
     var p = this.toLocal(e), en = this.enemyAt(p.x, p.y);
     if (en) { en.priority = true; this.fx.push({ sprite: 'ring', anim: 'idle', x: p.x, y: p.y, t: 0, fps: 14, center: true }); }
     else this.spawn();
+    var now = this.time; this.clicks = (this.clicks || []).filter(function (c) { return now - c < 1.6; }); this.clicks.push(now);
+    if (this.clicks.length >= 4) { this.ultAsk = true; this.clicks = []; }   /* a burst of clicks calls the ultimate */
     if (this.opts.onPoke) this.opts.onPoke();
   };
 
@@ -247,6 +249,19 @@
     /* BLUE CURSOR */
     bc.t += dt; bc.cheer = Math.max(0, (bc.cheer || 0) - (bc.state === 'return' ? dt : 0)); bc.flex = Math.max(0, (bc.flex || 0) - (bc.state === 'return' || bc.state === 'escort' ? dt : 0));
     var live = this.enemies.filter(alive).sort(function (a, b) { return (b.priority ? 1 : 0) - (a.priority ? 1 : 0) || a.x - b.x; });
+    /* the ultimate: too many at once (or a burst of clicks) and Blue Cursor selects all and fires */
+    this.ultCool = Math.max(0, (this.ultCool || 0) - dt);
+    if ((bc.state === 'escort' || bc.state === 'return' || bc.state === 'dash') && this.ultCool <= 0 && (live.length >= 5 || (this.ultAsk && live.length >= 2))) {
+      bc.state = 'ult'; bc.t = 0; bc.done = false; bc.flex = 0; this.ultAsk = false; this.ultN = 0; this.queue = this.queue.filter(function (q) { return q.mine; }); this.rushing = 0; this.spawnIn = 3.2;
+      live.forEach(function (en) { en.state = 'frozen'; en.t = 0; en.priority = false; }); live = [];
+      this.say('bc', 'enough.');
+    } else if (this.ultAsk && live.length < 2) this.ultAsk = false;
+    if (bc.state === 'ult') {
+      bc.x -= V * dt;
+      if (!bc.done && bc.t >= .55) { bc.done = true; this.shake = .45; this.flash = .14; if (this.opts.onUlt) this.opts.onUlt(); }
+      if (bc.t >= 1.5) { bc.state = 'return'; this.ultCool = 4; if (this.ultN) { this.words.push({ str: 'ALL CLEAR!', x: Math.min(this.W - 40, bc.x + 70), y: this.ground - 62, vy: -14, life: 1.3, color: PAL.k, font: 'small', pop: true }); this.words.push({ str: '+' + this.ultN, x: bc.x + 6, y: this.ground - sprite('cursor').h - 22, vy: -14, life: 1.1, color: PAL.b || '#2a5bff', font: 'small' }); this.say('you', 'was that lightning?'); this.youTalk = 8; } }
+    }
+    this.flash = Math.max(0, (this.flash || 0) - dt);
     if (bc.state === 'escort' || bc.state === 'return') {
       var want = live[0];
       if (want && (want.priority || want.x - bc.x < Math.max(84, this.W * .32))) { bc.state = 'dash'; bc.target = want; bc.t = 0; }
@@ -298,6 +313,19 @@
       } else if (en.state === 'fly') {
         en.x += en.vx * dt; en.alt += en.vy * dt; en.vy -= 120 * dt; en.rot = Math.floor(en.t / .07) % 4;
         if (en.x > self.W + 30 || self.ground - en.alt < -40) { en.state = 'gone'; self.fx.push({ sprite: 'star_far', anim: 'idle', x: Math.min(self.W - 8, en.x), y: Math.max(6, self.ground - en.alt), t: 0, fps: 6, center: true, loops: 2 }); }
+      } else if (en.state === 'frozen') {
+        en.x -= V * dt;
+        var front = bc.state === 'ult' && bc.done ? bc.x + 30 + (bc.t - .55) * 900 : -1;
+        if (front >= en.x - box(en.sprite).hw) { en.state = 'zap'; en.t = 0; }
+        if (bc.state !== 'ult') en.state = 'walk';
+      } else if (en.state === 'zap') {
+        en.x -= V * dt;
+        if (en.t > .26) {
+          en.state = 'gone'; self.ultN = (self.ultN || 0) + 1; self.fixed++; if (self.opts.onFix) self.opts.onFix(self.fixed, en);
+          var zy = self.ground - box(en.sprite).tall / 2, names = ['confetti', 'confetti_r', 'confetti_n'], zi;
+          self.fx.push({ sprite: 'sparkle', anim: 'idle', x: en.x, y: zy, t: 0, fps: 12, center: true });
+          for (zi = 0; zi < 6; zi++) self.fx.push({ sprite: sprite(names[zi % 3]).placeholder ? 'sparkle' : names[zi % 3], anim: 'idle', x: en.x, y: zy, t: 0, fps: 10, center: true, loops: 2, vx: Math.cos(zi * 1.05) * 46, vy: Math.sin(zi * 1.05) * 46 - 12 });
+        }
       } else if (en.state === 'dragged') {
         var bin = self.bin, dp = Math.min(1, en.t / .42);
         if (bin) { en.x = bin.x + en.off * (1 - dp); en.alt = Math.sin(dp * Math.PI) * 20 + dp * 8; en.scale = dp > .55 ? Math.max(.25, 1 - (dp - .55) / .45 * .75) : 1; }
@@ -416,6 +444,15 @@
       var top = g - s.h, left = e.x - b.ax, bodyTop = g - b.tall;
       if (e.state !== 'fly') self.shadow(e.x, b.hw * 2, 0);
       if (e.state === 'fly') { var rc = frameCanvas(e.sprite, anim, fi, e.rot ? 'r' + e.rot : ''); k.drawImage(rc, Math.round(e.x - rc.width / 2), Math.round(g - e.alt - b.tall / 2 - rc.height / 2)); return; }
+      if (e.state === 'zap') { self.blit(e.sprite, 'hit', 0, left, top, Math.floor(e.t * 30) % 2 ? 'white' : ''); return; }
+      if (e.state === 'frozen') {   /* selected by Ctrl+A */
+        self.blit(e.sprite, 'hit', 0, left, top);
+        var fx0 = Math.round(e.x - b.hw - 3), fy0 = bodyTop - 3, fw0 = Math.round(b.hw * 2) + 6, fh0 = b.tall + 5, fm = Math.floor(t * 12) % 4, fq;
+        k.fillStyle = 'rgba(42,91,255,.16)'; k.fillRect(fx0, fy0, fw0, fh0); k.fillStyle = PAL.b || '#2a5bff';
+        for (fq = 0; fq < fw0; fq++) if ((fq + fm) % 4 < 2) { k.fillRect(fx0 + fq, fy0, 1, 1); k.fillRect(fx0 + fw0 - 1 - fq, fy0 + fh0 - 1, 1, 1); }
+        for (fq = 0; fq < fh0; fq++) if ((fq + fm) % 4 < 2) { k.fillRect(fx0 + fw0 - 1, fy0 + fq, 1, 1); k.fillRect(fx0, fy0 + fh0 - 1 - fq, 1, 1); }
+        return;
+      }
       if (e.state === 'dragged') { var dw = Math.max(2, Math.round(s.w * e.scale)), dh = Math.max(2, Math.round(s.h * e.scale)); k.drawImage(frameCanvas(e.sprite, 'hit', 0, ''), Math.round(e.x - dw / 2), Math.round(g - e.alt - dh), dw, dh); return; }
       if (e.state === 'rewind') { var mf = frames(e.sprite, 'move'), ri = (mf.length - 1) - (Math.floor(e.t * 16) % mf.length); self.blit(e.sprite, 'move', ri, left, top, Math.floor(e.t * 16) % 3 === 0 ? 'blue' : ''); if (!sprite('rewind').placeholder) self.blit('rewind', 'idle', Math.floor(e.t * 8) % 2, e.x - 6, bodyTop - 12); return; }
       if (e.state === 'shrinking' && e.scale < 1) { var w2 = Math.max(2, Math.round(s.w * e.scale)), h2 = Math.max(2, Math.round(s.h * e.scale)); k.drawImage(frameCanvas(e.sprite, 'hit', 0, ''), Math.round(e.x - w2 / 2), g - h2, w2, h2); }
@@ -438,7 +475,7 @@
         [[hx0 - pulse, hy0 - pulse, 1, 1], [hx1 + pulse, hy0 - pulse, -1, 1], [hx0 - pulse, hy1 + pulse, 1, -1], [hx1 + pulse, hy1 + pulse, -1, -1]].forEach(function (c4) { k.fillRect(c4[2] > 0 ? c4[0] : c4[0] - 4, c4[1], 5, 1); k.fillRect(c4[0], c4[3] > 0 ? c4[1] : c4[1] - 4, 1, 5); });
       }
       if (e.state === 'walk' || e.state === 'wait' || e.state === 'held') late.push(function () {
-        var near = e.x - self.bc.x < 78, ty = near ? Math.min(bodyTop - 11, g - box('cursor').tall - 23) : bodyTop - 11 - (e.id % 2 ? 0 : 10);
+        var near = e.x - self.bc.x < 78, ty = near ? Math.min(bodyTop - 11, g - box('cursor').tall - 23) : bodyTop - 11 - (e.id % 3) * 10;
         self.tag(e.label, near ? Math.max(e.x, self.bc.x + 30) : e.x, ty, '#ffffff', e.mine ? (PAL.R || '#a8203a') : (PAL.k || '#16151f'), e.mine ? (PAL.r || '#e8455a') : (PAL.k || '#16151f'));
       });
     });
@@ -449,6 +486,8 @@
     if (bc.state === 'dash') fi = Math.floor(t * 14);
     else if ((bc.state === 'return' || bc.state === 'escort') && bc.flex > 0) { cn = 'cursor_buff'; anim = 'flex'; fi = Math.min(3, Math.floor((1.3 - bc.flex) * 6)); if (bc.flex < .9) fi = 2 + Math.floor(t * 6) % 2; }
     else if (bc.state === 'return' && bc.cheer > 0) { anim = 'cheer'; fi = Math.floor(t * 6); }
+    else if (bc.state === 'ult' && !bc.done) { if (sprite('cursor_buff').placeholder) { anim = 'select'; fi = Math.floor(bc.t * 8); } else { cn = 'cursor_buff'; anim = 'flex'; fi = bc.t < .12 ? 0 : bc.t < .22 ? 1 : 2 + Math.floor(bc.t * 12) % 2; } }
+    else if (bc.state === 'ult') { anim = 'click'; fi = bc.t < 1.38 ? 1 : 2; }
     else if (bc.state === 'punch') { cn = 'cursor_buff'; anim = 'punch'; fi = bc.t < .09 ? 0 : bc.t < .28 ? 1 : bc.t < .38 ? 2 : 3; }
     else if (bc.state === 'trash') { anim = 'click'; fi = bc.t < .12 ? 0 : bc.t < .62 ? 1 : 2; }
     else if (bc.state === 'undo') { anim = 'select'; fi = Math.floor(bc.t * 4); }
@@ -460,6 +499,28 @@
     if (sprite(cn).placeholder) { cn = 'cursor'; anim = 'kick'; fi = 1; }
     var cs = sprite(cn), cb = box('cursor'), cax = (cs.meta && cs.meta.ground) ? cs.meta.ground[0] : cb.ax;
     cf = frames(cn, anim); this.shadow(bc.x, 20, 0); this.blit(cn, anim, fi % cf.length, bc.x - cax, g - cs.h);
+    if (bc.state === 'ult') {
+      var RB = [PAL.r, PAL.o, PAL.y, PAL.n, PAL.a, PAL.b, PAL.v], cm = sprite('cursor').meta || {}, tipX = Math.round(bc.x - cb.ax + (cm.clickTip ? cm.clickTip[0] : 40)) - 4, tipY = g - sprite('cursor').h + (cm.clickTip ? cm.clickTip[1] : 20), ui;
+      if (!bc.done) {   /* charge: colours rush in */
+        var cxm = bc.x + 2, cym = g - 26, rad = Math.round((1 - bc.t / .55) * 34) + 4;
+        for (ui = 0; ui < 14; ui++) { var ang = ui * .449 + t * 9, px3 = Math.round(cxm + Math.cos(ang) * rad * (1 + (ui % 3) * .35)), py3 = Math.round(cym + Math.sin(ang) * rad * (.7 + (ui % 2) * .4)); k.fillStyle = RB[ui % RB.length]; k.fillRect(px3, py3, 2, 2); }
+        late.push(function () {   /* Ctrl + A */
+          var kc = sprite('keycap').placeholder ? 'delkey' : 'keycap', k1 = sprite(kc), k2 = sprite('delkey'), down = bc.t >= .34, ky = g - cb.tall - 34, kx = bc.x - 4;
+          if (bc.t >= .06) { self.blit(kc, 'idle', down ? 1 : 0, kx - k1.w / 2, ky); self.text('small', kc === 'keycap' ? 'CTRL' : 'CT', kx, ky + (down ? 4 : 3), PAL.k || '#16151f', 'center'); }
+          if (bc.t >= .18) { self.blit('delkey', 'idle', down ? 1 : 0, kx + k1.w / 2 + 3, ky); self.text('small', 'A', kx + k1.w / 2 + 3 + k2.w / 2, ky + (down ? 4 : 2), PAL.k || '#16151f', 'center'); }
+        });
+      } else {   /* fire: a hard-edged rainbow beam from the tip */
+        var bt2 = bc.t - .55, front = Math.min(W + 4, tipX + bt2 * 900), bw2 = bt2 > .7 ? Math.max(0, 2 - Math.floor((bt2 - .7) / .08)) : 2, jit = Math.floor(t * 24) % 2, top2 = tipY - Math.floor(RB.length * bw2 / 2);
+        if (bw2 > 0) {
+          k.fillStyle = PAL.k || '#16151f'; k.fillRect(tipX, top2 - 1, front - tipX, RB.length * bw2 + 2);
+          for (ui = 0; ui < RB.length; ui++) { k.fillStyle = RB[(ui + (jit ? 1 : 0) * 0) % RB.length]; k.fillRect(tipX, top2 + ui * bw2, front - tipX, bw2); }
+          k.fillStyle = '#ffffff'; k.fillRect(tipX, tipY - (jit ? 1 : 0), front - tipX, 1);   /* white core */
+          for (ui = 0; ui < 10; ui++) { var sx3 = tipX + ((ui * 53 + Math.floor(t * 30) * 17) % Math.max(1, front - tipX)); k.fillStyle = RB[ui % RB.length]; k.fillRect(sx3, top2 - 3 - (ui % 3), 3, 1); k.fillRect(sx3 + 7, top2 + RB.length * bw2 + 2 + (ui % 2), 3, 1); }
+          if (front < W) { k.fillStyle = '#ffffff'; k.fillRect(front - 2, top2 - 4, 3, RB.length * bw2 + 8); }
+          k.fillStyle = '#ffffff'; k.fillRect(tipX - 2, top2 - 2, 4, RB.length * bw2 + 4);   /* muzzle */
+        }
+      }
+    }
     if (bc.state === 'undo') late.push(function () {   /* Ctrl + Z */
       var kc = sprite('keycap').placeholder ? 'delkey' : 'keycap', k1 = sprite(kc), k2 = sprite('delkey'), down = bc.t >= .4 && bc.t < .62, ky = g - cb.tall - 30, kx = bc.x - 4;
       if (bc.t >= .08) { self.blit(kc, 'idle', down ? 1 : 0, kx - k1.w / 2, ky); self.text('small', kc === 'keycap' ? 'CTRL' : 'CT', kx, ky + (down ? 4 : 3), PAL.k || '#16151f', 'center'); }
@@ -474,6 +535,7 @@
     this.tag('BLUE CURSOR', bcTagX, bcTop, PAL.b || '#2a5bff', '#ffffff');
     late.forEach(function (fn) { fn(); });
     this.bubbles.forEach(function (b) { if (b.life > 2.1) return; if (b.who === 'you') self.bubble(b.str, self.youX + 2, youTop - 5); else self.bubble(b.str, bcTagX, bcTop - 5); });
+    if (this.flash > 0) { k.fillStyle = 'rgba(255,255,255,' + (this.flash > .07 ? .85 : .4) + ')'; k.fillRect(-4, -4, W + 8, H + 8); }
     if (this.banner) { var bt = this.banner.t, by2 = bt < .3 ? Math.round(-10 + bt / .3 * 16) : bt > 2.6 ? Math.round(6 - (bt - 2.6) / .4 * 18) : 6; if (bt > .7 || Math.floor(bt * 10) % 2) this.tag(this.banner.str, W / 2, by2, PAL.k || '#16151f', '#ffffff'); }
     /* HUD */
     k.setTransform(1, 0, 0, 1, 0, 0);
