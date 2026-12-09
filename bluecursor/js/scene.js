@@ -112,7 +112,7 @@
   P.resize = function () {
     var r = this.el.getBoundingClientRect(), cssW = Math.max(200, r.width), cssH = Math.max(120, r.height);
     if (cssW === this.cssW && cssH === this.cssH) return; this.cssW = cssW; this.cssH = cssH;
-    var s = Math.max(2, Math.min(Math.floor(cssH / 80), Math.max(2, Math.round(cssW / 380))));
+    var s = Math.max(2, Math.min(Math.floor(cssH / 80), Math.max(2, Math.round(cssW / 300))));
     this.scale = s; this.W = Math.ceil(cssW / s); this.H = Math.floor(cssH / s);
     this.canvas.width = this.W; this.canvas.height = this.H;
     this.canvas.style.width = (this.W * s) + 'px'; this.canvas.style.height = (this.H * s) + 'px';
@@ -345,9 +345,11 @@
     this.bubbles.forEach(function (b) { if (b.life > 2.1) return; if (b.who === 'you') self.bubble(b.str, self.youX + 2, youTop - 5); else self.bubble(b.str, bcTagX, bcTop - 5); });
     /* HUD */
     k.setTransform(1, 0, 0, 1, 0, 0);
-    var n = ('000' + this.fixed).slice(-4), hy = g + 9, lw = this.text('small', W < 230 ? 'FIXED' : 'PROBLEMS FIXED', 5, hy, PAL.g || '#8f8a7f');
-    this.text('small', n, 5 + lw + 4, hy, PAL.b || '#2a5bff');
-    var rw = this.text('small', '0', W - 5, hy, PAL.k || '#16151f', 'right'); this.text('small', 'YOUR EFFORT', W - 5 - rw - 4, hy, PAL.g || '#8f8a7f', 'right');
+    if (this.opts.hud !== false) {
+      var n = ('000' + this.fixed).slice(-4), hy = g + 9, lw = this.text('small', W < 230 ? 'FIXED' : 'PROBLEMS FIXED', 5, hy, PAL.g || '#8f8a7f');
+      this.text('small', n, 5 + lw + 4, hy, PAL.b || '#2a5bff');
+      var rw = this.text('small', '0', W - 5, hy, PAL.k || '#16151f', 'right'); this.text('small', 'YOUR EFFORT', W - 5 - rw - 4, hy, PAL.g || '#8f8a7f', 'right');
+    }
   };
 
   root.BCScene = Scene;

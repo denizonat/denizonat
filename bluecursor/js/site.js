@@ -60,13 +60,15 @@
 
   /* ---------- the scene ---------- */
   var note = $('throw-note'), score = $('score'), footScore = $('foot-score'), start = $('start'), total = 0, lastMine = null;
-  function bump() { total++; footScore.textContent = total; }
+  var hudFixed = $('hud-fixed');
+  function bump() { total++; footScore.textContent = total; hudFixed.textContent = ('000' + total).slice(-4); }
   var scene = new window.BCScene($('scene'), {
+    hud: false,
     onFix: function (n, e) {
       bump();
       if (n % 5 === 0) score.textContent = 'Problems fixed: ' + n + '. Your effort: 0.';
       if (e && e.mine) {
-        note.innerHTML = '<b>' + e.label + '</b> handled. That took two seconds. The real one takes a call.';
+        note.innerHTML = '<b>' + e.label + '</b> handled. Now send us the real one.';
         start.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Our problem: ' + e.label.toLowerCase());
         lastMine = e.label;
       }
@@ -77,7 +79,7 @@
     ev.preventDefault();
     var inp = $('problem'), said = scene.throwProblem(inp.value);
     note.innerHTML = '<b>' + said + '</b> is on its way. Keep walking.';
-    inp.value = ''; inp.blur();
+    inp.value = '';
   });
 
   /* ---------- pixel mouse cursors ---------- */

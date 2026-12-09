@@ -38,17 +38,20 @@
       <p class="lede">Blue Cursor is the product design partner that walks right next to you and deals with bad UX, ugly UI and scary spacing before they ever reach you.</p>
       <div class="hero-actions">
         <a class="btn btn-blue" href="#contact">Start a project</a>
-        <form class="throw" id="throw" autocomplete="off">
-          <label for="problem">Got a design problem? Type it. We'll kick it.</label>
-          <div class="throw-row">
-            <input id="problem" name="problem" type="text" maxlength="18" placeholder="our checkout flow" enterkeyhint="send" spellcheck="false">
-            <button class="btn btn-ink" type="submit">Throw it <span aria-hidden="true">&gt;</span></button>
-          </div>
-          <p class="throw-note" id="throw-note" aria-live="polite">Or click any monster. Or do nothing. That is the point.</p>
-        </form>
       </div>
     </div>
     <div class="scene" id="scene" role="img" aria-label="A pixel art scene. A small character labelled YOU walks calmly to the right. Next to them walks Blue Cursor, a blue cursor with legs, who kicks, clicks and deletes monsters labelled Bad UX, Ugly UI, Scary Spacing and more before they reach YOU."></div>
+    <!-- the game's control bar: counters and the "throw a problem" input -->
+    <div class="console">
+      <p class="count"><span>Problems fixed</span> <b id="hud-fixed">0000</b></p>
+      <form class="throw" id="throw" autocomplete="off">
+        <label for="problem">Got a design problem?</label>
+        <input id="problem" name="problem" type="text" maxlength="18" placeholder="type it here" enterkeyhint="send" spellcheck="false">
+        <button class="btn btn-ink" type="submit">Throw it <span aria-hidden="true">&gt;</span></button>
+        <p class="throw-note" id="throw-note" aria-live="polite"><span class="long">Type a problem and we kick it. Or click a monster. Or do nothing. That is the point.</span><span class="short">Type it, tap a monster, or do nothing.</span></p>
+      </form>
+      <p class="count count-r"><span>Your effort</span> <b>0</b></p>
+    </div>
     <p class="sr-only" id="score" aria-live="polite"></p>
   </section>
 

@@ -80,7 +80,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; }
 h1 { font-size: min(clamp(3.2rem, 1.4rem + 7.4vw, 8.5rem), 13svh); line-height: .8; letter-spacing: 0; text-wrap: balance; }
 .blue { color: var(--blue); }
 .lede { margin: 0; max-width: 58ch; color: var(--ink-soft); font-size: clamp(.9rem, .82rem + .3vw, 1.05rem); text-wrap: pretty; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 14px clamp(18px, 3vw, 40px); margin-top: clamp(2px, 1svh, 10px); }
+.hero-actions { display: flex; justify-content: center; margin-top: clamp(2px, 1svh, 10px); }
 
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -95,18 +95,24 @@ h1 { font-size: min(clamp(3.2rem, 1.4rem + 7.4vw, 8.5rem), 13svh); line-height: 
 .btn-blue:active { box-shadow: calc(var(--b) * -1) 0 0 0 var(--ink), var(--b) 0 0 0 var(--ink), 0 calc(var(--b) * -1) 0 0 var(--ink), 0 var(--b) 0 0 var(--ink), inset var(--u) var(--u) 0 0 var(--blue-d), inset calc(var(--u) * -1) calc(var(--u) * -1) 0 0 var(--blue-l); }
 .btn-big { font-size: 16px; padding: 18px 30px 20px; }
 
-.throw { display: grid; gap: 8px; justify-items: start; text-align: left; }
-.throw label { font-family: var(--label); font-size: 11px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); }
-.throw-row { display: flex; align-items: center; gap: 12px; }
+/* the control bar under the scene */
+.console { position: relative; flex: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; box-shadow: 0 calc(var(--u) * -1) 0 0 var(--ink); }
+.count { margin: 0; font-family: var(--label); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+.count b { color: var(--blue); font-weight: 400; font-size: 14px; margin-left: 6px; }
+.count-r { text-align: right; } .count-r b { color: var(--ink); }
+.throw { display: flex; align-items: center; gap: 12px; }
+.throw label { font-family: var(--label); font-size: 11px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
 .throw input {
-  --b: 3px; border: 0; margin: 3px; background: #fff; color: var(--ink); height: 44px; width: min(52vw, 250px); padding: 0 12px;
+  --b: 3px; border: 0; margin: 3px; background: var(--paper); color: var(--ink); height: 40px; width: min(44vw, 240px); padding: 0 12px;
   font-family: var(--label); font-size: 13px; text-transform: uppercase; letter-spacing: .03em;
 }
-.throw input::placeholder { color: var(--line); }
-.throw input:focus { outline: none; box-shadow: -3px 0 0 0 var(--blue), 3px 0 0 0 var(--blue), 0 -3px 0 0 var(--blue), 0 3px 0 0 var(--blue); }
-.throw .btn { --b: 3px; margin: 3px; padding: 11px 14px 13px; font-size: 12px; white-space: nowrap; }
-.throw-note { margin: 0; min-height: 1.5em; font-size: 12px; color: var(--mute); }
+.throw input::placeholder { color: var(--mute); }
+.throw input:focus { outline: none; background: #fff; box-shadow: -3px 0 0 0 var(--blue), 3px 0 0 0 var(--blue), 0 -3px 0 0 var(--blue), 0 3px 0 0 var(--blue); }
+.throw .btn { --b: 3px; margin: 3px; padding: 9px 14px 11px; min-height: 40px; font-size: 12px; white-space: nowrap; }
+/* feedback line: sits on the ground strip, just above the bar */
+.throw-note { position: absolute; left: 50%; bottom: calc(100% + var(--u) + 8px); transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); text-align: center; font-size: 12px; line-height: 1.3; color: var(--ink-soft); background: var(--paper); padding: 2px 8px; pointer-events: none; }
 .throw-note b { color: var(--blue); font-weight: 500; }
+.throw-note .short { display: none; }
 
 .scene { position: relative; flex: 1 1 auto; min-height: 200px; width: 100%; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .scene canvas { position: absolute; left: 0; bottom: 0; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
@@ -198,14 +204,19 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 /* toast for easter eggs */
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--ink); color: #fff; font-family: var(--label); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 12px 16px; box-shadow: 0 0 0 4px var(--blue); }
 
+@media (max-width: 1040px) { .throw label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .throw input { width: min(34vw, 240px); } }
+@media (orientation: portrait) and (min-width: 700px) { .hero { height: min(100svh, 900px); } }
 @media (max-width: 760px) {
   :root { --bar-h: 52px; }
   .bar nav a:not(.nav-cta) { display: none; }
   h1 { font-size: min(11.6vw, 4.4rem); }
   .lede { font-size: .86rem; }
-  .hero-actions { flex-direction: column; align-items: center; }
-  .throw { justify-items: center; text-align: center; }
-  .throw input { width: min(56vw, 230px); }
+  .console { grid-template-columns: 1fr 1fr; gap: 8px 12px; padding-top: 10px; }
+  .console .throw { grid-column: 1 / -1; grid-row: 1; }
+  .throw input { flex: 1 1 auto; width: auto; min-width: 0; height: 44px; }
+  .throw .btn { min-height: 44px; }
+  .throw-note { font-size: 10.5px; white-space: nowrap; bottom: calc(100% + var(--u) + 5px); }
+  .throw-note .long { display: none; } .throw-note .short { display: inline; }
   .beasts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 5); }
   .beast { padding: 10px 10px 12px; gap: 6px; }
   .beast .stage { height: 92px; padding-bottom: 8px; }
@@ -218,7 +229,7 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 }
 @media (max-height: 780px) and (min-width: 761px) { .lede { display: none; } }
 @media (max-height: 720px) and (max-width: 760px) { .lede { display: none; } }
-@media (max-height: 600px) and (max-width: 760px) { .throw-note { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .blink, .beast.kicked .mon, .beast.back .mon { animation: none; }
