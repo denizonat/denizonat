@@ -86,6 +86,41 @@
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
+  /* ---------- flyers: a kicked monster leaves the scene and crosses the whole window ---------- */
+  var flyers = [], flyRaf = null, flyLast = 0;
+  function stamp(name, anim, i, scale) {
+    var s = sprite(name), c = document.createElement('canvas'); c.width = s.w; c.height = s.h; c.setAttribute('aria-hidden', 'true');
+    c.getContext('2d').drawImage(frameCanvas(name, anim, i, ''), 0, 0);
+    c.style.cssText = 'position:fixed;left:0;top:0;z-index:45;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges;will-change:transform;width:' + s.w * scale + 'px;height:' + s.h * scale + 'px';
+    document.body.appendChild(c); return c;
+  }
+  function flyStep(now) {
+    var dt = Math.max(0, Math.min(.05, (now - flyLast) / 1000)), W = root.innerWidth, H = root.innerHeight; flyLast = now;
+    var born = [];
+    flyers = flyers.filter(function (f) {
+      f.t += dt;
+      if (f.twinkle) { if (f.t > .7) { f.el.remove(); return false; } f.el.style.opacity = Math.floor(f.t * 12) % 2 ? .35 : 1; return true; }
+      f.x += f.vx * dt; f.y += f.vy * dt; f.vy += f.g * dt;
+      var out = f.x - f.w > W || f.y - f.h > H || f.x + f.w < 0;
+      if (out) {
+        f.el.remove();
+        var star = sprite('star_far'); if (!star.placeholder) { var sc = Math.max(2, Math.round(f.scale * .75)), e = stamp('star_far', 'idle', 0, sc), sx = Math.max(6, Math.min(W - star.w * sc - 6, f.x - star.w * sc / 2)), sy = Math.max(6, Math.min(H - star.h * sc - 6, f.y - star.h * sc / 2)); e.style.transform = 'translate(' + Math.round(sx) + 'px,' + Math.round(sy) + 'px)'; born.push({ twinkle: true, el: e, t: 0 }); }
+        return false;
+      }
+      f.el.style.transform = 'translate(' + Math.round(f.x - f.w / 2) + 'px,' + Math.round(f.y - f.h / 2) + 'px) rotate(' + (Math.floor(f.t / .08) % 4) * 90 + 'deg)';
+      return true;
+    }).concat(born);
+    flyRaf = flyers.length ? requestAnimationFrame(flyStep) : null;
+  }
+  /* fling(sprite, x, y, scale): x, y are the monster's centre in window coordinates */
+  function fling(name, x, y, scale, power) {
+    var s = sprite(name), W = root.innerWidth, H = root.innerHeight, k = power || 1, hit = s.frames.hit ? 'hit' : Object.keys(s.frames)[0];
+    var g = 2.1 * H, top = H * (.1 + Math.random() * .16), rise = Math.max(H * .22, y - top);   /* the arc peaks near the top of the window */
+    var el = stamp(name, hit, 0, scale); el.style.transform = 'translate(' + Math.round(x - s.w * scale / 2) + 'px,' + Math.round(y - s.h * scale / 2) + 'px)';
+    flyers.push({ el: el, x: x, y: y, w: s.w * scale, h: s.h * scale, scale: scale, t: 0, vx: Math.max(420, W * (.5 + Math.random() * .22)) * k, vy: -Math.sqrt(2 * g * rise), g: g });
+    if (!flyRaf) { flyLast = performance.now(); flyRaf = requestAnimationFrame(flyStep); }
+  }
+
   /* ---------- the scene ---------- */
   function Scene(el, opts) {
     var self = this; opts = opts || {};
@@ -205,7 +240,7 @@
       }
     } else if (bc.state === 'kick') {
       e = bc.target; bc.x -= V * dt; e.x -= V * dt;
-      if (!bc.done && bc.t >= .09) { bc.done = true; e.state = 'fly'; e.vx = 150 + Math.random() * 60; e.vy = 150 + Math.random() * 50; e.t = 0; this.shake = .14; this.fx.push({ sprite: 'pow', anim: 'idle', x: bc.x + REACH.kick + 2, y: this.ground - 13, t: 0, fps: 12, center: true }); this.words.push({ str: pick(IMPACT), x: Math.min(this.W - 24, e.x + 14), y: this.ground - box(e.sprite).tall - 30, vy: -20, life: .8, color: PAL.k, font: 'small', pop: true }); this.resolve(e); }
+      if (!bc.done && bc.t >= .09) { bc.done = true; this.launch(e); this.shake = .14; this.fx.push({ sprite: 'pow', anim: 'idle', x: bc.x + REACH.kick + 2, y: this.ground - 13, t: 0, fps: 12, center: true }); this.words.push({ str: pick(IMPACT), x: Math.min(this.W - 24, e.x + 14), y: this.ground - box(e.sprite).tall - 30, vy: -20, life: .8, color: PAL.k, font: 'small', pop: true }); this.resolve(e); }
       if (bc.t >= .46) bc.state = 'return';
     } else if (bc.state === 'click') {
       e = bc.target; bc.x -= V * dt; if (e.state === 'held' || e.state === 'hit') e.x -= V * dt;
@@ -242,6 +277,13 @@
     this.words = this.words.filter(function (w) { return w.life > 0; });
     this.bubbles.forEach(function (b) { b.life -= dt; });
     this.bubbles = this.bubbles.filter(function (b) { return b.life > 0; });
+  };
+  /* a kicked monster leaves the canvas and flies across the window */
+  P.launch = function (e) {
+    var r = this.canvas.getBoundingClientRect(), b = box(e.sprite);
+    if (this.opts.flyers === false || !r.width) { e.state = 'fly'; e.vx = 150 + Math.random() * 60; e.vy = 150 + Math.random() * 50; e.t = 0; return; }
+    e.state = 'gone';
+    fling(e.sprite, r.left + e.x * this.scale, r.top + (this.ground - b.tall / 2) * this.scale, this.scale);
   };
   P.poof = function (e, sparkle) {
     var y = this.ground - box(e.sprite).tall * (e.scale || 1) / 2;
@@ -353,5 +395,5 @@
   };
 
   root.BCScene = Scene;
-  root.BCPixels = { frameCanvas: frameCanvas, sprite: sprite, frames: frames, textCanvas: textCanvas, ENEMIES: ENEMIES, DECK: DECK };
+  root.BCPixels = { fling: fling, frameCanvas: frameCanvas, sprite: sprite, frames: frames, textCanvas: textCanvas, ENEMIES: ENEMIES, DECK: DECK };
 })(window);

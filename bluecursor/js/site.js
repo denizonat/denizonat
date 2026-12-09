@@ -50,6 +50,7 @@
     el.addEventListener('click', function () {
       if (el.classList.contains('kicked')) return;
       el.classList.remove('back'); el.classList.add('kicked'); mon.dataset.anim = 'hit'; bump();
+      if (!reduce) { var r = mon.getBoundingClientRect(); PX.fling(b.id, r.left + r.width / 2, r.top + r.height / 2, +mon.dataset.scale, .8); }
       setTimeout(function () { el.classList.remove('kicked'); el.classList.add('back'); mon.dataset.anim = 'move'; }, reduce ? 1800 : 2600);
     });
     beasts.appendChild(el);

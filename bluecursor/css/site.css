@@ -49,7 +49,7 @@ a { color: inherit; }
 canvas.px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
 
 /* stepped "pixel" border: four hard shadows, corners stay open */
-.btn, .beast, .item .slot, .card, .throw input, .pin, .nav-cta {
+.btn, .beast, .item .slot, .throw input, .pin, .nav-cta {
   --b: var(--u);
   box-shadow: calc(var(--b) * -1) 0 0 0 var(--ink), var(--b) 0 0 0 var(--ink), 0 calc(var(--b) * -1) 0 0 var(--ink), 0 var(--b) 0 0 var(--ink);
 }
@@ -139,10 +139,9 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 .beast .danger i { width: 8px; height: 8px; background: var(--paper-2); box-shadow: 0 0 0 2px var(--ink); }
 .beast .danger i.on { background: var(--red); }
 .beast .stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg) scale(0); font-family: var(--label); font-weight: 700; font-size: 15px; letter-spacing: .06em; color: var(--blue); padding: 6px 10px; box-shadow: 0 0 0 3px var(--blue); background: #fff; white-space: nowrap; }
-.beast.kicked .mon { animation: kicked .7s steps(9) forwards; }
+.beast.kicked .mon { visibility: hidden; }
 .beast.kicked .stamp { animation: stamp .9s steps(3) .35s forwards; }
 .beast.back .mon { animation: walkin .5s steps(6); }
-@keyframes kicked { 0% { transform: translate(0, 0) rotate(0); } 100% { transform: translate(220px, -190px) rotate(720deg); } }
 @keyframes stamp { 0% { transform: translate(-50%, -50%) rotate(-6deg) scale(1.6); } 34%, 100% { transform: translate(-50%, -50%) rotate(-6deg) scale(1); } }
 @keyframes walkin { 0% { transform: translateX(160px); } 100% { transform: none; } }
 
@@ -167,20 +166,6 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 .lvl { margin: 0; font-family: var(--label); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); }
 .stop p:last-child { margin: 0; color: var(--ink-soft); max-width: 32ch; }
 @media (max-width: 720px) { .stops { grid-template-columns: 1fr; gap: 36px; } .path { display: none; } .map { padding-top: 0; } }
-
-/* player 2 */
-.card { background: #fff; margin: var(--u); display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; }
-.portrait { background: var(--blue-p); display: grid; place-items: center; padding: 32px; min-height: 280px; background-image: linear-gradient(45deg, rgba(42,91,255,.12) 25%, transparent 25% 75%, rgba(42,91,255,.12) 75%), linear-gradient(45deg, rgba(42,91,255,.12) 25%, transparent 25% 75%, rgba(42,91,255,.12) 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; }
-.sheet { padding: clamp(24px, 4vw, 48px); display: grid; gap: 16px; align-content: center; }
-.stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
-.stats div { border-top: 2px dashed var(--line); padding-top: 8px; }
-.stats dt { font-family: var(--label); font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
-.stats dd { margin: 2px 0 0; font-weight: 500; }
-.bio { margin: 0; color: var(--ink-soft); max-width: 60ch; }
-.links { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--label); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
-.links a { color: var(--blue); text-decoration: none; padding: 6px 0; }
-.links a:hover::before { content: "> "; }
-@media (max-width: 760px) { .card { grid-template-columns: 1fr; } .portrait { min-height: 200px; } .stats { grid-template-columns: 1fr; } }
 
 /* contact */
 .cta { display: grid; justify-items: center; text-align: center; gap: 16px; padding-block: calc(var(--section) * 1.1); }
@@ -232,8 +217,7 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .blink, .beast.kicked .mon, .beast.back .mon { animation: none; }
-  .beast.kicked .mon { visibility: hidden; }
+  .blink, .beast.back .mon { animation: none; }
   .beast.kicked .stamp { animation: none; transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
   .reveal { opacity: 1; transform: none; }
   .btn { transition: none; }
