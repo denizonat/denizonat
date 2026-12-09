@@ -54,14 +54,19 @@
     <p class="sr-only" id="score" aria-live="polite"></p>
   </section>
 
-  <!-- ===== BESTIARY ===== -->
+  <!-- ===== BOSS FIGHTS: the real problems ===== -->
   <section class="block wrap" id="bestiary" aria-labelledby="bestiary-h">
     <header class="block-head reveal">
-      <p class="kicker type">World 1 · Bestiary</p>
-      <h2 id="bestiary-h">Problems we take care of</h2>
-      <p class="block-lede">Every product meets these on the road. You do not have to fight them. Click one and see what happens.</p>
+      <p class="kicker type">World 1 · Boss fights</p>
+      <h2 id="bestiary-h">The problems that cost you sleep</h2>
+      <p class="block-lede">Not pixels. The things that stall a product and a team. Find the one that sounds familiar and send Blue Cursor at it.</p>
     </header>
-    <div class="beasts" id="beasts"></div>
+    <div class="bosses" id="bosses"></div>
+    <div class="minions reveal">
+      <p class="kicker">And the small ones we swat on the way</p>
+      <div class="minion-row" id="beasts"></div>
+      <p class="minion-note" id="minion-note" aria-live="polite">Point at one. Click to kick it.</p>
+    </div>
   </section>
 
   <!-- ===== INVENTORY ===== -->
@@ -93,7 +98,7 @@
         <div class="slot"><canvas class="px" data-sprite="item_prototype" data-scale="3" aria-hidden="true"></canvas></div>
         <h3>Prototypes</h3>
         <p>Clickable in days. Test the idea with real users before anyone writes code.</p>
-        <p class="stat">+ answers before the sprint</p>
+        <p class="stat">+ answers before code</p>
       </article>
     </div>
   </section>
@@ -102,7 +107,7 @@
   <section class="block wrap" id="levels" aria-labelledby="levels-h">
     <header class="block-head reveal">
       <p class="kicker type">World map</p>
-      <h2 id="levels-h">Three levels. No boss fights.</h2>
+      <h2 id="levels-h">Three levels. No surprises.</h2>
     </header>
     <div class="map" id="map">
       <div class="path" aria-hidden="true"><canvas class="px walker" id="walker" data-sprite="cursor" data-anim="walk" data-fps="9" data-scale="2"></canvas></div>

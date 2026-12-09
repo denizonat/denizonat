@@ -50,7 +50,7 @@ a { color: inherit; }
 canvas.px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
 
 /* stepped "pixel" border: four hard shadows, corners stay open */
-.btn, .beast, .item .slot, .throw input, .pin, .nav-cta {
+.btn, .boss, .item .slot, .throw input, .pin, .nav-cta {
   --b: var(--u);
   box-shadow: calc(var(--b) * -1) 0 0 0 var(--ink), var(--b) 0 0 0 var(--ink), 0 calc(var(--b) * -1) 0 0 var(--ink), 0 var(--b) 0 0 var(--ink);
 }
@@ -142,40 +142,78 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 .block-lede { margin: 0; max-width: 56ch; color: var(--ink-soft); }
 
 /* bestiary */
-.beasts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: calc(var(--u) * 7); padding: var(--u); }
-.beast { position: relative; background: #fff; padding: 16px 16px 18px; display: grid; gap: 10px; align-content: start; text-align: left; border: 0; font: inherit; color: inherit; cursor: pointer; overflow: hidden; }
-.beast .stage { height: 132px; display: grid; place-items: end center; background: var(--paper); box-shadow: inset 0 -4px 0 0 var(--paper-2); position: relative; overflow: hidden; padding-bottom: 12px; }
-.beast { transition: transform .1s steps(2); }
-.beast:hover, .beast:focus-visible { transform: translate(-3px, -3px); filter: drop-shadow(6px 6px 0 var(--blue)); }
-.beast:active { transform: translate(1px, 1px); filter: none; }
-.beast .mon { transition: transform .12s steps(2); }
-.beast:hover .mon { animation: shiver .3s steps(2) infinite; }
 @keyframes shiver { 50% { transform: translate(2px, -3px); } }
 /* aim brackets and a prompt appear on the stage */
-.beast .stage::before { content: ""; position: absolute; inset: 8px; pointer-events: none; opacity: 0;
-  background: linear-gradient(var(--blue) 0 0) 0 0 / 12px 3px, linear-gradient(var(--blue) 0 0) 0 0 / 3px 12px, linear-gradient(var(--blue) 0 0) 100% 0 / 12px 3px, linear-gradient(var(--blue) 0 0) 100% 0 / 3px 12px, linear-gradient(var(--blue) 0 0) 0 100% / 12px 3px, linear-gradient(var(--blue) 0 0) 0 100% / 3px 12px, linear-gradient(var(--blue) 0 0) 100% 100% / 12px 3px, linear-gradient(var(--blue) 0 0) 100% 100% / 3px 12px; background-repeat: no-repeat; }
-.beast:hover .stage::before, .beast:focus-visible .stage::before { opacity: 1; animation: aim .5s steps(2) infinite; }
 @keyframes aim { 50% { inset: 4px; } }
-.beast .stage::after { content: "click to kick"; position: absolute; left: 0; right: 0; bottom: 0; font-family: var(--label); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--blue); padding: 3px 0 4px; text-align: center; transform: translateY(100%); transition: transform .12s steps(3); }
-.beast:hover .stage::after, .beast:focus-visible .stage::after { transform: none; }
-.beast.kicked .stage::after, .beast.kicked .stage::before { display: none; }
-.beast:hover .danger i.on { animation: pip .6s steps(1) infinite; }
-.beast .danger i:nth-child(2) { animation-delay: .1s; } .beast .danger i:nth-child(3) { animation-delay: .2s; } .beast .danger i:nth-child(4) { animation-delay: .3s; } .beast .danger i:nth-child(5) { animation-delay: .4s; }
 @keyframes pip { 0%, 60% { background: var(--red); } 30% { background: var(--yellow); } }
-.beast .fresh { position: absolute; left: 12px; top: 12px; z-index: 2; font-family: var(--label); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; background: var(--yellow); color: var(--ink); padding: 3px 5px; box-shadow: 0 0 0 2px var(--ink); animation: blinkon .4s steps(1) 4; }
-.beast .name { font-family: var(--display); font-weight: 400; font-size: 1.9rem; line-height: .9; }
-.beast .desc { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
-.beast .weak { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink); }
-.beast .weak b { display: block; font-family: var(--label); font-size: 14px; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); font-weight: 400; margin-bottom: 2px; }
-.beast .danger { position: absolute; right: 12px; top: 12px; display: flex; gap: 3px; z-index: 2; }
-.beast .danger i { width: 8px; height: 8px; background: var(--paper-2); box-shadow: 0 0 0 2px var(--ink); }
-.beast .danger i.on { background: var(--red); }
-.beast .stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg) scale(0); font-family: var(--label); font-weight: 700; font-size: 21px; letter-spacing: .06em; color: var(--blue); padding: 6px 10px; box-shadow: 0 0 0 3px var(--blue); background: #fff; white-space: nowrap; }
-.beast.kicked .mon { visibility: hidden; }
-.beast.kicked .stamp { animation: stamp .9s steps(3) .35s forwards; }
-.beast.back .mon { animation: walkin .5s steps(6); }
 @keyframes stamp { 0% { transform: translate(-50%, -50%) rotate(-6deg) scale(1.6); } 34%, 100% { transform: translate(-50%, -50%) rotate(-6deg) scale(1); } }
 @keyframes walkin { 0% { transform: translateX(160px); } 100% { transform: none; } }
+
+/* boss fights */
+.bosses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 8); padding: var(--u); }
+.boss { position: relative; background: #fff; display: grid; grid-template-rows: auto 1fr; align-content: start; }
+.arena { position: relative; height: 210px; border: 0; padding: 0; margin: 0; width: 100%; font: inherit; color: inherit; background: var(--paper); overflow: hidden; cursor: pointer; display: block;
+  background-image: linear-gradient(var(--ink) 0 0), repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 16px); background-size: 100% 3px, 100% 6px; background-position: 0 calc(100% - 22px), 0 calc(100% - 14px); background-repeat: no-repeat; }
+.arena .champ { position: absolute; left: 7%; bottom: 25px; transition: transform .1s steps(2); }
+.arena .mon { position: absolute; right: 7%; bottom: 25px; }
+.arena:hover .mon { animation: shiver .3s steps(2) infinite; }
+@keyframes shiver { 50% { transform: translate(2px, -3px); } }
+.arena.shake { animation: quake .2s steps(4); }
+@keyframes quake { 25% { transform: translate(-4px, 2px); } 50% { transform: translate(4px, -2px); } 75% { transform: translate(-2px, -2px); } }
+.arena::before { content: ""; position: absolute; inset: 8px; pointer-events: none; opacity: 0;
+  background: linear-gradient(var(--blue) 0 0) 0 0 / 12px 3px, linear-gradient(var(--blue) 0 0) 0 0 / 3px 12px, linear-gradient(var(--blue) 0 0) 100% 0 / 12px 3px, linear-gradient(var(--blue) 0 0) 100% 0 / 3px 12px, linear-gradient(var(--blue) 0 0) 0 100% / 12px 3px, linear-gradient(var(--blue) 0 0) 0 100% / 3px 12px, linear-gradient(var(--blue) 0 0) 100% 100% / 12px 3px, linear-gradient(var(--blue) 0 0) 100% 100% / 3px 12px; background-repeat: no-repeat; }
+.arena:hover::before, .arena:focus-visible::before { opacity: 1; animation: aim .5s steps(2) infinite; }
+@keyframes aim { 50% { inset: 4px; } }
+.arena .prompt { position: absolute; left: 0; right: 0; bottom: 0; font-family: var(--label); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--blue); padding: 1px 0 3px; text-align: center; transform: translateY(100%); transition: transform .12s steps(3); }
+.arena:hover .prompt, .arena:focus-visible .prompt { transform: none; }
+.boss.busy .prompt, .boss.busy .arena::before { display: none; }
+/* health bar */
+.hp { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; align-items: center; gap: 8px; font-family: var(--label); font-size: 14px; letter-spacing: .04em; color: var(--ink); z-index: 2; }
+.hp b { font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hp span { flex: 1 1 auto; min-width: 60px; height: 10px; background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+.hp i { display: block; height: 100%; width: 100%; background: var(--red); box-shadow: inset 0 -3px 0 0 #a8203a; transition: width .18s steps(4), background-color .01s; }
+.boss[data-hp="2"] .hp i { width: 66%; } .boss[data-hp="1"] .hp i { width: 30%; background: var(--yellow); box-shadow: inset 0 -3px 0 0 #c9560f; } .boss[data-hp="0"] .hp i { width: 0; }
+.boss .pow { position: absolute; z-index: 3; font-family: var(--display); font-size: 34px; line-height: 1; color: var(--ink); -webkit-text-stroke: 0; text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff; pointer-events: none; animation: powup .5s steps(5) forwards; }
+@keyframes powup { from { transform: translateY(0) scale(1.3); } to { transform: translateY(-26px) scale(1); opacity: 0; } }
+.boss .stamp { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-6deg) scale(0); font-family: var(--label); font-weight: 700; font-size: 21px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); padding: 4px 12px 6px; box-shadow: 0 0 0 3px var(--blue); background: #fff; white-space: nowrap; z-index: 3; }
+.boss.beaten .stamp { animation: stamp .9s steps(3) .3s forwards; }
+@keyframes stamp { 0% { transform: translate(-50%, -50%) rotate(-6deg) scale(1.6); } 34%, 100% { transform: translate(-50%, -50%) rotate(-6deg) scale(1); } }
+.boss.beaten .mon { visibility: hidden; }
+.boss.back .mon { animation: walkin .5s steps(6); }
+@keyframes walkin { 0% { transform: translateX(160px); } 100% { transform: none; } }
+.boss .fresh { position: absolute; right: 12px; top: 34px; z-index: 2; font-family: var(--label); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; background: var(--yellow); color: var(--ink); padding: 1px 6px 3px; box-shadow: 0 0 0 2px var(--ink); animation: blinkon .4s steps(1) 4; }
+.boss-body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -3px 0 0 var(--ink); }
+.boss-body h3 { font-size: clamp(1.9rem, 1.5rem + 1vw, 2.5rem); line-height: .9; text-wrap: balance; }
+.boss-body h3::before { content: "\201C"; } .boss-body h3::after { content: "\201D"; }
+.boss-body .looks { margin: 0; color: var(--ink-soft); font-size: 15.5px; line-height: 1.45; }
+.boss-body .how { margin: 6px 0 0; font-family: var(--label); font-size: 15px; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); }
+.fix { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 7px; font-size: 15px; line-height: 1.4; }
+.fix li { position: relative; padding-left: 24px; }
+.fix li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 10px; height: 10px; background: var(--paper); box-shadow: 0 0 0 2px var(--ink); }
+.fix li.on::before { background: var(--blue); box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 2px #fff; animation: chk .2s steps(2); }
+.boss-cta { align-self: flex-start; margin-top: auto; border: 0; background: none; padding: 6px 0; font-family: var(--label); font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 0 var(--ink); }
+.boss-cta::after { content: " >"; }
+.boss-cta:hover { color: var(--blue); box-shadow: 0 3px 0 0 var(--blue); }
+.boss-cta:hover::after { content: " >>"; }
+@media (max-width: 1100px) { .bosses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .bosses { grid-template-columns: 1fr; gap: calc(var(--u) * 7); } .arena { height: 190px; } }
+
+/* minions: the small everyday ones */
+.minions { margin-top: clamp(48px, 6vw, 88px); display: grid; gap: 16px; }
+.minions .kicker { color: var(--ink-soft); }
+.minion-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 10px; max-width: 900px; }
+@media (max-width: 900px) { .minion-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.minion { position: relative; border: 0; background: none; padding: 8px 4px 6px; display: grid; justify-items: center; gap: 6px; font-family: var(--label); font-size: 15px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; text-align: center; line-height: 1; }
+.minion .tile { width: 84px; height: 84px; display: grid; place-items: center; background: #fff; box-shadow: -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink); transition: transform .1s steps(2); overflow: hidden; }
+.minion:hover .tile, .minion:focus-visible .tile { transform: translate(-2px, -2px); filter: drop-shadow(4px 4px 0 var(--blue)); }
+.minion:hover, .minion:focus-visible { color: var(--ink); }
+.minion:hover canvas { animation: shiver .3s steps(2) infinite; }
+.minion:active .tile { transform: translate(1px, 1px); filter: none; }
+.minion.kicked canvas { visibility: hidden; }
+.minion.kicked .tile::after { content: "ok"; font-family: var(--label); font-size: 18px; color: var(--blue); }
+.minion-note { margin: 0; min-height: 3em; max-width: 70ch; color: var(--ink-soft); font-size: 15px; }
+.minion-note b { color: var(--ink); font-weight: 500; }
+@media (max-width: 700px) { .minion-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } .minion .tile { width: 76px; height: 76px; } .minion { font-size: 14px; } }
 
 /* inventory */
 .items { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 44px); }
@@ -335,26 +373,15 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
   .throw .btn { min-height: 44px; }
   .throw-note { font-size: 12px; white-space: nowrap; bottom: calc(100% + var(--u) + 5px); }
   .throw-note .long { display: none; } .throw-note .short { display: inline; }
-  .beasts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 5); }
-  .beast { padding: 10px 10px 12px; gap: 6px; }
-  .beast .stage { height: 92px; padding-bottom: 8px; }
-  .beast .name { font-size: 1.5rem; }
-  .beast .desc { font-size: 13px; line-height: 1.4; }
-  .beast .weak { font-size: 12.5px; }
-  .beast .danger { right: 8px; top: 8px; gap: 2px; }
-  .beast .danger i { width: 6px; height: 6px; }
-  .beast .stamp { font-size: 14px; padding: 4px 6px; }
 }
 @media (max-height: 780px) and (min-width: 761px) { .lede { display: none; } }
 @media (max-height: 720px) and (max-width: 760px) { .lede { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .blink, .beast.back .mon { animation: none; }
-  .beast.kicked .stamp { animation: none; transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
   .reveal, .type { opacity: 1 !important; animation: none !important; }
   .path { clip-path: none !important; }
   .item.reveal .slot canvas, .stop.reveal .pin { transform: none; opacity: 1; }
-  .btn, .beast, .chip span, .coinopt span { transition: none; }
-  .btn:hover::after, .beast:hover .mon, .beast:hover .stage::before, .beast:hover .danger i.on, .item:hover .slot canvas, .stop:hover .pin canvas, .coin-op.in, .ng[open], .ng-field.bad, .type::after, .beast .fresh { animation: none; }
+  .btn, .boss, .minion, .chip span, .coinopt span { transition: none; }
+  .btn:hover::after, .arena:hover .mon, .arena:hover::before, .arena.shake, .boss .pow, .minion:hover canvas, .item:hover .slot canvas, .stop:hover .pin canvas, .coin-op.in, .ng[open], .ng-field.bad, .type::after, .boss .fresh { animation: none; }
 }

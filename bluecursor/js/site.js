@@ -5,21 +5,50 @@
   var $ = function (id) { return document.getElementById(id); };
   var EMAIL = 'hello@bluecursor.agency'; /* PLACEHOLDER: replace with the real address (also in index.html) */
 
-  /* ---------- the bestiary: edit names and lines here ---------- */
-  var BEASTS = [
-    { id: 'bad_ux',        name: 'Bad UX',        danger: 5, desc: 'Points five ways at once. Users pick the sixth: leaving.',  weak: 'User flows mapped before a single pixel.' },
-    { id: 'ugly_ui',       name: 'Ugly UI',       danger: 4, desc: 'Believes more gradients means more premium.',               weak: 'A calm, consistent visual system.' },
-    { id: 'scary_spacing', name: 'Scary Spacing', danger: 3, desc: '8px here, 13px there, 7px for luck.',                       weak: 'One spacing scale. No exceptions.' },
-    { id: 'popup',         name: 'Pop-up',        danger: 3, desc: 'Asks for your email before saying hello.',                  weak: 'Asking once, at the right moment.' },
-    { id: 'cookie_banner', name: 'Cookie Banner', danger: 2, desc: 'Covers half the screen and calls it a welcome.',            weak: 'A small, honest consent pattern.' },
-    { id: 'lorem_ipsum',   name: 'Lorem Ipsum',   danger: 2, desc: 'Promises the real copy is coming. It never is.',            weak: 'Real content from the first draft.' },
-    { id: 'loading',       name: 'Still Loading', danger: 3, desc: 'Spins forever. Explains nothing.',                          weak: 'Skeletons, feedback, honest progress.' },
-    { id: 'error_404',     name: '404',           danger: 2, desc: 'Got lost and took your users along.',                       weak: 'Helpful empty and error states.' },
-    { id: 'logo_bigger',   name: 'Logo Bigger',   danger: 4, desc: 'Grows a little in every review round.',                     weak: 'Hierarchy that makes the brand obvious.' },
-    { id: 'scope_creep',   name: 'Scope Creep',   danger: 5, desc: 'Just one more small thing. Then another.',                  weak: 'Clear scope and honest trade-offs.' },
-    { id: 'deadline',      name: 'Deadline',      danger: 5, desc: 'Was due yesterday. Still running at you.',                  weak: 'Short rounds, real screens, early.' },
-    { id: 'dark_pattern',  name: 'Dark Pattern',  danger: 4, desc: 'Pre-checks boxes when nobody is looking.',                  weak: 'Design that earns the click.' }
+  /* ---------- boss fights: the real problems. Edit the copy here. ----------
+     quote = how a founder says it, looks = how it shows up, fix = what we do, ask = what is prefilled in the form */
+  var BOSSES = [
+    { id: 'boss_funnel', name: 'The Leaky Funnel', quote: 'People sign up and never come back.',
+      looks: 'Signups go up, active users do not, and nobody can say where people drop off.',
+      fix: ['We map the first session, step by step.', 'We cut everything between signup and first value.', 'You get an onboarding flow, designed screen by screen.'],
+      ask: 'People sign up but do not become active users.' },
+    { id: 'boss_stare', name: 'The Blank Stare', quote: 'Nobody gets what we do.',
+      looks: 'Visitors read the page, nod and leave. Every demo starts with ten minutes of explaining.',
+      fix: ['We find the one sentence that lands.', 'We redesign the first screen around it.', 'Your website and your product tell the same story.'],
+      ask: 'People do not understand what our product does.' },
+    { id: 'boss_franken', name: 'The Frankenproduct', quote: 'Every screen looks like a different app.',
+      looks: 'Three button styles, five greys, and each new feature adds one more. The product grew faster than its design.',
+      fix: ['We audit what exists and keep what works.', 'We build one system: tokens, components, rules.', 'Designers and developers ship the same thing.'],
+      ask: 'Our product looks inconsistent from screen to screen.' },
+    { id: 'boss_bottleneck', name: 'The Design Bottleneck', quote: 'Developers are waiting on designs.',
+      looks: 'The founder designs at midnight. Tickets sit in "needs design". Releases slip for reasons nobody planned.',
+      fix: ['A designer inside your team, not beside it.', 'Weekly rounds with real screens.', 'Specs developers can build from without a meeting.'],
+      ask: 'Design is slowing our team down.' },
+    { id: 'boss_pile', name: 'The Feature Pile', quote: 'We kept adding. Now nobody can find anything.',
+      looks: 'There is a "More" menu inside the "More" menu. New users feel lost and old users build workarounds.',
+      fix: ['We look at what people actually use.', 'We rebuild navigation around their jobs.', 'We cut or hide the rest, with reasons.'],
+      ask: 'Our product has become too complicated to use.' },
+    { id: 'boss_demo', name: 'The Demo Day Dragon', quote: 'The demo is in two weeks and it looks unfinished.',
+      looks: 'It works. It does not look like it works. Investors and first customers decide in seconds.',
+      fix: ['A focused sprint on the screens people will see.', 'A prototype that looks and feels real.', 'Planned backwards from your date.'],
+      ask: 'We have a demo or launch coming and the product looks unfinished.' }
   ];
+  /* the small everyday ones (the same monsters Blue Cursor fights in the hero) */
+  var BEASTS = [
+    { id: 'bad_ux',        name: 'Bad UX',        desc: 'Points five ways at once. Users pick the sixth: leaving.',  weak: 'user flows mapped before a single pixel.' },
+    { id: 'ugly_ui',       name: 'Ugly UI',       desc: 'Believes more gradients means more premium.',               weak: 'a calm, consistent visual system.' },
+    { id: 'scary_spacing', name: 'Scary Spacing', desc: '8px here, 13px there, 7px for luck.',                       weak: 'one spacing scale, no exceptions.' },
+    { id: 'popup',         name: 'Pop-up',        desc: 'Asks for your email before saying hello.',                  weak: 'asking once, at the right moment.' },
+    { id: 'cookie_banner', name: 'Cookie Banner', desc: 'Covers half the screen and calls it a welcome.',            weak: 'a small, honest consent pattern.' },
+    { id: 'lorem_ipsum',   name: 'Lorem Ipsum',   desc: 'Promises the real copy is coming. It never is.',            weak: 'real content from the first draft.' },
+    { id: 'loading',       name: 'Still Loading', desc: 'Spins forever. Explains nothing.',                          weak: 'skeletons, feedback, honest progress.' },
+    { id: 'error_404',     name: '404',           desc: 'Got lost and took your users along.',                       weak: 'helpful empty and error states.' },
+    { id: 'logo_bigger',   name: 'Logo Bigger',   desc: 'Grows a little in every review round.',                     weak: 'hierarchy that makes the brand obvious.' },
+    { id: 'scope_creep',   name: 'Scope Creep',   desc: 'Just one more small thing. Then another.',                  weak: 'clear scope and honest trade-offs.' },
+    { id: 'deadline',      name: 'Deadline',      desc: 'Was due yesterday. Still running at you.',                  weak: 'short rounds with real screens, early.' },
+    { id: 'dark_pattern',  name: 'Dark Pattern',  desc: 'Pre-checks boxes when nobody is looking.',                  weak: 'design that earns the click.' }
+  ];
+  var openGame = null;   /* set by the New game form below */
 
   /* ---------- pixel canvases: <canvas class="px" data-sprite data-anim data-fps data-scale> ---------- */
   var animated = [];
@@ -36,25 +65,66 @@
   }
   function tick(now) { animated.forEach(function (a) { if (a.c.dataset.paused === '1') return; var n = PX.frames(a.c.dataset.sprite, a.c.dataset.anim || a.anim).length, i = Math.floor(now / 1000 * a.fps) % n; if (i !== a.i) { a.i = i; paint(a.c, a.c.dataset.anim || a.anim, i); } else if (a.v !== a.c.dataset.variant) { a.v = a.c.dataset.variant; paint(a.c, a.c.dataset.anim || a.anim, i); } }); requestAnimationFrame(tick); }
 
-  /* ---------- bestiary cards ---------- */
-  var beasts = $('beasts');
+  /* ---------- boss cards ---------- */
+  var small = matchMedia('(max-width: 700px)').matches, POW = ['POW!', 'BAM!', 'WHAM!', 'BONK!', 'ZAP!'];
+  var bossWrap = $('bosses'), hasBuff = !PX.sprite('cursor_buff').placeholder;
+  BOSSES.forEach(function (b) {
+    var card = document.createElement('article'); card.className = 'boss reveal'; card.dataset.hp = '3';
+    card.innerHTML =
+      '<button class="arena" type="button" aria-label="Send Blue Cursor at ' + b.name + '">' +
+        '<span class="hp" aria-hidden="true"><b>' + b.name + '</b><span><i></i></span></span>' +
+        '<canvas class="px champ" data-sprite="cursor" data-anim="idle" data-fps="2" data-scale="2" aria-hidden="true"></canvas>' +
+        '<canvas class="px mon" data-sprite="' + b.id + '" data-anim="move" data-fps="6" data-scale="' + (small ? 2 : 3) + '" aria-hidden="true"></canvas>' +
+        '<span class="stamp" aria-hidden="true">Handled</span><span class="prompt" aria-hidden="true">Click to fight</span>' +
+      '</button>' +
+      '<div class="boss-body"><h3>' + b.quote + '</h3><p class="looks">' + b.looks + '</p>' +
+        '<p class="how">How we beat it</p><ul class="fix">' + b.fix.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
+        '<button class="boss-cta" type="button">This is us</button></div>';
+    var arena = card.querySelector('.arena'), mon = card.querySelector('.mon'), champ = card.querySelector('.champ'), ticks = card.querySelectorAll('.fix li');
+    if (!reduce) mon.dataset.variant = 'ink';   /* an unknown silhouette until it scrolls into view */
+    function strike(sprite, anim, fps) { champ.dataset.sprite = sprite; champ.dataset.anim = anim; champ.dataset.fps = fps; champ.width = 0; }
+    function win() {
+      card.classList.add('beaten'); bump();
+      if (!reduce) { var r = mon.getBoundingClientRect(); PX.fling(b.id, r.left + r.width / 2, r.top + r.height / 2, +mon.dataset.scale, .85); }
+      strike(hasBuff ? 'cursor_buff' : 'cursor', hasBuff ? 'flex' : 'cheer', 6);
+      ticks.forEach(function (li, i) { setTimeout(function () { li.classList.add('on'); }, reduce ? 0 : 350 + i * 220); });
+      setTimeout(function () { strike('cursor', 'idle', 2); }, 1700);
+      if (!reduce) setTimeout(function () { card.classList.remove('beaten', 'busy'); card.classList.add('back'); card.dataset.hp = '3'; mon.dataset.anim = 'move'; }, 5200);
+    }
+    arena.addEventListener('click', function () {
+      if (card.classList.contains('busy')) return; card.classList.add('busy'); card.classList.remove('back');
+      if (reduce) { card.dataset.hp = '0'; win(); return; }
+      var n = 0;
+      (function hit() {
+        n++; mon.dataset.anim = 'hit'; card.dataset.hp = String(3 - n);
+        if (n % 2 && hasBuff) strike('cursor_buff', 'punch', 12); else strike('cursor', 'kick', 12);
+        champ.style.transform = 'translateX(' + (small ? 20 : 46) + 'px)';
+        arena.classList.remove('shake'); void arena.offsetWidth; arena.classList.add('shake');
+        var w = document.createElement('span'); w.className = 'pow'; w.setAttribute('aria-hidden', 'true'); w.textContent = POW[(n + b.id.length) % POW.length]; w.style.left = (38 + n * 9) + '%'; w.style.top = (30 + (n % 2) * 14) + '%'; arena.appendChild(w); setTimeout(function () { w.remove(); }, 520);
+        setTimeout(function () { champ.style.transform = ''; strike('cursor', 'idle', 2); if (n < 3) { mon.dataset.anim = 'move'; setTimeout(hit, 170); } else win(); }, 330);
+      })();
+    });
+    card.querySelector('.boss-cta').addEventListener('click', function () { if (openGame) openGame(this, b.ask); else location.hash = '#contact'; });
+    bossWrap.appendChild(card);
+  });
+
+  /* ---------- minions ---------- */
+  var beasts = $('beasts'), minionNote = $('minion-note'), noteHome = minionNote.textContent;
   BEASTS.forEach(function (b) {
-    var el = document.createElement('button'); el.type = 'button'; el.className = 'beast reveal'; el.setAttribute('aria-label', b.name + '. ' + b.desc + ' Weakness: ' + b.weak + ' Press to let Blue Cursor handle it.');
-    var dots = ''; for (var i = 1; i <= 5; i++) dots += '<i' + (i <= b.danger ? ' class="on"' : '') + '></i>';
-    el.innerHTML = '<span class="danger" title="Danger ' + b.danger + ' of 5" aria-hidden="true">' + dots + '</span>' +
-      '<span class="stage"><canvas class="px mon" data-sprite="' + b.id + '" data-anim="move" data-fps="6" data-scale="' + (matchMedia('(max-width: 760px)').matches ? 2 : 3) + '" data-flip="" aria-hidden="true"></canvas><span class="stamp" aria-hidden="true">Handled</span></span>' +
-      '<span class="name">' + b.name + '</span><p class="desc">' + b.desc + '</p><p class="weak"><b>Weakness</b>' + b.weak + '</p>';
-    var mon = el.querySelector('.mon'); mon.removeAttribute('data-flip'); if (!reduce) mon.dataset.variant = 'ink';   /* an unknown silhouette until it scrolls into view */
-    el.addEventListener('pointerenter', function () { if (!el.classList.contains('kicked')) mon.dataset.anim = 'hit'; });
-    el.addEventListener('pointerleave', function () { mon.dataset.anim = 'move'; });
+    var el = document.createElement('button'); el.type = 'button'; el.className = 'minion'; el.setAttribute('aria-label', b.name + '. ' + b.desc + ' We answer with ' + b.weak);
+    el.innerHTML = '<span class="tile"><canvas class="px" data-sprite="' + b.id + '" data-anim="move" data-fps="6" data-scale="2" aria-hidden="true"></canvas></span><span>' + b.name + '</span>';
+    var mon = el.querySelector('canvas');
+    function tell() { minionNote.innerHTML = '<b>' + b.name + '.</b> ' + b.desc + ' We answer with ' + b.weak; if (!el.classList.contains('kicked')) mon.dataset.anim = 'hit'; }
+    function hush() { mon.dataset.anim = 'move'; }
+    el.addEventListener('pointerenter', tell); el.addEventListener('focus', tell); el.addEventListener('pointerleave', hush); el.addEventListener('blur', hush);
     el.addEventListener('click', function () {
-      if (el.classList.contains('kicked')) return;
-      el.classList.remove('back'); el.classList.add('kicked'); mon.dataset.anim = 'hit'; bump();
-      if (!reduce) { var r = mon.getBoundingClientRect(); PX.fling(b.id, r.left + r.width / 2, r.top + r.height / 2, +mon.dataset.scale, .8); }
-      setTimeout(function () { el.classList.remove('kicked'); el.classList.add('back'); mon.dataset.anim = 'move'; }, reduce ? 1800 : 2600);
+      tell(); if (el.classList.contains('kicked')) return; el.classList.add('kicked'); bump();
+      if (!reduce) { var r = mon.getBoundingClientRect(); PX.fling(b.id, r.left + r.width / 2, r.top + r.height / 2, 2, .8); }
+      setTimeout(function () { el.classList.remove('kicked'); mon.dataset.anim = 'move'; }, reduce ? 1800 : 2600);
     });
     beasts.appendChild(el);
   });
+  beasts.addEventListener('pointerleave', function () { minionNote.textContent = noteHome; });
 
   document.querySelectorAll('canvas[data-sprite]').forEach(mount);
   if (!reduce) requestAnimationFrame(tick);
@@ -89,7 +159,7 @@
   if (fine) {
     var arrow = cursorUrl('cursor_px', 2), hand = cursorUrl('pointer_hand', 2), css = '';
     if (arrow) css += 'html{cursor:url(' + arrow + ') 0 0,auto}';
-    if (hand) css += 'a,button,.beast,.chip,.coinopt,.chip input,.coinopt input,.stop .pin,[role=button]{cursor:url(' + hand + ') 10 0,pointer}';
+    if (hand) css += 'a,button,.arena,.minion,.chip,.coinopt,.chip input,.coinopt input,.stop .pin,[role=button]{cursor:url(' + hand + ') 10 0,pointer}';
     if (arrow) css += 'input[type=text],input[type=email],textarea{cursor:text}';
     if (css) { var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
   }
@@ -114,7 +184,7 @@
   /* loading in: scanline reveals, typed labels, silhouettes that become monsters */
   function arrived(e, delay) {
     e.style.setProperty('--d', delay + 'ms'); e.classList.add('in');
-    if (e.classList.contains('beast')) {
+    if (e.classList.contains('boss')) {
       var mon = e.querySelector('.mon');
       setTimeout(function () { mon.dataset.variant = 'white'; }, delay + 520);
       setTimeout(function () { delete mon.dataset.variant; var f = document.createElement('span'); f.className = 'fresh'; f.setAttribute('aria-hidden', 'true'); f.textContent = 'new entry'; e.appendChild(f); setTimeout(function () { f.remove(); }, 1700); }, delay + 630);
@@ -132,7 +202,22 @@
   (function () {
     var dlg = $('newgame'); if (!dlg) return;
     var form = $('ng-form'), done = $('ng-done'), say = $('ng-say'), status = $('ng-status'), opener = null;
-    var buff = !PX.sprite('cursor_buff').placeholder;
+    var buff = !PX.sprite('cursor_buff').placeholder, lastField = null;
+    var QUESTS = {
+      'Onboarding flow': 'The first five minutes. My favourite level.',
+      'Product UI': 'The screens people live in. On it.',
+      'Design system': 'One system, every screen. Good call.',
+      'Prototype': 'Clickable in days. We test before we build.',
+      'Website': 'A front door that explains itself. Yes.',
+      'Not sure yet': 'Fine. Finding out is the first quest.'
+    };
+    var COINS = {
+      'Under $5k': 'Small and sharp. We pick one thing and nail it.',
+      '$5k to $10k': 'Enough for one solid level.',
+      '$10k to $25k': 'Now we can clear a whole world.',
+      '$25k and up': 'A full campaign. Let me stretch first.',
+      'Not sure yet': 'No problem. We size it together.'
+    };
     function speak(t) { if (say.textContent === t) return; say.textContent = t; say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); }
     /* coins: one spinning coin per budget step */
     dlg.querySelectorAll('.coins').forEach(function (box) {
@@ -142,24 +227,36 @@
     form.addEventListener('change', function (e) {
       syncCoins();
       var f = e.target.closest('.ng-field'); if (f) clearBad(f);
-      if (e.target.name === 'budget') speak(e.target.value === 'Not sure yet' ? 'No problem. We can size it together.' : 'Noted. I can work with that.');
-      if (e.target.name === 'needs' && e.target.checked) speak(e.target.value === 'Not sure yet' ? 'Fine. Finding out is the first quest.' : e.target.value + '. I know that monster.');
+      if (e.target.name === 'budget') speak(COINS[e.target.value] || 'Noted.');
+      if (e.target.name === 'needs') {
+        var picked = form.querySelectorAll('input[name=needs]:checked').length;
+        if (!e.target.checked) speak(picked ? 'Dropped. Lighter backpack.' : 'Empty backpack. Pick at least one.');
+        else if (picked >= 4) speak('That is a full campaign. I brought snacks.');
+        else speak(QUESTS[e.target.value] || 'Added to the quest log.');
+      }
     });
-    form.addEventListener('focusin', function (e) { var f = e.target.closest('.ng-field'); if (f && f.dataset.say && !f.classList.contains('bad')) speak(f.dataset.say); });
+    form.addEventListener('focusout', function (e) {   /* a word when a text field is filled in */
+      var t = e.target, v = (t.value || '').trim(); if (!v) return;
+      if (t.id === 'ng-company') speak('Nice to meet you, ' + (v.length > 22 ? v.slice(0, 22) + '...' : v) + '.');
+      else if (t.id === 'ng-email' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) speak('Got it. I only write when it matters.');
+      else if (t.id === 'ng-boss' && v.length > 12) speak('I can already picture it. Bring it on.');
+    });
+    form.addEventListener('focusin', function (e) { var f = e.target.closest('.ng-field'), t = e.target; if (!f || !f.dataset.say || f.classList.contains('bad')) return; if ((t.type === 'checkbox' || t.type === 'radio') && f.querySelector('input:checked')) return; if (f === lastField) return; lastField = f; speak(f.dataset.say); });
     form.addEventListener('input', function (e) { var f = e.target.closest('.ng-field'); if (f) clearBad(f); });
     function clearStatus() { if (!form.querySelector('.ng-field.bad')) status.textContent = ''; }
     form.addEventListener('input', clearStatus); form.addEventListener('change', clearStatus);
     function clearBad(f) { f.classList.remove('bad'); var er = f.querySelector('.ng-err'); if (er) er.hidden = true; }
     function bad(f, input) { f.classList.remove('bad'); void f.offsetWidth; f.classList.add('bad'); var er = f.querySelector('.ng-err'); if (er) { er.hidden = false; if (input) input.setAttribute('aria-describedby', er.id); } }
-    function open(from) {
+    function open(from, bossText) {
       opener = from || null;
       if (!dlg.showModal) { location.hash = '#contact'; return; }
       form.hidden = false; done.hidden = true; status.textContent = '';
-      var boss = $('ng-boss'); if (lastMine && !boss.value) boss.value = lastMine.charAt(0) + lastMine.slice(1).toLowerCase();
-      speak('Player one! Tell me about the quest.');
+      var boss = $('ng-boss'); if (bossText) boss.value = bossText; else if (lastMine && !boss.value) boss.value = lastMine.charAt(0) + lastMine.slice(1).toLowerCase();
+      lastField = form.querySelector('.ng-field'); speak(bossText ? 'I know that boss. Tell me who is fighting it.' : 'Player one! Tell me about the quest.');
       scene.hold = true; scene.kick();
       dlg.showModal(); $('ng-company').focus();
     }
+    openGame = open;
     function close() { if (dlg.open) dlg.close(); }
     dlg.addEventListener('close', function () { scene.hold = false; scene.kick(); if (opener && opener.focus) opener.focus(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) close(); });
