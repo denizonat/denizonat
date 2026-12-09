@@ -13,6 +13,11 @@ Open `index.html` in a browser. There is no build step for the page itself.
 - `js/sprites.js`: generated from `art/*.js`. Do not edit by hand.
 - `art/`: the pixel art, as text. One character is one pixel; `art/palette.js` lists the colours.
 
+## Type
+
+Headlines are Jersey 25, labels and buttons Jersey 15, running text Geist, and the form's save file Geist Mono (all Google Fonts).
+They are set once as `--display`, `--label`, `--body` and `--mono` at the top of `css/site.css`. The text inside the scene uses the pixel fonts in `art/font.js`.
+
 ## Editing
 
 - Copy: headline and sections are in `index.html`; bestiary lines are in `js/site.js`; in-scene text is in `js/scene.js`.
