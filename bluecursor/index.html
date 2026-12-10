@@ -117,28 +117,38 @@
       <p class="kicker type">World map</p>
       <h2 id="levels-h">Three levels. No surprises.</h2>
     </header>
+    <!-- The world map. js/site.js lays out the winding road, the level tiles and the scattered props; without it this is a plain list. -->
     <div class="map" id="map">
-      <div class="path" aria-hidden="true"><canvas class="px walker" id="walker" data-sprite="cursor" data-anim="walk" data-fps="9" data-scale="2"></canvas></div>
-      <ol class="stops">
-        <li class="stop reveal">
-          <div class="pin"><canvas class="px" data-sprite="step_talk" data-scale="3" aria-hidden="true"></canvas></div>
-          <p class="lvl">Level 1</p>
-          <h3>Talk</h3>
-          <p>One call to understand the product, the users and the deadline.</p>
-        </li>
-        <li class="stop reveal">
-          <div class="pin"><canvas class="px" data-sprite="step_design" data-scale="3" aria-hidden="true"></canvas></div>
-          <p class="lvl">Level 2</p>
-          <h3>Design</h3>
-          <p>Weekly rounds. You review real screens, not slide decks.</p>
-        </li>
-        <li class="stop reveal">
-          <div class="pin"><canvas class="px" data-sprite="step_ship" data-anim="idle" data-fps="6" data-scale="3" aria-hidden="true"></canvas></div>
-          <p class="lvl">Level 3</p>
-          <h3>Ship</h3>
-          <p>Clean handoff with specs, and we stay close while it goes live.</p>
-        </li>
-      </ol>
+      <div class="map-board" id="map-board">
+        <canvas class="map-canvas" id="map-canvas" aria-hidden="true"></canvas>
+        <canvas class="px walker" id="walker" data-sprite="cursor" data-anim="idle" data-fps="9" data-scale="2" aria-hidden="true"></canvas>
+        <ol class="stops">
+          <li class="stop reveal">
+            <div class="pin"><canvas class="px" data-sprite="step_talk" data-scale="3" aria-hidden="true"></canvas></div>
+            <div class="stop-card">
+              <p class="lvl">Level 1</p>
+              <h3>Talk</h3>
+              <p>One call to understand the product, the users and the deadline.</p>
+            </div>
+          </li>
+          <li class="stop reveal">
+            <div class="pin"><canvas class="px" data-sprite="step_design" data-scale="3" aria-hidden="true"></canvas></div>
+            <div class="stop-card">
+              <p class="lvl">Level 2</p>
+              <h3>Design</h3>
+              <p>Weekly rounds. You review real screens, not slide decks.</p>
+            </div>
+          </li>
+          <li class="stop reveal">
+            <div class="pin"><canvas class="px" data-sprite="step_ship" data-anim="idle" data-fps="6" data-scale="3" aria-hidden="true"></canvas></div>
+            <div class="stop-card">
+              <p class="lvl">Level 3</p>
+              <h3>Ship</h3>
+              <p>Clean handoff with specs, and we stay close while it goes live.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 

@@ -22,11 +22,11 @@
     dark_pattern:  { tag: 'DARK PATTERN',    moves: ['select', 'trash', 'punch'] },
     gremlin:       { tag: 'A PROBLEM',       moves: ['kick', 'punch', 'click', 'select', 'trash', 'undo'] },
     /* the big ones from the "boss fights" section. One walks in at the start of every level. */
-    boss_funnel:     { tag: 'LEAKY FUNNEL',      moves: ['punch', 'kick'], speed: 13 },
-    boss_stare:      { tag: 'BLANK STARE',       moves: ['punch', 'kick'], speed: 13 },
-    boss_franken:    { tag: 'FRANKENPRODUCT',    moves: ['punch', 'select'], speed: 13 },
-    boss_bottleneck: { tag: 'DESIGN BOTTLENECK', moves: ['punch', 'kick'], speed: 13 },
-    boss_pile:       { tag: 'FEATURE PILE',      moves: ['punch', 'select'], speed: 13 },
+    boss_funnel:     { tag: 'LEAKY FUNNEL',      moves: ['click'], speed: 13 },
+    boss_stare:      { tag: 'BLANK STARE',       moves: ['undo'], speed: 13 },
+    boss_franken:    { tag: 'FRANKENPRODUCT',    moves: ['select'], speed: 13 },
+    boss_bottleneck: { tag: 'DESIGN BOTTLENECK', moves: ['punch'], speed: 13 },
+    boss_pile:       { tag: 'FEATURE PILE',      moves: ['shrink'], speed: 13 },
     boss_demo:       { tag: 'DEMO DAY DRAGON',   moves: ['punch', 'kick'], speed: 15 }
   };
   var BOSSES = ['boss_funnel', 'boss_stare', 'boss_franken', 'boss_bottleneck', 'boss_pile', 'boss_demo'];
