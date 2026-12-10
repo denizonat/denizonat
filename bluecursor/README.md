@@ -72,6 +72,8 @@ Keep them true. Update the text and both dates at the top of the page when any o
 - you pick a host (the policy says "our web hosting provider"; name it if you like);
 - the company name or address changes. Both pages name Blue Cursor LLC and its mailing address in the first section and under Contact, and every footer carries the name.
 
+The terms send disputes to individual arbitration run by the American Arbitration Association (AAA), with a 30 day opt-out by email. Two things follow: watch the inbox for messages titled "Arbitration opt-out" or "Dispute notice" and keep them, and know that the AAA asks businesses to register a consumer arbitration clause with it and charges for that, at the latest when a consumer case is filed.
+
 The policy also makes promises someone has to keep: answer privacy requests within 30 days, and delete enquiries that did not become a project 24 months after the last contact, from the inbox and from Formspree.
 
 The scenes at the top (`img/privacy.svg`, `img/terms.svg`) and `img/logo.svg` are drawn by `tools/shots.js`.
