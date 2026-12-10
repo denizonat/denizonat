@@ -70,7 +70,7 @@ Keep them true. Update the text and both dates at the top of the page when any o
 - you add analytics, a cookie, an embed, a chat widget, a newsletter or any other third party code (the policy says there is none);
 - you change the form fields, the form service or the email provider;
 - you pick a host (the policy says "our web hosting provider"; name it if you like);
-- the company name or address changes. The pages say "Blue Cursor, Wyoming, United States"; put the registered name and a mailing address there once you have them.
+- the company name or address changes. Both pages name Blue Cursor LLC and its mailing address in the first section and under Contact, and every footer carries the name.
 
 The policy also makes promises someone has to keep: answer privacy requests within 30 days, and delete enquiries that did not become a project 24 months after the last contact, from the inbox and from Formspree.
 
