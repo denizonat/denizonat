@@ -35,6 +35,8 @@ They are set once as `--display`, `--label`, `--body` and `--mono` at the top of
 
 ## Interactions
 
+- Pointing at a problem: click a monster in the hero and YOU notices it ("whoa, bad ux!"), then Blue Cursor answers ("don't worry, i've got it."). The lines are the lists at the top of `js/scene.js` (`YOU_SPOT`, `BC_REPLY`). Each monster gets one reaction, a running conversation is never cut off, and three fast clicks get a teasing line instead (`YOU_SPAM`, `BC_SPAM`); the fourth still calls the ultimate.
+- High five: every third problem you pointed at ends with one, once Blue Cursor is back at YOU's side and the road is clear (`YOU_FIVE`, `BC_FIVE`). He has no hands, so he uses the corner of his arrow. YOU's raised arm is the `you_arm` sprite in `art/you.js`.
 - Type a problem in the bar under the scene and press Enter: it walks in as a monster with your label and gets handled.
 - Click a monster in the scene to send Blue Cursor after it (aim brackets show what you are pointing at); click empty road to call one in.
 - Blue Cursor has seven moves, chosen per monster: kick, punch (the muscular arms), click, select and DEL, drag to the trash, Ctrl+Z, and shrink (for "Logo bigger").

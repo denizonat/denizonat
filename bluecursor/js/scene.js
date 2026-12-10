@@ -34,6 +34,15 @@
   var KEYWORDS = [[/SIGN ?UP|ONBOARD|CHURN|FUNNEL|RETENTION|ACTIVAT|DROP ?OFF/, 'boss_funnel'], [/UNDERSTAND|EXPLAIN|MESSAG|POSITION|NOBODY GETS|UNCLEAR/, 'boss_stare'], [/INCONSIST|DESIGN SYSTEM|MESSY|FRANKEN|MISMATCH/, 'boss_franken'], [/BOTTLENECK|WAITING|NO DESIGNER|DEVELOPERS?|BACKLOG/, 'boss_bottleneck'], [/COMPLEX|COMPLICAT|NAVIGAT|TOO MANY|CLUTTER|BLOAT/, 'boss_pile'], [/DEMO|INVESTOR|PITCH|UNFINISHED/, 'boss_demo'], [/UX|FLOW|CONFUS|DROP/, 'bad_ux'], [/UI|UGLY|COLOU?R|FONT|LOOK/, 'ugly_ui'], [/SPAC|PADDING|MARGIN|ALIGN|LAYOUT|GAP/, 'scary_spacing'], [/POP|MODAL|BANNER AD/, 'popup'], [/COOKIE|GDPR|CONSENT/, 'cookie_banner'], [/LOREM|COPY|TEXT|CONTENT/, 'lorem_ipsum'], [/LOAD|SLOW|SPEED|PERF/, 'loading'], [/404|BUG|ERROR|BROKEN/, 'error_404'], [/LOGO|BRAND/, 'logo_bigger'], [/SCOPE|FEATURE|CREEP/, 'scope_creep'], [/DEADLINE|LATE|TIME|LAUNCH|ASAP/, 'deadline'], [/DARK|TRICK|SPAM/, 'dark_pattern']];
   var QUIPS = ['got it.', 'on it.', 'mine.', 'next.', 'handled.', 'easy.', 'fixed.', 'not today.', 'sorted.', 'you keep going.', 'all good.', 'bye.', 'done.', 'i\'ve got you.'];
   var YOU_LINES = ['nice day.', 'what a walk.', 'so peaceful.', 'did you hear that?', 'smooth road.', 'love this path.', 'la la la.', 'good coffee.', 'making progress.', 'was that a bird?', 'easy launch.', 'no blockers!'];
+  /* what the two of them say when you point at a problem. {x} is the problem's name. Short lines only: the bubble has to fit a phone. */
+  var YOU_SPOT = ['whoa, {x}!', 'uh oh. {x}.', 'yikes! {x}!', 'eek, {x}!', 'oh no, {x}!', 'not {x} again!', 'is that {x}?', 'ugh. {x}.', 'look out! {x}!', 'help! {x}!', '{x}? here?', 'hey, {x}!'];
+  var BC_REPLY = ['don\'t worry, i\'ve got it.', 'relax. i\'ve got this.', 'keep walking. mine.', 'leave it to me.', 'on it. sip your coffee.', 'already on it.', 'that one is mine.', 'no problem. watch.', 'consider it gone.', 'i see it. you walk.', 'stay cool. my job.', 'not on my watch.'];
+  /* for people who click a lot */
+  var YOU_SPAM = ['ok, ok, i get it!', 'so many problems!', 'they are everywhere!', 'one at a time!', 'i can\'t look.'];
+  var BC_SPAM = ['i can do this all day.', 'one click is plenty.', 'heard you the first time.', 'easy. i\'m right here.', 'save some for later.'];
+  /* the high five. YOU did nothing, as always. */
+  var YOU_FIVE = ['good job!', 'nice one!', 'high five!', 'teamwork!', 'well played.', 'what a team.'];
+  var BC_FIVE = ['we did it together!', 'couldn\'t do it without you.', 'great teamwork.', 'you walked so well.', 'team effort.', 'all you, boss.'];
   var IMPACT = ['POW!', 'BONK!', 'ZAP!', 'BYE!', 'YEET!', 'WHAM!', 'NOPE!', 'OOF!'];
   var PUNCH = ['BAM!', 'KAPOW!', 'BOOM!', 'SMACK!'];
   /* the road has stages; each one changes the sky. c = tint (r,g,b), a = strength at the horizon */
@@ -191,10 +200,11 @@
   };
   P.pointer = function (e) {
     var p = this.toLocal(e), en = this.enemyAt(p.x, p.y);
-    if (en) { en.priority = true; this.fx.push({ sprite: 'ring', anim: 'idle', x: p.x, y: p.y, t: 0, fps: 14, center: true }); }
+    if (en) { en.priority = true; this.fx.push({ sprite: 'ring', anim: 'idle', x: p.x, y: p.y, t: 0, fps: 14, center: true }); this.react(en); }
     else this.spawn();
     var now = this.time; this.clicks = (this.clicks || []).filter(function (c) { return now - c < 1.6; }); this.clicks.push(now);
     if (this.clicks.length >= 4) { this.ultAsk = true; this.clicks = []; }   /* a burst of clicks calls the ultimate */
+    else if (this.clicks.length === 3) this.nag();
     if (this.opts.onPoke) this.opts.onPoke();
   };
 
@@ -224,12 +234,41 @@
     this.lastMove = m; return m;
   };
   P.sfx = function (name) { if (this.opts.onSfx) this.opts.onSfx(name); };
-  P.say = function (who, str) { this.bubbles = [{ who: who, str: str, life: 2.2 }]; };
+  /* One bubble at a time. While the two are mid-conversation, passing remarks (force not set) are dropped instead of cutting in. */
+  P.say = function (who, str, force, life) { if (!force && this.time < (this.talkUntil || 0)) return; this.bubbles = [{ who: who, str: str, life: life || 2.2 }]; };
+  /* a line from a list, never the same one twice in a row, and only one that fits the scene's width */
+  P.line = function (key, list, x) {
+    var fname = FONTS.big ? 'big' : 'small', f = font(fname), max = this.W - 16, bags = this.bags || (this.bags = {}), bag = bags[key], i, s;
+    if (!bag || !bag.length) bag = bags[key] = shuffle(list);
+    for (i = bag.length - 1; i >= 0; i--) { s = x == null ? bag[i] : bag[i].replace('{x}', x); if (textWidth(f, clean(fname, s)) <= max) { bag.splice(i, 1); return s; } }
+    bags[key] = null; return null;
+  };
+  /* YOU speaks now, Blue Cursor answers a moment later */
+  P.chat = function (youStr, bcStr) {
+    this.say('you', youStr, true, 1.25); this.script = [{ at: this.time + 1, who: 'bc', str: bcStr }];
+    this.talkUntil = this.time + 2.9; this.reactAt = this.talkUntil + 1.2; this.youTalk = Math.max(this.youTalk, 7);
+  };
+  /* You pointed at a problem: YOU notices it, Blue Cursor says he has it. Once per problem, never over a conversation that is still going,
+     and with a pause after each one, so clicking fast does not turn the scene into a wall of bubbles. */
+  P.react = function (en) {
+    if (this.reduce || en.called) return; en.called = true;
+    if (this.five || this.time < (this.talkUntil || 0) || this.time < (this.reactAt || 0) || this.bc.state === 'ult') return;
+    var x = String(en.label).toLowerCase().replace(/[!?.\s]+$/, '');
+    this.chat(this.line('spot', YOU_SPOT, x) || 'uh oh!', this.line('reply', BC_REPLY) || 'mine.');
+  };
+  /* three quick clicks: they tease you about it, once in a while. The fourth click calls the ultimate. */
+  P.nag = function () {
+    if (this.reduce || this.five || this.time < (this.nagAt || 0) || this.bc.state === 'ult') return;
+    this.nagAt = this.time + 10;
+    this.chat(this.line('spamYou', YOU_SPAM) || 'ok, ok!', this.line('spamBc', BC_SPAM) || 'easy.');
+  };
   P.resolve = function (e) {
     this.fixed++;
     if (Math.random() < .45 || e.mine) this.say('bc', pick(QUIPS));
     this.words.push({ str: '+1', x: this.bc.x + 6, y: this.ground - sprite('cursor').h - 22, vy: -14, life: .9, color: PAL.b || '#2a5bff', font: 'small' });
     if (this.fixed % 10 === 0) { if (sprite('cursor_buff').placeholder) this.bc.cheer = .9; else this.bc.flex = 1.3; this.say('you', 'smooth road.'); this.fx.push({ sprite: 'heart', anim: 'idle', x: this.youX + 14, y: this.ground - 50, t: 0, fps: 4, center: true, loops: 3, vy: -7 }); }
+    /* every third problem you pointed at earns a high five, if there is a quiet moment for one */
+    if (e.called) { this.calls = (this.calls || 0) + 1; if (this.calls % 3 === 2 && this.time >= (this.fiveAt || 0)) this.fiveAsk = this.time; }
     if (this.opts.onFix) this.opts.onFix(this.fixed, e);
   };
 
@@ -263,7 +302,7 @@
     if ((bc.state === 'escort' || bc.state === 'return' || bc.state === 'dash') && this.ultCool <= 0 && (live.length >= 5 || (this.ultAsk && live.length >= 2))) {
       bc.state = 'ult'; this.sfx('charge'); bc.t = 0; bc.done = false; bc.flex = 0; this.ultAsk = false; this.ultN = 0; this.queue = this.queue.filter(function (q) { return q.mine; }); this.rushing = 0; this.spawnIn = 3.2;
       live.forEach(function (en) { en.state = 'frozen'; en.t = 0; en.priority = false; }); live = [];
-      this.say('bc', 'enough.');
+      this.script = []; this.five = null; this.fiveAsk = null; this.talkUntil = 0; this.say('bc', 'enough.', true);
     } else if (this.ultAsk && live.length < 2) this.ultAsk = false;
     if (bc.state === 'ult') {
       bc.x -= V * dt;
@@ -273,7 +312,7 @@
     this.flash = Math.max(0, (this.flash || 0) - dt);
     if (bc.state === 'escort' || bc.state === 'return') {
       var want = live[0];
-      if (want && (want.priority || want.x - bc.x < Math.max(84, this.W * .32))) { bc.state = 'dash'; bc.target = want; bc.t = 0; }
+      if (want && (want.priority || (!this.five && want.x - bc.x < Math.max(84, this.W * .32)))) { bc.state = 'dash'; bc.target = want; bc.t = 0; }
       else if (bc.state === 'return') { bc.x -= V * dt; if (bc.x <= this.homeX) { bc.x = this.homeX; bc.state = 'escort'; } }   /* stands still on the road until YOU catches up */
       else bc.x += (this.homeX - bc.x) * Math.min(1, dt * 6);
     }
@@ -311,6 +350,25 @@
       e = bc.target; bc.x -= V * dt; if (e.state !== 'gone') e.x -= V * dt;
       if (!bc.done && bc.t >= .1) { bc.done = true; this.sfx(bc.state === 'shrink' ? 'shrink' : 'marquee'); e.state = bc.state === 'shrink' ? 'shrinking' : 'selected'; e.t = 0; }
       if (bc.t >= 1.05) bc.state = 'return';
+    }
+    /* the conversation: lines that are due */
+    while (this.script && this.script.length && this.script[0].at <= this.time) { var ln = this.script.shift(); this.say(ln.who, ln.str, true); }
+    /* the high five: asked for after a problem you pointed at, given once Blue Cursor is back at YOU's side and the road is clear */
+    if (this.fiveAsk != null && !this.five) {
+      if (this.time - this.fiveAsk > 14) this.fiveAsk = null;
+      else if (bc.state === 'escort' && Math.abs(bc.x - this.homeX) < 1.5 && !bc.flex && (!live[0] || live[0].x - bc.x > Math.max(110, this.W * .45))) {
+        this.five = { t: 0 }; this.fiveAsk = null; this.fiveAt = this.time + 12; this.script = []; you.sip = 0; you.whistle = 0; you.nextSip = Math.max(you.nextSip, 3); you.nextWhistle = Math.max(you.nextWhistle, 4);
+        this.say('you', this.line('fiveYou', YOU_FIVE) || 'nice!', true, 1); this.talkUntil = this.time + 3; this.reactAt = this.talkUntil + .6; this.youTalk = Math.max(this.youTalk, 8);
+      }
+    }
+    if (this.five) {
+      var fv = this.five; fv.t += dt;
+      if (bc.state !== 'escort') { this.five = null; this.talkUntil = 0; }
+      else {
+        if (!fv.hit && fv.t >= .26) { fv.hit = true; this.sfx('five'); this.fx.push({ sprite: 'sparkle', anim: 'idle', x: this.youX + 13, y: this.ground - 28, t: 0, fps: 10, center: true, loops: 2 }); this.fx.push({ sprite: 'heart', anim: 'idle', x: this.youX + 13, y: this.ground - 44, t: 0, fps: 4, center: true, loops: 3, vy: -7 }); }
+        if (!fv.said && fv.t >= .8) { fv.said = true; this.say('bc', this.line('fiveBc', BC_FIVE) || 'teamwork.', true); }
+        if (fv.t >= 1.35) this.five = null;
+      }
     }
     /* enemies */
     this.enemies.forEach(function (en) {
@@ -445,7 +503,10 @@
     /* YOU */
     var ys = sprite('you'), yb = box('you'), you = this.you, yAnim = this.reduce ? 'walk' : (you.sip > 0 ? 'sip' : you.whistle > 0 ? 'whistle' : 'walk'), yf = frames('you', yAnim);
     var yi = yAnim === 'sip' ? Math.min(yf.length - 1, Math.floor((1.2 - you.sip) / 1.2 * yf.length)) : yAnim === 'whistle' ? Math.floor(t * 4) % yf.length : Math.floor(t * 8) % yf.length;
+    var five = this.reduce ? null : this.five, ft = five ? five.t : 0;
+    if (five) { yAnim = 'walk'; yf = frames('you', 'walk'); yi = Math.floor(t * 8) % yf.length; }
     this.shadow(this.youX, yb.hw * 2, 0); this.blit('you', yAnim, yi, this.youX - yb.ax, g - ys.h);
+    if (five && ft < 1.2 && !sprite('you_arm').placeholder) this.blit('you_arm', 'idle', ft < .16 || ft > 1.05 ? 0 : 1, this.youX - yb.ax + 16, g - ys.h + 6 + (yi % 3 === 0 ? 1 : 0));
     /* enemies */
     this.enemies.forEach(function (e) {
       var s = sprite(e.sprite), b = box(e.sprite), anim = (e.state === 'hit' || e.state === 'fly') ? 'hit' : 'move', fr = frames(e.sprite, anim);
@@ -504,10 +565,12 @@
     else if (bc.state === 'kick') { anim = 'kick'; fi = bc.t < .09 ? 0 : bc.t < .26 ? 1 : bc.t < .36 ? 2 : 3; }
     else if (bc.state === 'click') { anim = 'click'; fi = bc.t < .12 ? 0 : bc.t < .36 ? 1 : 2; }
     else if (bc.state === 'select' || bc.state === 'shrink') { anim = 'select'; fi = Math.floor(bc.t * 4); }
+    var lean = 0;   /* the high five: he steps in until the corner of his arrow meets YOU's palm (he has no hands) */
+    if (five && bc.state === 'escort') { cn = 'cursor'; anim = 'cheer'; fi = ft > .2 && ft < .56 ? 1 : Math.floor(ft * 6); lean = -Math.round((this.homeX - this.youX - 19) * (ft < .22 ? ft / .22 : ft < .95 ? 1 : Math.max(0, 1 - (ft - .95) / .3))); }
     if (this.reduce) { anim = 'idle'; fi = 0; }
     if (sprite(cn).placeholder) { cn = 'cursor'; anim = 'kick'; fi = 1; }
     var cs = sprite(cn), cb = box('cursor'), cax = (cs.meta && cs.meta.ground) ? cs.meta.ground[0] : cb.ax;
-    cf = frames(cn, anim); this.shadow(bc.x, 20, 0); this.blit(cn, anim, fi % cf.length, bc.x - cax, g - cs.h);
+    cf = frames(cn, anim); this.shadow(bc.x + lean, 20, 0); this.blit(cn, anim, fi % cf.length, bc.x - cax + lean, g - cs.h);
     if (bc.state === 'ult') {
       var RB = [PAL.r, PAL.o, PAL.y, PAL.n, PAL.a, PAL.b, PAL.v], cm = sprite('cursor').meta || {}, tipX = Math.round(bc.x - cb.ax + (cm.clickTip ? cm.clickTip[0] : 40)) - 4, tipY = g - sprite('cursor').h + (cm.clickTip ? cm.clickTip[1] : 20), ui;
       if (!bc.done) {   /* charge: colours rush in */

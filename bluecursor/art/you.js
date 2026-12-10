@@ -438,4 +438,35 @@
       ]
     }
   };
+  /* The free arm YOU raises for a high five. Drawn over the walking sprite at column 16, row 6 (one lower on the two
+     body-low walk frames). idle 0 = on the way up, 1 = palm up. The other hand never lets go of the coffee. */
+  S.you_arm = {
+    w: 8, h: 9,
+    frames: {
+      idle: [
+        [
+          '........',
+          '........',
+          '........',
+          '....kkk.',
+          '...kssSk',
+          '...kssSk',
+          '...kyyk.',
+          '..kyyOk.',
+          'kyyyOk..'
+        ],
+        [
+          '....kkk.',
+          '...kssSk',
+          '...kssSk',
+          '...kssSk',
+          '...kyyk.',
+          '...kyyk.',
+          '..kyyOk.',
+          '.kyyOk..',
+          'kyyOk...'
+        ]
+      ]
+    }
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

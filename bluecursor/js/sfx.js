@@ -58,6 +58,7 @@
     grab:    function () { tone('square', 300, 520, .06, .3); },
     trash:   function () { noise(.16, .8, 900, 140); tone('triangle', 160, 60, .16, .7); },
     pop:     function () { tone('square', 620, 1240, .07, .3); },
+    five:    function () { noise(.05, .7, 2400, 700); tone('square', 784, 1175, .09, .34, .03); },
     'throw': function () { tone('square', 280, 920, .14, .3); },
     charge:  function () { tone('sawtooth', 110, 660, .5, .3); notes('square', [220, 277, 330, 440, 554, 660], .08, .07, .22); },
     beam:    function () { noise(.5, .7, 5200, 500); tone('sawtooth', 1760, 140, .55, .4); notes('square', [1047, 1319, 1568, 2093, 1568, 2093], .06, .07, .3); },
