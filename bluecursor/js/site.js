@@ -4,7 +4,7 @@
   var PX = window.BCPixels, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (id) { return document.getElementById(id); };
   function sfx(name) { if (window.BCSfx) window.BCSfx.play(name); }   /* silent unless the visitor turned sound on */
-  var EMAIL = 'hello@bluecursor.agency'; /* PLACEHOLDER: replace with the real address (also in index.html) */
+  var EMAIL = 'denizonatworks@gmail.com';   /* the contact address (also in index.html) */
 
   /* ---------- boss fights: the real problems. Edit the copy here. ----------
      quote = how a founder says it, looks = how it shows up, fix = what we do, ask = what is prefilled in the form,
@@ -492,7 +492,7 @@
   /* ---------- New game: the project form ---------- */
   /* Where the form goes: a Formspree address (https://formspree.io/f/...) or any URL that accepts a JSON POST.
      Empty = nothing is sent; the visitor gets an email draft instead. If sending fails, the email draft is the fallback too. */
-  var FORM_ENDPOINT = '';
+  var FORM_ENDPOINT = 'https://formspree.io/f/meakedlv';
   (function () {
     var dlg = $('newgame'); if (!dlg) return;
     var form = $('ng-form'), done = $('ng-done'), say = $('ng-say'), status = $('ng-status'), opener = null;

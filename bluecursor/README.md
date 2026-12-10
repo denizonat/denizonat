@@ -28,7 +28,7 @@ They are set once as `--display`, `--label`, `--body` and `--mono` at the top of
 - High scores: the four rows in `SCORES` are sample data. Replace them with real results (client, what we did, the boss it was, the number, a quote), then set `SCORES_ARE_SAMPLE` to `false` to remove the red "Demo mode" tag.
 - Case files: each high score row opens a case study page. The pages are the `<article class="case" data-case="...">` blocks at the end of `index.html`; a row finds its page through `slug` in `SCORES`. The stories and numbers are sample data too. To add a case, copy an article, give it a new `data-case` and add a row with that `slug`.
 - Case pictures: swap any `<img src>` in a case for a real screenshot or photo (jpg, png, webp or svg). Wide frames are 16:9, the before/after pair is 4:3; other shapes are cropped to fit. `node tools/shots.js` redraws the sample pictures.
-- Email: `hello@bluecursor.agency` is a placeholder in `index.html` and `js/site.js`.
+- Email: the contact address is in `index.html` and in `js/site.js` (`EMAIL`). Change it in both.
 - Single file for sharing: `node tools/single.js dist.html` (pictures are inlined too).
 
 ## Interactions
@@ -49,7 +49,9 @@ They are set once as `--display`, `--label`, `--body` and `--mono` at the top of
 
 ## The form
 
-There is no server behind the form. On submit it builds a "save file" and offers to open the visitor's email app with it,
-plus a copy button and the address as text. To post it somewhere instead, set `FORM_ENDPOINT` in `js/site.js` to a URL that
-accepts a JSON POST (Formspree, your own API); the form then sends `{ company, email, needs, budget, boss }` and falls back to
-email if the request fails. The budget ranges in `index.html` are placeholders.
+The form posts to Formspree: `FORM_ENDPOINT` in `js/site.js` holds the address, and entries arrive in the inbox of the
+Formspree account. It sends `company`, `email` (used as the reply-to), `quests`, `budget`, `boss` and `_subject`.
+If the request fails or takes longer than 12 seconds, the visitor gets a "save file" with a button that opens their email app,
+a copy button and the address as text, so nothing is lost. A hidden `_gotcha` field traps bots. Set `FORM_ENDPOINT` to `''` to
+turn sending off and always use the email draft. When testing, remember that every submit is a real entry.
+The budget ranges in `index.html` are placeholders.
