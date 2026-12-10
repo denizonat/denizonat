@@ -79,7 +79,7 @@
       '</button>' +
       '<div class="boss-body"><h3>' + b.quote + '</h3><p class="looks">' + b.looks + '</p>' +
         '<p class="how">How we beat it</p><ul class="fix">' + b.fix.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
-        '<button class="boss-cta" type="button">This is us</button></div>';
+        '<button class="boss-cta" type="button">This is our problem</button></div>';
     var arena = card.querySelector('.arena'), mon = card.querySelector('.mon'), champ = card.querySelector('.champ'), ticks = card.querySelectorAll('.fix li');
     if (!reduce) mon.dataset.variant = 'ink';   /* an unknown silhouette until it scrolls into view */
     function strike(sprite, anim, fps) { champ.dataset.sprite = sprite; champ.dataset.anim = anim; champ.dataset.fps = fps; champ.width = 0; }
@@ -100,21 +100,30 @@
         if (n % 2 && hasBuff) strike('cursor_buff', 'punch', 12); else strike('cursor', 'kick', 12);
         champ.style.transform = 'translateX(' + (small ? 20 : 46) + 'px)';
         arena.classList.remove('shake'); void arena.offsetWidth; arena.classList.add('shake');
-        var w = document.createElement('span'); w.className = 'pow'; w.setAttribute('aria-hidden', 'true'); w.textContent = POW[(n + b.id.length) % POW.length]; w.style.left = (38 + n * 9) + '%'; w.style.top = (30 + (n % 2) * 14) + '%'; arena.appendChild(w); setTimeout(function () { w.remove(); }, 520);
+        var w = document.createElement('span'); w.className = 'pow'; w.setAttribute('aria-hidden', 'true'); w.textContent = POW[(n + b.id.length) % POW.length]; w.style.left = (24 + n * 6) + '%'; w.style.top = (26 + (n % 2) * 12) + '%'; arena.appendChild(w); setTimeout(function () { w.remove(); }, 520);
         setTimeout(function () { champ.style.transform = ''; strike('cursor', 'idle', 2); if (n < 3) { mon.dataset.anim = 'move'; setTimeout(hit, 170); } else win(); }, 330);
       })();
     });
     card.querySelector('.boss-cta').addEventListener('click', function () { if (openGame) openGame(this, b.ask); else location.hash = '#contact'; });
     bossWrap.appendChild(card);
   });
+  /* phones show the bosses as a swipeable row: keep the little pager in step */
+  (function () {
+    var pager = $('boss-pager'); if (!pager) return;
+    pager.innerHTML = BOSSES.map(function () { return '<i></i>'; }).join('') + '<span>Swipe for the next boss</span>';
+    var pips = pager.querySelectorAll('i'), label = pager.querySelector('span');
+    function page() { var c = bossWrap.firstElementChild, step = c.offsetWidth + (parseFloat(getComputedStyle(bossWrap).columnGap) || 0), k = Math.round(bossWrap.scrollLeft / Math.max(1, step)); pips.forEach(function (p, i) { p.classList.toggle('on', i === k); }); label.textContent = k >= pips.length - 1 ? 'Boss ' + pips.length + ' of ' + pips.length : 'Swipe for the next boss'; }
+    bossWrap.addEventListener('scroll', page, { passive: true }); window.addEventListener('resize', page, { passive: true }); page();
+  })();
 
   /* ---------- minions ---------- */
-  var beasts = $('beasts'), minionNote = $('minion-note'), noteHome = minionNote.textContent;
+  var beasts = $('beasts'), minionNote = $('minion-note'), noteHome = minionNote.innerHTML, noteFor = null;
+  function file(name, desc, weak) { minionNote.innerHTML = '<p class="mn-name">' + name + '</p><p class="mn-desc">' + desc + '</p><p class="mn-weak">' + (weak ? 'Weak against: ' + weak : '') + '</p>'; if (!reduce) { minionNote.classList.remove('pop'); void minionNote.offsetWidth; minionNote.classList.add('pop'); } }
   BEASTS.forEach(function (b) {
     var el = document.createElement('button'); el.type = 'button'; el.className = 'minion'; el.setAttribute('aria-label', b.name + '. ' + b.desc + ' We answer with ' + b.weak);
     el.innerHTML = '<span class="tile"><canvas class="px" data-sprite="' + b.id + '" data-anim="move" data-fps="6" data-scale="2" aria-hidden="true"></canvas></span><span>' + b.name + '</span>';
     var mon = el.querySelector('canvas');
-    function tell() { minionNote.innerHTML = '<b>' + b.name + '.</b> ' + b.desc + ' We answer with ' + b.weak; if (!el.classList.contains('kicked')) mon.dataset.anim = 'hit'; }
+    function tell() { if (noteFor !== b.id) { noteFor = b.id; file(b.name, b.desc, b.weak.replace(/\.$/, '')); } if (!el.classList.contains('kicked')) mon.dataset.anim = 'hit'; }
     function hush() { mon.dataset.anim = 'move'; }
     el.addEventListener('pointerenter', tell); el.addEventListener('focus', tell); el.addEventListener('pointerleave', hush); el.addEventListener('blur', hush);
     el.addEventListener('click', function () {
@@ -124,7 +133,7 @@
     });
     beasts.appendChild(el);
   });
-  beasts.addEventListener('pointerleave', function () { minionNote.textContent = noteHome; });
+  beasts.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; noteFor = null; minionNote.innerHTML = noteHome; });
 
   document.querySelectorAll('canvas[data-sprite]').forEach(mount);
   if (!reduce) requestAnimationFrame(tick);

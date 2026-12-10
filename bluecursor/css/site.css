@@ -151,8 +151,9 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 
 /* boss fights */
 .bosses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 8); padding: var(--u); }
-.boss { position: relative; background: #fff; display: grid; grid-template-rows: auto 1fr; align-content: start; }
-.arena { position: relative; height: 210px; border: 0; padding: 0; margin: 0; width: 100%; font: inherit; color: inherit; background: var(--paper); overflow: hidden; cursor: pointer; display: block;
+/* every card shares the same six rows (arena, quote, symptoms, label, fixes, button), so the grid lines up across cards */
+.boss { position: relative; background: #fff; grid-row: span 6; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+.arena { position: relative; height: 236px; border: 0; padding: 0; margin: 0; width: 100%; font: inherit; color: inherit; background: var(--paper); overflow: hidden; cursor: pointer; display: block;
   background-image: linear-gradient(var(--ink) 0 0), repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 16px); background-size: 100% 3px, 100% 6px; background-position: 0 calc(100% - 22px), 0 calc(100% - 14px); background-repeat: no-repeat; }
 .arena .champ { position: absolute; left: 7%; bottom: 25px; transition: transform .1s steps(2); }
 .arena .mon { position: absolute; right: 7%; bottom: 25px; }
@@ -174,35 +175,47 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 .hp i { display: block; height: 100%; width: 100%; background: var(--red); box-shadow: inset 0 -3px 0 0 #a8203a; transition: width .18s steps(4), background-color .01s; }
 .boss[data-hp="2"] .hp i { width: 66%; } .boss[data-hp="1"] .hp i { width: 30%; background: var(--yellow); box-shadow: inset 0 -3px 0 0 #c9560f; } .boss[data-hp="0"] .hp i { width: 0; }
 .boss .pow { position: absolute; z-index: 3; font-family: var(--display); font-size: 34px; line-height: 1; color: var(--ink); -webkit-text-stroke: 0; text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff; pointer-events: none; animation: powup .5s steps(5) forwards; }
-@keyframes powup { from { transform: translateY(0) scale(1.3); } to { transform: translateY(-26px) scale(1); opacity: 0; } }
+@keyframes powup { 0% { transform: translateY(0) scale(1.3); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-22px) scale(1); opacity: 0; } }
 .boss .stamp { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-6deg) scale(0); font-family: var(--label); font-weight: 700; font-size: 21px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); padding: 4px 12px 6px; box-shadow: 0 0 0 3px var(--blue); background: #fff; white-space: nowrap; z-index: 3; }
 .boss.beaten .stamp { animation: stamp .9s steps(3) .3s forwards; }
 @keyframes stamp { 0% { transform: translate(-50%, -50%) rotate(-6deg) scale(1.6); } 34%, 100% { transform: translate(-50%, -50%) rotate(-6deg) scale(1); } }
 .boss.beaten .mon { visibility: hidden; }
 .boss.back .mon { animation: walkin .5s steps(6); }
 @keyframes walkin { 0% { transform: translateX(160px); } 100% { transform: none; } }
-.boss .fresh { position: absolute; right: 12px; top: 34px; z-index: 2; font-family: var(--label); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; background: var(--yellow); color: var(--ink); padding: 1px 6px 3px; box-shadow: 0 0 0 2px var(--ink); animation: blinkon .4s steps(1) 4; }
-.boss-body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -3px 0 0 var(--ink); }
+.boss .fresh { position: absolute; left: 12px; top: 36px; z-index: 2; font-family: var(--label); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; background: var(--yellow); color: var(--ink); padding: 1px 6px 3px; box-shadow: 0 0 0 2px var(--ink); animation: blinkon .4s steps(1) 4; }
+.boss-body { grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 12px; align-content: start; padding: 20px 20px 22px; box-shadow: 0 -3px 0 0 var(--ink); }
 .boss-body h3 { font-size: clamp(1.9rem, 1.5rem + 1vw, 2.5rem); line-height: .9; text-wrap: balance; }
 .boss-body h3::before { content: "\201C"; } .boss-body h3::after { content: "\201D"; }
 .boss-body .looks { margin: 0; color: var(--ink-soft); font-size: 15.5px; line-height: 1.45; }
 .boss-body .how { margin: 6px 0 0; font-family: var(--label); font-size: 15px; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); }
-.fix { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 7px; font-size: 15px; line-height: 1.4; }
+.fix { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 7px; align-content: start; font-size: 15px; line-height: 1.4; }
 .fix li { position: relative; padding-left: 24px; }
 .fix li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 10px; height: 10px; background: var(--paper); box-shadow: 0 0 0 2px var(--ink); }
 .fix li.on::before { background: var(--blue); box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 2px #fff; animation: chk .2s steps(2); }
-.boss-cta { align-self: flex-start; margin-top: auto; border: 0; background: none; padding: 6px 0; font-family: var(--label); font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 0 var(--ink); }
+.boss-cta { justify-self: start; align-self: end; border: 0; background: none; padding: 6px 0; font-family: var(--label); font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 0 var(--ink); }
 .boss-cta::after { content: " >"; }
 .boss-cta:hover { color: var(--blue); box-shadow: 0 3px 0 0 var(--blue); }
 .boss-cta:hover::after { content: " >>"; }
 @media (max-width: 1100px) { .bosses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 700px) { .bosses { grid-template-columns: 1fr; gap: calc(var(--u) * 7); } .arena { height: 190px; } }
+/* phones: the six bosses become a swipeable "boss select" row instead of a very long column */
+.boss-pager { display: none; }
+@media (max-width: 700px) {
+  .bosses { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(86%, 340px); grid-template-rows: repeat(6, auto); gap: 0 20px;
+    margin-inline: calc(var(--gutter) * -1); padding: var(--u) calc(var(--gutter) + var(--u)) 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: calc(var(--gutter) + var(--u)); scrollbar-width: none; }
+  .bosses::-webkit-scrollbar { display: none; }
+  .boss { scroll-snap-align: start; }
+  .arena { height: 196px; }
+  .boss-pager { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-family: var(--label); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .boss-pager i { width: 10px; height: 10px; background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+  .boss-pager i.on { background: var(--blue); }
+  .boss-pager span { margin-left: 6px; }
+}
 
 /* minions: the small everyday ones */
-.minions { margin-top: clamp(48px, 6vw, 88px); display: grid; gap: 16px; }
+.minions { margin-top: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: minmax(0, 640px) minmax(260px, 1fr); gap: 16px clamp(28px, 4vw, 56px); align-items: start; }
+.minions .kicker { grid-column: 1 / -1; }
 .minions .kicker { color: var(--ink-soft); }
-.minion-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 10px; max-width: 900px; }
-@media (max-width: 900px) { .minion-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.minion-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 10px; }
 .minion { position: relative; border: 0; background: none; padding: 8px 4px 6px; display: grid; justify-items: center; gap: 6px; font-family: var(--label); font-size: 15px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; text-align: center; line-height: 1; }
 .minion .tile { width: 84px; height: 84px; display: grid; place-items: center; background: #fff; box-shadow: -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink); transition: transform .1s steps(2); overflow: hidden; }
 .minion:hover .tile, .minion:focus-visible .tile { transform: translate(-2px, -2px); filter: drop-shadow(4px 4px 0 var(--blue)); }
@@ -210,10 +223,16 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 .minion:hover canvas { animation: shiver .3s steps(2) infinite; }
 .minion:active .tile { transform: translate(1px, 1px); filter: none; }
 .minion.kicked canvas { visibility: hidden; }
-.minion.kicked .tile::after { content: "ok"; font-family: var(--label); font-size: 18px; color: var(--blue); }
-.minion-note { margin: 0; min-height: 3em; max-width: 70ch; color: var(--ink-soft); font-size: 15px; }
-.minion-note b { color: var(--ink); font-weight: 500; }
-@media (max-width: 700px) { .minion-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } .minion .tile { width: 76px; height: 76px; } .minion { font-size: 14px; } }
+.minion .tile { position: relative; }
+.minion.kicked .tile::after { content: "ok"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--label); font-size: 20px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+.minion-note { margin: 8px 3px 3px; max-width: 440px; min-height: 148px; background: #fff; padding: 14px 18px 18px; display: grid; gap: 8px; align-content: start; box-shadow: -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink); }
+.minion-note p { margin: 0; }
+.mn-name { font-family: var(--display); font-size: 2rem; line-height: .9; }
+.mn-desc { color: var(--ink-soft); font-size: 15.5px; line-height: 1.45; }
+.mn-weak { font-family: var(--label); font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
+.minion-note.pop { animation: saypop .18s steps(3); }
+@media (max-width: 1040px) { .minions { grid-template-columns: minmax(0, 1fr); } .minion-row { max-width: 640px; } .minion-note { min-height: 132px; } }
+@media (max-width: 700px) { .minion-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 4px; } .minion .tile { width: 72px; height: 72px; } .minion { font-size: 13px; padding-inline: 0; } .minion-note { max-width: none; } }
 
 /* inventory */
 .items { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 44px); }
@@ -231,7 +250,7 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 .item p.stat { font-family: var(--label); font-size: 15px; letter-spacing: .03em; text-transform: uppercase; color: var(--blue); }
 .item:hover p.stat { color: #fff; }
 @media (max-width: 980px) { .items { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .items { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .items { grid-template-columns: 1fr; gap: 28px; } .item { grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; gap: 6px 18px; } .item .slot { grid-row: 1 / span 3; width: 88px; height: 88px; margin-bottom: var(--u); } .item p.stat { margin-left: 0; padding-left: 0; } }
 
 /* levels */
 .map { position: relative; padding-top: 64px; }
@@ -249,7 +268,7 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 .map.in .path { clip-path: inset(-70px 0 0 0); transition: clip-path 1.1s steps(22); }
 .lvl { margin: 0; font-family: var(--label); font-size: 16px; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); }
 .stop p:last-child { margin: 0; color: var(--ink-soft); max-width: 32ch; }
-@media (max-width: 720px) { .stops { grid-template-columns: 1fr; gap: 36px; } .path { display: none; } .map { padding-top: 0; } }
+@media (max-width: 720px) { .stops { grid-template-columns: 1fr; gap: 28px; } .path { display: none; } .map { padding-top: 0; } .stop { grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; } .stop .pin { grid-row: 1 / span 3; margin-bottom: var(--u); } }
 
 /* contact */
 .cta { display: grid; justify-items: center; text-align: center; gap: 16px; padding-block: calc(var(--section) * 1.1); }

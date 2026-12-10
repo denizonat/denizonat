@@ -9,7 +9,7 @@ Open `index.html` in a browser. There is no build step for the page itself.
 
 - `index.html`, `css/site.css`: the page and its styles.
 - `js/scene.js`: the walking scene (canvas). Enemy names, quips and lines are at the top of the file.
-- `js/site.js`: bestiary cards, pixel icons, the "throw a problem" form, mouse cursors, easter egg.
+- `js/site.js`: boss cards and monster files, pixel icons, the "throw a problem" form, mouse cursors, easter egg.
 - `js/sprites.js`: generated from `art/*.js`. Do not edit by hand.
 - `art/`: the pixel art, as text. One character is one pixel; `art/palette.js` lists the colours.
 
@@ -20,7 +20,7 @@ They are set once as `--display`, `--label`, `--body` and `--mono` at the top of
 
 ## Editing
 
-- Copy: headline and sections are in `index.html`; bestiary lines are in `js/site.js`; in-scene text is in `js/scene.js`.
+- Copy: headline and sections are in `index.html`; boss and monster copy is in `js/site.js` (`BOSSES`, `BEASTS`); in-scene text is in `js/scene.js`.
 - Art: edit a file in `art/`, then run `node tools/build.js`.
   Preview a sheet with `node tools/sheet.js out.png art/cursor.js --scale 8`.
 - Email: `hello@bluecursor.agency` is a placeholder in `index.html` and `js/site.js`.
@@ -33,7 +33,8 @@ They are set once as `--display`, `--label`, `--body` and `--mono` at the top of
 - Blue Cursor has seven moves, chosen per monster: kick, punch (the muscular arms), click, select and DEL, drag to the trash, Ctrl+Z, and shrink (for "Logo bigger").
 - The ultimate: when five monsters pile up, or after a quick burst of clicks, Blue Cursor presses Ctrl+A, selects them all and fires a rainbow beam.
 - The road has six stages (IDEA, MVP, BETA, LAUNCH, V2, SCALE). Each signpost changes the sky, the far scenery and what flies around.
-- Click a bestiary card to have it handled. Point at a level on the map and Blue Cursor walks there.
+- Boss fights: click a boss's arena and Blue Cursor fights it in three hits; "This is our problem" opens the form with that problem filled in. On phones the six bosses are a swipeable row. The small monsters below show their file when you point at them and can be kicked one by one. Point at a level on the map and Blue Cursor walks there.
+- The bosses also visit the hero: one walks in at the start of every level, and typed problems that sound like one ("signups", "demo", "devs are waiting") summon it. The word lists are `KEYWORDS` in `js/scene.js`.
 - "Start a project" opens the New game form (company, email, needs, budget, optional note).
 - The Konami code starts a boss rush.
 - With reduced motion turned on, the scene is a still frame, nothing loops and sections simply appear.

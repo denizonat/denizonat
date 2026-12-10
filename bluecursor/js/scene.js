@@ -20,10 +20,18 @@
     scope_creep:   { tag: 'SCOPE CREEP',     moves: ['kick', 'trash', 'select'] },
     deadline:      { tag: 'DEADLINE',        moves: ['kick', 'punch'], speed: 24, fpsMove: 10 },
     dark_pattern:  { tag: 'DARK PATTERN',    moves: ['select', 'trash', 'punch'] },
-    gremlin:       { tag: 'A PROBLEM',       moves: ['kick', 'punch', 'click', 'select', 'trash', 'undo'] }
+    gremlin:       { tag: 'A PROBLEM',       moves: ['kick', 'punch', 'click', 'select', 'trash', 'undo'] },
+    /* the big ones from the "boss fights" section. One walks in at the start of every level. */
+    boss_funnel:     { tag: 'LEAKY FUNNEL',      moves: ['punch', 'kick'], speed: 13 },
+    boss_stare:      { tag: 'BLANK STARE',       moves: ['punch', 'kick'], speed: 13 },
+    boss_franken:    { tag: 'FRANKENPRODUCT',    moves: ['punch', 'select'], speed: 13 },
+    boss_bottleneck: { tag: 'DESIGN BOTTLENECK', moves: ['punch', 'kick'], speed: 13 },
+    boss_pile:       { tag: 'FEATURE PILE',      moves: ['punch', 'select'], speed: 13 },
+    boss_demo:       { tag: 'DEMO DAY DRAGON',   moves: ['punch', 'kick'], speed: 15 }
   };
+  var BOSSES = ['boss_funnel', 'boss_stare', 'boss_franken', 'boss_bottleneck', 'boss_pile', 'boss_demo'];
   var DECK = ['bad_ux', 'ugly_ui', 'scary_spacing', 'popup', 'cookie_banner', 'lorem_ipsum', 'loading', 'error_404', 'logo_bigger', 'scope_creep', 'deadline', 'dark_pattern'];
-  var KEYWORDS = [[/UX|FLOW|CONFUS|CHURN|DROP|FUNNEL|ONBOARD/, 'bad_ux'], [/UI|UGLY|COLOU?R|FONT|LOOK/, 'ugly_ui'], [/SPAC|PADDING|MARGIN|ALIGN|LAYOUT|GAP/, 'scary_spacing'], [/POP|MODAL|BANNER AD/, 'popup'], [/COOKIE|GDPR|CONSENT/, 'cookie_banner'], [/LOREM|COPY|TEXT|CONTENT/, 'lorem_ipsum'], [/LOAD|SLOW|SPEED|PERF/, 'loading'], [/404|BUG|ERROR|BROKEN/, 'error_404'], [/LOGO|BRAND/, 'logo_bigger'], [/SCOPE|FEATURE|CREEP/, 'scope_creep'], [/DEADLINE|LATE|TIME|LAUNCH|ASAP/, 'deadline'], [/DARK|TRICK|SPAM/, 'dark_pattern']];
+  var KEYWORDS = [[/SIGN ?UP|ONBOARD|CHURN|FUNNEL|RETENTION|ACTIVAT|DROP ?OFF/, 'boss_funnel'], [/UNDERSTAND|EXPLAIN|MESSAG|POSITION|NOBODY GETS|UNCLEAR/, 'boss_stare'], [/INCONSIST|DESIGN SYSTEM|MESSY|FRANKEN|MISMATCH/, 'boss_franken'], [/BOTTLENECK|WAITING|NO DESIGNER|DEVELOPERS?|BACKLOG/, 'boss_bottleneck'], [/COMPLEX|COMPLICAT|NAVIGAT|TOO MANY|CLUTTER|BLOAT/, 'boss_pile'], [/DEMO|INVESTOR|PITCH|UNFINISHED/, 'boss_demo'], [/UX|FLOW|CONFUS|DROP/, 'bad_ux'], [/UI|UGLY|COLOU?R|FONT|LOOK/, 'ugly_ui'], [/SPAC|PADDING|MARGIN|ALIGN|LAYOUT|GAP/, 'scary_spacing'], [/POP|MODAL|BANNER AD/, 'popup'], [/COOKIE|GDPR|CONSENT/, 'cookie_banner'], [/LOREM|COPY|TEXT|CONTENT/, 'lorem_ipsum'], [/LOAD|SLOW|SPEED|PERF/, 'loading'], [/404|BUG|ERROR|BROKEN/, 'error_404'], [/LOGO|BRAND/, 'logo_bigger'], [/SCOPE|FEATURE|CREEP/, 'scope_creep'], [/DEADLINE|LATE|TIME|LAUNCH|ASAP/, 'deadline'], [/DARK|TRICK|SPAM/, 'dark_pattern']];
   var QUIPS = ['got it.', 'on it.', 'mine.', 'next.', 'handled.', 'easy.', 'fixed.', 'not today.', 'sorted.', 'you keep going.', 'all good.', 'bye.', 'done.', 'i\'ve got you.'];
   var YOU_LINES = ['nice day.', 'what a walk.', 'so peaceful.', 'did you hear that?', 'smooth road.', 'love this path.', 'la la la.', 'good coffee.', 'making progress.', 'was that a bird?', 'easy launch.', 'no blockers!'];
   var IMPACT = ['POW!', 'BONK!', 'ZAP!', 'BYE!', 'YEET!', 'WHAM!', 'NOPE!', 'OOF!'];
@@ -230,7 +238,7 @@
     var bm = sprite('cursor_buff').meta || {}; REACH.punch = bm.fist ? bm.fist[0] - (bm.ground ? bm.ground[0] : cb.ax) - 1 : REACH.kick; REACH.trash = REACH.click;
     /* stages */
     var stage = Math.max(0, Math.floor((this.scroll + this.youX - 300) / 620));
-    if (stage !== this.stage) { if (this.stage != null) { this.banner = { str: 'LEVEL ' + (stage + 1) + ': ' + STAGES[stage % STAGES.length].name, t: 0 }; this.say('you', STAGES[stage % STAGES.length].line); this.youTalk = 8; if (this.opts.onStage) this.opts.onStage(stage, STAGES[stage % STAGES.length].name); } this.prevStage = this.stage == null ? stage : this.stage; this.stage = stage; this.stageT = this.prevStage === stage ? 9 : 0; }
+    if (stage !== this.stage) { if (this.stage != null) { this.banner = { str: 'LEVEL ' + (stage + 1) + ': ' + STAGES[stage % STAGES.length].name, t: 0 }; this.say('you', STAGES[stage % STAGES.length].line); this.youTalk = 8; if (this.opts.onStage) this.opts.onStage(stage, STAGES[stage % STAGES.length].name); if (!sprite(BOSSES[(stage - 1) % BOSSES.length]).placeholder) this.queue.push({ type: BOSSES[(stage - 1) % BOSSES.length] }); } this.prevStage = this.stage == null ? stage : this.stage; this.stage = stage; this.stageT = this.prevStage === stage ? 9 : 0; }
     this.stageT += dt; if (this.banner) { this.banner.t += dt; if (this.banner.t > 3) this.banner = null; }
     function contact(en) { return (REACH[en.move] || 20) + box(en.sprite).hw; }
     function alive(en) { return en.state === 'walk' || en.state === 'wait'; }
@@ -475,7 +483,7 @@
         [[hx0 - pulse, hy0 - pulse, 1, 1], [hx1 + pulse, hy0 - pulse, -1, 1], [hx0 - pulse, hy1 + pulse, 1, -1], [hx1 + pulse, hy1 + pulse, -1, -1]].forEach(function (c4) { k.fillRect(c4[2] > 0 ? c4[0] : c4[0] - 4, c4[1], 5, 1); k.fillRect(c4[0], c4[3] > 0 ? c4[1] : c4[1] - 4, 1, 5); });
       }
       if (e.state === 'walk' || e.state === 'wait' || e.state === 'held') late.push(function () {
-        var near = e.x - self.bc.x < 78, ty = near ? Math.min(bodyTop - 11, g - box('cursor').tall - 23) : bodyTop - 11 - (e.id % 3) * 10;
+        var near = e.x - self.bc.x < 78, ty = Math.max(1, near ? Math.min(bodyTop - 11, g - box('cursor').tall - 23) : bodyTop - 11 - (b.tall > 44 ? 0 : (e.id % 3) * 10));   /* tall ones (bosses) keep their tag on screen */
         self.tag(e.label, near ? Math.max(e.x, self.bc.x + 30) : e.x, ty, '#ffffff', e.mine ? (PAL.R || '#a8203a') : (PAL.k || '#16151f'), e.mine ? (PAL.r || '#e8455a') : (PAL.k || '#16151f'));
       });
     });
