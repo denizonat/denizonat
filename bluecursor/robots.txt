@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /art/
+Disallow: /tools/
+
+Sitemap: https://bluecursor.agency/sitemap.xml

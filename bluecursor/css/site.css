@@ -47,6 +47,11 @@ a { color: inherit; }
 .skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 14px; font-family: var(--label); font-size: 18px; }
 .skip:focus { top: 8px; }
 .wrap { padding-inline: var(--gutter); }
+/* pixel mouse cursors: site.js draws them and fills --cur-arrow and --cur-hand */
+html.cur-arrow { cursor: var(--cur-arrow), auto; }
+html.cur-arrow input[type=text], html.cur-arrow input[type=email], html.cur-arrow textarea { cursor: text; }
+html.cur-hand :is(a, button, .arena, .minion, .chip, .coinopt, .chip input, .coinopt input, .stop .pin, [role=button]) { cursor: var(--cur-hand), pointer; }
+html.cur-hand .btn:disabled { cursor: wait; }
 canvas.px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
 
 /* stepped "pixel" border: four hard shadows, corners stay open */
@@ -326,6 +331,19 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 .board { position: relative; margin: var(--u) 12px 12px var(--u); background: var(--ink); color: #fff; padding: 16px clamp(8px, 1.4vw, 18px) 12px; box-shadow: -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink), 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), 12px 12px 0 0 var(--blue); }
 .board::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 2px, transparent 2px 4px); }
 .board p { margin: 0; }
+/* The board is an arcade tube: a darker edge, a glare on the glass, a slow roll bar, a rare twitch. Kept quiet on purpose. */
+.board { overflow: hidden; }
+.board::after { background: repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 2px, transparent 2px 4px), radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.5) 100%); z-index: 2; }
+.tube { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; background: linear-gradient(118deg, transparent 0 6%, rgba(255,255,255,.075) 6% 11%, transparent 11% 13.5%, rgba(255,255,255,.04) 13.5% 15.5%, transparent 15.5%) no-repeat 0 0 / 100% 46%; }
+.tube::before { content: ""; position: absolute; left: 0; right: 0; top: -90px; height: 90px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,.055) 45%, rgba(255,255,255,.055) 55%, transparent); animation: tuberoll 7s linear infinite; }
+@keyframes tuberoll { to { transform: translateY(900px); } }
+.board .rows { animation: twitch 11s steps(1) infinite; }
+@keyframes twitch { 0%, 100% { transform: none; } 93.2% { transform: translateX(3px); } 93.8% { transform: translateX(-2px) skewX(-1deg); } 94.4% { transform: none; } }
+.board-top span, .score .sc, .score .rk { text-shadow: 1px 0 0 rgba(232,69,90,.5), -1px 0 0 rgba(126,160,255,.5), 0 0 10px rgba(255,255,255,.16); }
+.board-foot { position: relative; z-index: 4; display: flex; align-items: center; gap: 8px; margin: 12px -18px -12px !important; padding: 9px 22px 10px; background: #2a2836; box-shadow: 0 -3px 0 0 #000; font-family: var(--label); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #9794ad; }
+.board-foot span { margin-left: auto; }
+.led { width: 6px; height: 6px; background: var(--green); box-shadow: 0 0 0 2px #000, 0 0 8px 1px rgba(63,194,122,.7); animation: blinkon 2.4s steps(1) infinite reverse; }
+
 .board-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 0 10px 14px; font-family: var(--display); font-size: 2rem; line-height: 1; letter-spacing: .02em; text-transform: uppercase; color: var(--yellow); }
 .demo { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-family: var(--label); font-weight: 400; font-size: 14px; letter-spacing: .06em; background: var(--red); color: #fff; padding: 3px 8px 4px; }
 .demo::before { content: ""; width: 6px; height: 6px; background: #fff; animation: blinkon 1s steps(1) infinite; }
@@ -381,6 +399,13 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
   .score .rk { font-size: 1.6rem; } .score .pl { font-size: 19px; } .score .sc { font-size: 2.1rem; }
   .score .qs, .score .un { font-size: 13px; } .score .un { max-width: 15ch; }
 }
+
+/* ---------- 404.html ---------- */
+.lost { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 18px; text-align: center; padding-block: 48px; }
+.lost img { width: min(560px, 100%); height: auto; }
+.lost h1 { font-size: clamp(2.8rem, 1.6rem + 5vw, 5.5rem); line-height: .86; max-width: 14ch; }
+.lost p { margin: 0; max-width: 44ch; color: var(--ink-soft); }
+.lost .btn { margin-top: 10px; }
 
 /* ---------- case files: one page per high score ---------- */
 .cases .case { display: none; }
@@ -497,6 +522,8 @@ body.casing main { display: none; }
 .ng[open] { display: flex; flex-direction: column; animation: ngopen .3s steps(6); }
 @keyframes ngopen { from { clip-path: inset(48% 0 48% 0); } to { clip-path: inset(-20px -20px -20px -20px); } }
 .ng::backdrop { background-color: rgba(243, 241, 236, .86); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Crect width='2' height='2' fill='%2316151f' fill-opacity='.22'/%3E%3Crect x='3' y='3' width='2' height='2' fill='%2316151f' fill-opacity='.22'/%3E%3C/svg%3E"); }
+.ng [hidden] { display: none !important; }
+.ng-byhand { width: min(320px, 90%); height: auto; }
 .ng-form, .ng-done { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
 .ng-done[hidden], .ng-form[hidden] { display: none; }
 .ng-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--ink); color: #fff; padding: 8px 8px 8px 14px; font-family: var(--label); font-size: 16px; letter-spacing: .05em; text-transform: uppercase; }
@@ -589,6 +616,6 @@ body.casing main { display: none; }
   .reveal, .type { opacity: 1 !important; animation: none !important; }
   .item.reveal .slot canvas, .stop.reveal .pin { transform: none; opacity: 1; }
   .btn, .boss, .minion, .chip span, .coinopt span { transition: none; }
-  .btn:hover::after, .snd:hover canvas, .arena:hover .mon, .arena:hover::before, .arena.shake, .arena.ulting, .boss .pow, .minion:hover canvas, .item:hover .slot canvas, .stop:hover .pin canvas, .coin-op.in, .ng[open], .ng-field.bad, .type::after, .boss .fresh, .demo::before, .score.on::before, .score.you .un i, .score .sc.hit, .replay.pop, .ko.down .ko-star, .ko.down .ko-stamp, .lair canvas { animation: none; }
+  .btn:hover::after, .snd:hover canvas, .arena:hover .mon, .arena:hover::before, .arena.shake, .arena.ulting, .boss .pow, .minion:hover canvas, .item:hover .slot canvas, .stop:hover .pin canvas, .coin-op.in, .ng[open], .ng-field.bad, .type::after, .boss .fresh, .demo::before, .score.on::before, .score.you .un i, .score .sc.hit, .replay.pop, .ko.down .ko-star, .ko.down .ko-stamp, .lair canvas, .tube::before, .board .rows, .led { animation: none; }
   .ko-foe > canvas:first-child { transition: none; }
 }

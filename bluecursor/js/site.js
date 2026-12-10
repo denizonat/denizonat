@@ -290,6 +290,8 @@
   var note = $('throw-note'), score = $('score'), footScore = $('foot-score'), start = $('start'), total = 0, lastMine = null;
   var hudFixed = $('hud-fixed');
   function bump() { total++; footScore.textContent = total; hudFixed.textContent = ('000' + total).slice(-4); }
+  /* the visitor's own words go in as text, never as HTML */
+  function say(label, rest) { var b = document.createElement('b'); b.textContent = label; note.textContent = ''; note.appendChild(b); note.appendChild(document.createTextNode(rest)); }
   var scene = new window.BCScene($('scene'), {
     hud: false,
     onSfx: function (name) { if (!document.hidden && window.scrollY < innerHeight * .7 && !document.body.classList.contains('casing')) sfx(name); },
@@ -298,7 +300,7 @@
       bump();
       if (n % 5 === 0) score.textContent = 'Problems fixed: ' + n + '. Your effort: 0.';
       if (e && e.mine) {
-        note.innerHTML = '<b>' + e.label + '</b> handled. Now send us the real one.';
+        say(e.label, ' handled. Now send us the real one.');
         start.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Our problem: ' + e.label.toLowerCase());
         lastMine = e.label;
       }
@@ -308,18 +310,16 @@
   $('throw').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var inp = $('problem'), said = scene.throwProblem(inp.value); sfx('throw');
-    note.innerHTML = '<b>' + said + '</b> is on its way. Keep walking.';
+    say(said, ' is on its way. Keep walking.');
     inp.value = '';
   });
 
   /* ---------- pixel mouse cursors ---------- */
   function cursorUrl(name, scale) { var s = PX.sprite(name); if (s.placeholder) return null; var c = document.createElement('canvas'); c.width = s.w * scale; c.height = s.h * scale; var x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(PX.frameCanvas(name, Object.keys(s.frames)[0], 0, ''), 0, 0, c.width, c.height); return c.toDataURL(); }
-  if (fine) {
-    var arrow = cursorUrl('cursor_px', 2), hand = cursorUrl('pointer_hand', 2), css = '';
-    if (arrow) css += 'html{cursor:url(' + arrow + ') 0 0,auto}';
-    if (hand) css += 'a,button,.arena,.minion,.chip,.coinopt,.chip input,.coinopt input,.stop .pin,[role=button]{cursor:url(' + hand + ') 10 0,pointer}';
-    if (arrow) css += 'input[type=text],input[type=email],textarea{cursor:text}';
-    if (css) { var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
+  if (fine) {   /* the rules are in site.css (html.cur-arrow, html.cur-hand); here we only draw the pictures */
+    var arrow = cursorUrl('cursor_px', 2), hand = cursorUrl('pointer_hand', 2), de = document.documentElement;
+    if (arrow) { de.style.setProperty('--cur-arrow', 'url(' + arrow + ') 0 0'); de.classList.add('cur-arrow'); }
+    if (hand) { de.style.setProperty('--cur-hand', 'url(' + hand + ') 10 0'); de.classList.add('cur-hand'); }
   }
 
   /* ---------- top bar ---------- */
@@ -582,6 +582,7 @@
         $('ng-done-title').textContent = sent ? 'Quest accepted.' : 'Quest ready.';
         $('ng-done-lede').textContent = sent ? 'We have your save file. We reply by email with a plan, a timeline and a price.' : FORM_ENDPOINT ? 'We could not send it from here. One step left: email this save file to us and we take it from there.' : 'One step left: send this save file to us and we take it from there.';
         $('ng-mail').hidden = sent; $('ng-addr').parentNode.hidden = sent;
+        var byHand = !sent && !!FORM_ENDPOINT; $('ng-byhand').hidden = !byHand; $('ng-cheer').hidden = byHand;   /* could not send: Blue Cursor carries the letter himself */
         $('ng-mail').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('New project: ' + v.company) + '&body=' + encodeURIComponent(text);
         var ch = $('ng-cheer'); if (buff) { ch.dataset.sprite = 'cursor_buff'; ch.dataset.anim = 'flex'; ch.width = 0; }
         $('ng-done-title').focus();

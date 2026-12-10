@@ -1,0 +1,6 @@
+The fonts in this folder are redistributed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+
+Geist, Geist Mono: Copyright The Geist Project Authors (https://github.com/vercel/geist-font)
+Jersey 15, Jersey 25: Copyright The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
+
+The files are the latin and latin-ext subsets as served by Google Fonts.

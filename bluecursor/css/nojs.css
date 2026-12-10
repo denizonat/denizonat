@@ -1,0 +1,8 @@
+/* Loaded only when JavaScript is off: show the text, hide what cannot work, explain why. */
+.reveal, .type { opacity: 1 !important; animation: none !important; }
+.scene, .console, .snd, #bestiary .bosses, .boss-pager, .minions, #scores, .cases { display: none !important; }
+.nojs { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: calc(var(--bar-h) + 16px); padding-block: 16px; background: #fff; box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink); }
+.nojs img { width: min(320px, 100%); height: auto; }
+.nojs div { flex: 1 1 280px; }
+.nojs p { margin: 0; max-width: 56ch; color: var(--ink-soft); }
+.nojs .nojs-title { font-family: var(--display); font-size: 2.2rem; line-height: 1; color: var(--ink); margin-bottom: 6px; }

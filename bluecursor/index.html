@@ -2,18 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- What this page may load and talk to: its own files, and Formspree for the form. The host sends the same policy as a header (see _headers). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blue Cursor</title>
 <meta name="description" content="Blue Cursor is a product design studio that walks next to your team. You keep walking, we clear the path: onboarding flows, product UI, design systems and prototypes.">
 <meta property="og:title" content="Blue Cursor. You keep walking. We clear the path.">
 <meta property="og:description" content="The product design partner that walks right next to your team: onboarding flows, product UI, design systems and prototypes.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://bluecursor.agency/">
+<meta property="og:image" content="https://bluecursor.agency/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="You keep walking. We clear the path. A pixel-art cursor with legs walks next to a person.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bluecursor.agency/">
 <meta name="theme-color" content="#f3f1ec">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2316151f' d='M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2H7v1h1v2h1v2H6v-2H5v-2H4v1H3v1H2v1H0z'/%3E%3Cpath fill='%232a5bff' d='M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v1h1v2h1v1H7v-1H6v-2H5v-2H4v1H3v1H2v1H1z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Jersey+15&family=Jersey+25&display=swap">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
+<noscript><link rel="stylesheet" href="css/nojs.css"></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,6 +41,16 @@
     <a class="nav-cta" href="#contact" data-newgame>Start</a>
   </nav>
 </header>
+
+<noscript>
+  <div class="nojs wrap">
+    <img src="img/unplugged.svg" width="160" height="64" alt="Blue Cursor asleep next to an unplugged game controller">
+    <div>
+      <p class="nojs-title">The game is unplugged</p>
+      <p>The walking scene, the boss fights and the form run on JavaScript. Turn it on to play, or just write to <a href="mailto:denizonatworks@gmail.com">denizonatworks@gmail.com</a>.</p>
+    </div>
+  </div>
+</noscript>
 
 <main id="main">
   <!-- ===== HERO ===== -->
@@ -171,6 +190,8 @@
         </p>
         <p class="board-cols" aria-hidden="true"><span>Rank</span><span>Player</span><span>Score</span></p>
         <ol class="rows" id="score-rows"></ol>
+        <p class="board-foot" aria-hidden="true"><i class="led"></i>Power<span>Blue Cursor 16-bit</span></p>
+        <i class="tube" aria-hidden="true"></i>
       </div>
       <aside class="replay" id="replay" aria-live="polite">
         <div class="ko" aria-hidden="true">
@@ -515,6 +536,7 @@
     </header>
     <div class="ng-body ng-center">
       <canvas class="px" id="ng-cheer" data-sprite="cursor" data-anim="cheer" data-fps="5" data-scale="3" aria-hidden="true"></canvas>
+      <img class="ng-byhand" id="ng-byhand" src="img/by-hand.svg" width="160" height="64" alt="" hidden>
       <h2 id="ng-done-title" tabindex="-1">Quest ready.</h2>
       <p class="ng-lede" id="ng-done-lede">One step left: send this save file to us and we take it from there.</p>
       <pre class="ng-save" id="ng-save"></pre>

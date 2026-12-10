@@ -281,6 +281,45 @@ pic('devtool-detail', WIDE, 'w', 'e', p => {
   p.card(190, 44, 40, 40, 'k', 3, 'b'); p.ctxt('-41%', 210, 52, 'y', 'big'); p.ctxt('TICKETS', 210, 68, 'w');
 });
 
+/* ============ little scenes for the 404 page and other "something is off" moments ============ */
+function ground(p, y) { for (let x = 0; x < p.w; x += 32) p.spr('ground', x, y); }
+function envelope(p, x, y) { p.card(x, y, 20, 14, 'w', 2); for (let i = 0; i < 9; i++) { p.r(x + 1 + i, y + 1 + i * .7, 1, 1, 'k'); p.r(x + 18 - i, y + 1 + i * .7, 1, 1, 'k'); } p.r(x + 8, y + 9, 4, 3, 'r'); }
+/* 404: Blue Cursor has kicked the page off the screen, YOU sips coffee */
+pic('../404', [200, 96], 'p', 'e', p => {
+  p.spr('sun', 16, 8).spr('cloud_c', 44, 10).spr('cloud_b', 150, 30).spr('bird', 118, 14).spr('bird', 130, 20, { flip: true });
+  for (let x = 0; x < 200; x += 64) p.spr('hills_far', x, 58);
+  p.spr('tree_far', 6, 46).spr('tree_far', 176, 46);
+  ground(p, 76);
+  p.spr('you', 30, 40, { anim: 'sip' });
+  p.spr('cursor', 62, 34, { anim: 'kick', frame: 1 });
+  p.spr('dust', 50, 66).spr('pow', 104, 36);
+  for (let i = 0; i < 4; i++) p.r(126 + i * 8, 34 - i * 5, 5, 1, 'G');
+  p.spr('error_404', 158, -6, { anim: 'hit' });
+  p.spr('sparkle', 150, 26).spr('sparkle', 190, 40);
+  p.tag('Out you go', 58, 20, 'k'); p.r(76, 29, 3, 2, 'k');
+});
+/* the form could not send: Blue Cursor carries the letter himself */
+pic('../by-hand', [160, 64], 'p', 'e', p => {
+  p.spr('cloud_b', 14, 6).spr('cloud_a', 104, 10).spr('bird', 82, 8);
+  ground(p, 46);
+  for (let i = 0; i < 3; i++) p.r(22 + i * 9, 30 + (i % 2) * 6, 6, 1, 'G');
+  p.spr('dust', 40, 36);
+  p.spr('cursor', 58, 4, { anim: 'walk', frame: 1 });
+  envelope(p, 100, 20);
+  p.spr('heart', 126, 12).spr('sparkle', 134, 30);
+});
+/* no JavaScript: the controller is unplugged and Blue Cursor is asleep */
+pic('../unplugged', [160, 64], 'p', 'e', p => {
+  p.spr('moon', 14, 6).spr('star_far', 40, 12).spr('star_far', 132, 8).spr('star_far', 96, 16);
+  ground(p, 46);
+  p.spr('cursor', 26, 4, { anim: 'idle' });
+  p.txt('z', 72, 14, 'l'); p.txt('Z', 78, 8, 'b'); p.txt('Z', 85, 1, 'b', 'big');
+  p.spr('controller', 92, 22, { scale: 1 });
+  [[120, 30], [124, 30], [128, 32], [130, 36], [130, 40]].forEach(a => p.r(a[0], a[1], 4, 2, 'k'));
+  p.box(140, 34, 8, 8, 'G'); p.r(148, 36, 3, 1, 'k').r(148, 39, 3, 1, 'k');
+  p.txt('?', 150, 22, 'r', 'big');
+});
+
 fs.mkdirSync(outDir, { recursive: true });
 let total = 0;
 Object.keys(pics).forEach(n => { const s = pics[n].svg(); total += s.length; fs.writeFileSync(path.join(outDir, n + '.svg'), s); });
