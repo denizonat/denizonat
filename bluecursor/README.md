@@ -54,4 +54,4 @@ Formspree account. It sends `company`, `email` (used as the reply-to), `quests`,
 If the request fails or takes longer than 12 seconds, the visitor gets a "save file" with a button that opens their email app,
 a copy button and the address as text, so nothing is lost. A hidden `_gotcha` field traps bots. Set `FORM_ENDPOINT` to `''` to
 turn sending off and always use the email draft. When testing, remember that every submit is a real entry.
-The budget ranges in `index.html` are placeholders.
+The budget ranges are the options in step 4 of the form in `index.html`.
