@@ -543,8 +543,12 @@ body.casing main { display: none; }
 
 /* contact */
 .cta { display: grid; justify-items: center; text-align: center; gap: 16px; padding-block: calc(var(--section) * 1.1); }
-.duo { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 8px; }
+.duo { display: flex; align-items: flex-end; gap: 28px; margin-bottom: 8px; }
 .duo canvas:nth-child(2) { margin-bottom: 70px; }
+/* the sprite frames carry empty columns (the cursor's is wide, for his kicks): take them off so the three sit centred as drawn */
+.duo canvas:first-child { margin-inline: -8px; }
+.duo canvas:last-child { margin-left: -16px; margin-right: -72px; }
+.cta { overflow-x: clip; }   /* the empty part of his frame may hang past a narrow screen */
 .cta h2 { font-size: clamp(4rem, 2rem + 9vw, 10rem); }
 .cta-lede { margin: 0; max-width: 48ch; color: var(--ink-soft); }
 .mail { margin: 0; font-size: 14.5px; color: var(--mute); }
