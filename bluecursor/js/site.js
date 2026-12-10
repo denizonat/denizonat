@@ -3,6 +3,7 @@
   'use strict';
   var PX = window.BCPixels, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (id) { return document.getElementById(id); };
+  function sfx(name) { if (window.BCSfx) window.BCSfx.play(name); }   /* silent unless the visitor turned sound on */
   var EMAIL = 'hello@bluecursor.agency'; /* PLACEHOLDER: replace with the real address (also in index.html) */
 
   /* ---------- boss fights: the real problems. Edit the copy here. ----------
@@ -102,15 +103,15 @@
     function rest() { champ.style.transform = ''; strike('cursor', 'idle', 2); }
     function box() { return { x: mon.offsetLeft, y: mon.offsetTop, w: mon.offsetWidth, h: mon.offsetHeight }; }
     function reach() { return Math.max(18, Math.round((mon.offsetLeft - champ.offsetLeft - champ.offsetWidth) * .8) + 16); }
-    function lunge(sprite, anim, fps) { strike(sprite, anim, fps); champ.style.transform = 'translateX(' + reach() + 'px)'; at(330, rest); }
-    function tap(anim) { strike('cursor', anim || 'click', 10); at(330, rest); }
+    function lunge(sprite, anim, fps) { strike(sprite, anim, fps); champ.style.transform = 'translateX(' + reach() + 'px)'; at(90, function () { sfx(anim === 'punch' ? 'punch' : anim === 'kick' ? 'kick' : 'click'); }); at(330, rest); }
+    function tap(anim, sound) { strike('cursor', anim || 'click', 10); if (sound !== '') sfx(sound || (anim === 'select' ? 'marquee' : 'click')); at(330, rest); }
     function hurt(hp) { card.dataset.hp = String(hp); mon.dataset.anim = 'hit'; at(260, function () { if (!card.classList.contains('beaten')) mon.dataset.anim = 'move'; }); }
     function shake() { arena.classList.remove('shake'); void arena.offsetWidth; arena.classList.add('shake'); }
     function flash() { mon.dataset.variant = 'white'; at(100, function () { if (mon.dataset.variant === 'white') delete mon.dataset.variant; }); }
     function say(txt, x, y) { var m = box(), w = document.createElement('span'); w.className = 'pow'; w.textContent = txt; w.style.left = Math.round(x == null ? m.x - 8 + (words % 3) * 14 : x) + 'px'; w.style.top = Math.round(y == null ? m.y - 4 + (words % 2) * 22 : y) + 'px'; words++; fx.appendChild(w); at(620, function () { w.remove(); }); }
     function add(cls, html, x, y) { var e = document.createElement('span'); e.className = cls; e.innerHTML = html || ''; e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px'; fx.appendChild(e); return e; }
     function prop(sprite, fps, scale, x, y) { var c = document.createElement('canvas'), sp = PX.sprite(sprite); c.className = 'px prop'; c.dataset.sprite = sprite; c.dataset.anim = Object.keys(sp.frames)[0]; if (fps) c.dataset.fps = fps; c.dataset.scale = scale; c.style.left = Math.round(x - sp.w * scale / 2) + 'px'; c.style.top = Math.round(y - sp.h * scale / 2) + 'px'; fx.appendChild(c); mount(c); return c; }
-    function keys(labels, x, y) { var k = add('keys', labels.map(function (l) { return '<i>' + l + '</i>'; }).join(''), x, y); k.press = function () { k.classList.add('down'); at(170, function () { k.classList.remove('down'); }); }; return k; }
+    function keys(labels, x, y) { var k = add('keys', labels.map(function (l) { return '<i>' + l + '</i>'; }).join(''), x, y); k.press = function () { sfx('key'); k.classList.add('down'); at(170, function () { k.classList.remove('down'); }); }; return k; }
     function marquee(pad) { var m = box(), q = add('marquee', '<i></i><i></i><i></i><i></i>', 0, 0); q.fit = function (sc) { var w = m.w * sc, h = m.h * sc, p = (pad == null ? .08 : pad); q.style.left = Math.round(m.x + (m.w - w) / 2 + w * p) + 'px'; q.style.top = Math.round(m.y + (m.h - h) + h * p * 1.4) + 'px'; q.style.width = Math.round(w * (1 - 2 * p)) + 'px'; q.style.height = Math.round(h * (1 - p * 1.4)) + 'px'; }; q.fit(1); void q.offsetWidth; q.classList.add('on'); return q; }
     function center() { var r = mon.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
 
@@ -118,25 +119,26 @@
       /* fists and sneakers, then out of the window */
       brawl: function () { var n = 0; (function hit() { n++; hurt(3 - n); if (n % 2 && hasBuff) lunge('cursor_buff', 'punch', 12); else lunge('cursor', 'kick', 12); shake(); say(n === 3 ? 'POP!' : POW[(n + b.id.length) % POW.length]); at(n < 3 ? 500 : 330, n < 3 ? hit : function () { win({ fling: 1 }); }); })(); },
       /* three clicks plug three leaks; the fixed funnel turns blue and leaves on its own */
-      patch: function () { var spots = [[.34, .5], [.64, .62], [.5, .3]], n = 0; (function hit() { var m = box(), sp = spots[n]; n++; lunge('cursor', 'click', 10); at(140, function () { hurt(3 - n); prop('check', 0, small ? 2 : 3, m.x + m.w * sp[0], m.y + m.h * sp[1]).classList.add('pop'); say(n < 3 ? 'PLUG!' : 'SEALED!'); }); if (n < 3) at(520, hit); else at(560, function () { mon.dataset.variant = 'blue'; fx.classList.add('clear'); at(380, function () { mon.classList.add('leave'); at(620, function () { win({}); }); }); }); })(); },
+      patch: function () { var spots = [[.34, .5], [.64, .62], [.5, .3]], n = 0; (function hit() { var m = box(), sp = spots[n]; n++; lunge('cursor', 'click', 10); at(140, function () { hurt(3 - n); sfx('plug'); prop('check', 0, small ? 2 : 3, m.x + m.w * sp[0], m.y + m.h * sp[1]).classList.add('pop'); say(n < 3 ? 'PLUG!' : 'SEALED!'); }); if (n < 3) at(520, hit); else at(560, function () { mon.dataset.variant = 'blue'; fx.classList.add('clear'); at(380, function () { mon.classList.add('leave'); sfx('whoosh'); at(620, function () { win({}); }); }); }); })(); },
       /* Ctrl+Z, three times: it steps back to before it existed */
-      undo: function () { var k = keys(['Ctrl', 'Z'], champ.offsetLeft + 4, champ.offsetTop - 34), n = 0; (function hit() { var m = box(); n++; tap('click'); k.press(); hurt(3 - n); flash(); var rw = prop('rewind', 6, 3, m.x + m.w / 2 + n * 30, m.y + 8); at(420, function () { unmount(rw); }); say(n < 3 ? 'UNDO!' : 'GONE!', m.x - 30 + n * 18); if (n < 3) { mon.style.transform = 'translateX(' + n * 30 + 'px)'; at(540, hit); } else { mon.classList.add('leave'); at(560, function () { win({}); }); } })(); },
+      undo: function () { var k = keys(['Ctrl', 'Z'], champ.offsetLeft + 4, champ.offsetTop - 34), n = 0; (function hit() { var m = box(); n++; tap('click', ''); k.press(); at(60, function () { sfx('undo'); }); hurt(3 - n); flash(); var rw = prop('rewind', 6, 3, m.x + m.w / 2 + n * 30, m.y + 8); at(420, function () { unmount(rw); }); say(n < 3 ? 'UNDO!' : 'GONE!', m.x - 30 + n * 18); if (n < 3) { mon.style.transform = 'translateX(' + n * 30 + 'px)'; at(540, hit); } else { mon.classList.add('leave'); at(560, function () { win({}); }); } })(); },
       /* select, Delete, clean */
       select: function () { var m = box(), q = marquee(); tap('select'); hurt(2); say('SELECT', m.x - 20, m.y - 8);
         at(620, function () { var k = keys(['Del'], m.x - (small ? 44 : 58), m.y + m.h * .34); q.classList.add('armed'); tap('click'); at(150, function () { k.press(); hurt(1); say('DELETE', m.x - 20, m.y + 30); }); });
-        at(1300, function () { flash(); hurt(0); at(110, function () { mon.style.visibility = 'hidden'; q.classList.add('gone'); [0, 1, 2].forEach(function (i) { var d = prop('dust', 12, small ? 2 : 3, m.x + m.w * (.25 + i * .25), m.y + m.h * (.78 - (i % 2) * .3)); at(320, function () { unmount(d); }); }); say('CLEAN!', m.x + 10, m.y + 20); }); at(520, function () { win({}); }); }); },
+        at(1300, function () { flash(); hurt(0); sfx('delete'); at(110, function () { mon.style.visibility = 'hidden'; q.classList.add('gone'); [0, 1, 2].forEach(function (i) { var d = prop('dust', 12, small ? 2 : 3, m.x + m.w * (.25 + i * .25), m.y + m.h * (.78 - (i % 2) * .3)); at(320, function () { unmount(d); }); }); say('CLEAN!', m.x + 10, m.y + 20); }); at(520, function () { win({}); }); }); },
       /* scaled down, twice, until it is small enough to kick */
-      shrink: function () { var q = marquee(0), sizes = [.66, .4], n = 0; (function hit() { n++; if (n < 3) { tap('select'); hurt(3 - n); mon.style.transform = 'scale(' + sizes[n - 1] + ')'; q.fit(sizes[n - 1]); say(n === 1 ? 'LESS!' : 'EVEN LESS!', box().x - 34 + n * 10); at(620, hit); } else { q.classList.add('gone'); lunge('cursor', 'kick', 12); at(150, function () { hurt(0); shake(); say('SHIP IT!'); }); at(330, function () { win({ fling: 1, scale: sizes[1] }); }); } })(); },
+      shrink: function () { var q = marquee(0), sizes = [.66, .4], n = 0; (function hit() { n++; if (n < 3) { tap('select', 'shrink'); hurt(3 - n); mon.style.transform = 'scale(' + sizes[n - 1] + ')'; q.fit(sizes[n - 1]); say(n === 1 ? 'LESS!' : 'EVEN LESS!', box().x - 34 + n * 10); at(620, hit); } else { q.classList.add('gone'); lunge('cursor', 'kick', 12); at(150, function () { hurt(0); shake(); say('SHIP IT!'); }); at(330, function () { win({ fling: 1, scale: sizes[1] }); }); } })(); },
       /* the last boss gets the ultimate: select all, then the beam */
       ult: function () { var m = box(), q, k; hurt(2); if (hasBuff) lunge('cursor_buff', 'punch', 12); else lunge('cursor', 'kick', 12); shake(); say('BAM!');
-        at(560, function () { strike(hasBuff ? 'cursor_buff' : 'cursor', hasBuff ? 'flex' : 'cheer', 8); k = keys(['Ctrl', 'A'], champ.offsetLeft + 4, champ.offsetTop - 34); q = marquee(); q.classList.add('armed'); at(220, function () { k.press(); if (!small) say('SELECT ALL', champ.offsetLeft + 6, champ.offsetTop - 70); }); });
-        at(1380, function () { var x0 = champ.offsetLeft + champ.offsetWidth - 8, beam = add('beam', '', x0, champ.offsetTop + champ.offsetHeight * .38); beam.style.width = (arena.clientWidth - x0 + 8) + 'px'; arena.classList.remove('ulting'); void arena.offsetWidth; arena.classList.add('ulting'); shake(); hurt(0); mon.dataset.variant = 'white'; say('ZAP!', m.x + m.w * .2, m.y - 6); });
+        at(560, function () { sfx('charge'); strike(hasBuff ? 'cursor_buff' : 'cursor', hasBuff ? 'flex' : 'cheer', 8); k = keys(['Ctrl', 'A'], champ.offsetLeft + 4, champ.offsetTop - 34); q = marquee(); q.classList.add('armed'); at(220, function () { k.press(); if (!small) say('SELECT ALL', champ.offsetLeft + 6, champ.offsetTop - 70); }); });
+        at(1380, function () { var x0 = champ.offsetLeft + champ.offsetWidth - 8, beam = add('beam', '', x0, champ.offsetTop + champ.offsetHeight * .38); beam.style.width = (arena.clientWidth - x0 + 8) + 'px'; arena.classList.remove('ulting'); void arena.offsetWidth; arena.classList.add('ulting'); sfx('beam'); shake(); hurt(0); mon.dataset.variant = 'white'; say('ZAP!', m.x + m.w * .2, m.y - 6); });
         at(1840, function () { mon.style.visibility = 'hidden'; if (q) q.classList.add('gone'); var cols = ['confetti', 'confetti_r', 'confetti_n']; for (var i = 0; i < 12; i++) { var c = prop(cols[i % 3], 10, 3, m.x + m.w * (.2 + .6 * ((i * 37) % 10) / 10), m.y + m.h * (.25 + .4 * ((i * 53) % 10) / 10)); c.classList.add('confetto'); c.style.setProperty('--dx', (((i * 29) % 11) - 5) * 14 + 'px'); c.style.setProperty('--up', -(20 + (i * 17) % 50) + 'px'); c.style.animationDelay = (i % 4) * 40 + 'ms'; } });
         at(2150, function () { win({}); }); }
     };
     function win(o) {
       o = o || {}; card.classList.add('beaten'); bump();
-      if (o.fling && !reduce) { var c = center(); PX.fling(b.id, c[0], c[1], +mon.dataset.scale * (o.scale || 1), .85); }
+      if (o.fling && !reduce) { var c = center(); PX.fling(b.id, c[0], c[1], +mon.dataset.scale * (o.scale || 1), .85); sfx('whoosh'); }
+      at(reduce ? 0 : 260, function () { sfx('win'); });
       champ.style.transform = ''; strike(hasBuff ? 'cursor_buff' : 'cursor', hasBuff ? 'flex' : 'cheer', 6);
       ticks.forEach(function (li, i) { at(reduce ? 0 : 350 + i * 220, function () { li.classList.add('on'); }); });
       fx.classList.add('clear');   /* keys, frames and patches go; words and confetti finish on their own */
@@ -175,7 +177,7 @@
     function hush() { mon.dataset.anim = 'move'; }
     el.addEventListener('pointerenter', tell); el.addEventListener('focus', tell); el.addEventListener('pointerleave', hush); el.addEventListener('blur', hush);
     el.addEventListener('click', function () {
-      tell(); if (el.classList.contains('kicked')) return; el.classList.add('kicked'); bump();
+      tell(); if (el.classList.contains('kicked')) return; el.classList.add('kicked'); bump(); sfx('kick'); sfx('whoosh');
       if (!reduce) { var r = mon.getBoundingClientRect(); PX.fling(b.id, r.left + r.width / 2, r.top + r.height / 2, 2, .8); }
       setTimeout(function () { el.classList.remove('kicked'); mon.dataset.anim = 'move'; }, reduce ? 1800 : 2600);
     });
@@ -192,6 +194,7 @@
   function bump() { total++; footScore.textContent = total; hudFixed.textContent = ('000' + total).slice(-4); }
   var scene = new window.BCScene($('scene'), {
     hud: false,
+    onSfx: function (name) { if (!document.hidden && window.scrollY < innerHeight * .7) sfx(name); },
     onUlt: function () { var c = document.querySelector('.console'); if (!c || reduce) return; c.classList.remove('ult'); void c.offsetWidth; c.classList.add('ult'); note.innerHTML = '<b>ULTIMATE.</b> Select all. Delete.'; },
     onFix: function (n, e) {
       bump();
@@ -206,7 +209,7 @@
   window.bcScene = scene;
   $('throw').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var inp = $('problem'), said = scene.throwProblem(inp.value);
+    var inp = $('problem'), said = scene.throwProblem(inp.value); sfx('throw');
     note.innerHTML = '<b>' + said + '</b> is on its way. Keep walking.';
     inp.value = '';
   });
@@ -342,14 +345,15 @@
       if (g.tall) { var y = vh * .56 - r.top, ya = g.pts[0][1], yb = g.pts[g.pts.length - 1][1], j = Math.round(clamp((y - ya) / (yb - ya)) * (g.pts.length - 1)); return g.len[j] / g.total; }
       return clamp((vh * .8 - r.top) / Math.min(vh * .62, r.height * .9 + 40));
     }
-    function marks() { stops.forEach(function (st, j) { st.classList.toggle('done', cur >= geo.nodeT[j] - .006); if (drawn >= geo.nodeT[j] - .01) st.classList.add('in'); }); }
+    function marks() { stops.forEach(function (st, j) { var d = cur >= geo.nodeT[j] - .006; if (d && !st.classList.contains('done') && !reduce && seen) sfx('level'); st.classList.toggle('done', d); if (drawn >= geo.nodeT[j] - .01) st.classList.add('in'); }); }
     function frame(now) {
       raf = 0; var dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
       if (started && drawn < 1) drawn = Math.min(1, drawn + dt / 1.2);
       var target = Math.min(want(), drawn), d = target - cur, moving = Math.abs(d) > .0012;
       if (moving) {
         var prev = cur; cur += Math.sign(d) * Math.min(Math.abs(d), Math.max(.22, Math.abs(d) * 5) * dt);
-        if (cur > prev) geo.coins.forEach(function (c) { if (c.t > prev && c.t <= cur) sparks.push({ x: c.x, y: c.y, t0: now }); });
+        if (cur > prev) geo.coins.forEach(function (c) { if (c.t > prev && c.t <= cur) { sparks.push({ x: c.x, y: c.y, t0: now }); if (seen) sfx('coin'); } });
+        if (prev <= .985 && cur > .985 && seen) sfx('fanfare');
       }
       place(moving ? Math.sign(d) : 0); draw(now); marks();
       if (moving || (started && drawn < 1) || sparks.length) go();
@@ -416,8 +420,9 @@
     form.addEventListener('change', function (e) {
       syncCoins();
       var f = e.target.closest('.ng-field'); if (f) clearBad(f);
-      if (e.target.name === 'budget') speak(COINS[e.target.value] || 'Noted.');
+      if (e.target.name === 'budget') { sfx('coin'); speak(COINS[e.target.value] || 'Noted.'); }
       if (e.target.name === 'needs') {
+        sfx(e.target.checked ? 'select' : 'drop');
         var picked = form.querySelectorAll('input[name=needs]:checked').length;
         if (!e.target.checked) speak(picked ? 'Dropped. Lighter backpack.' : 'Empty backpack. Pick at least one.');
         else if (picked >= 4) speak('That is a full campaign. I brought snacks.');
@@ -442,12 +447,12 @@
       form.hidden = false; done.hidden = true; status.textContent = '';
       var boss = $('ng-boss'); if (bossText) boss.value = bossText; else if (lastMine && !boss.value) boss.value = lastMine.charAt(0) + lastMine.slice(1).toLowerCase();
       lastField = form.querySelector('.ng-field'); speak(bossText ? 'I know that boss. Tell me who is fighting it.' : 'Player one! Tell me about the quest.');
-      scene.hold = true; scene.kick();
+      scene.hold = true; scene.kick(); sfx('open');
       dlg.showModal(); $('ng-company').focus();
     }
     openGame = open;
     function close() { if (dlg.open) dlg.close(); }
-    dlg.addEventListener('close', function () { scene.hold = false; scene.kick(); if (opener && opener.focus) opener.focus(); });
+    dlg.addEventListener('close', function () { sfx('close'); scene.hold = false; scene.kick(); if (opener && opener.focus) opener.focus(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) close(); });
     document.querySelectorAll('[data-newgame]').forEach(function (a) { a.addEventListener('click', function (e) { if (!dlg.showModal) return; e.preventDefault(); open(a); }); });
 
@@ -463,10 +468,10 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) { bad(fields[1], $('ng-email')); first = first || $('ng-email'); }
       if (!v.needs.length) { bad(fields[2]); first = first || fields[2].querySelector('input'); }
       if (!v.budget) { bad(fields[3]); first = first || fields[3].querySelector('input'); }
-      if (first) { speak('Almost. Check the red ones.'); status.textContent = 'Some answers are missing.'; first.focus(); return; }
+      if (first) { sfx('error'); speak('Almost. Check the red ones.'); status.textContent = 'Some answers are missing.'; first.focus(); return; }
       var text = saveFile(v);
       function finish(sent) {
-        form.hidden = true; done.hidden = false;
+        form.hidden = true; done.hidden = false; sfx('fanfare');
         $('ng-save').textContent = text;
         $('ng-done-title').textContent = sent ? 'Quest accepted.' : 'Quest ready.';
         $('ng-done-lede').textContent = sent ? 'We have your save file. We reply by email with a plan, a timeline and a price.' : 'One step left: send this save file to us and we take it from there.';
@@ -491,11 +496,27 @@
     $('ng-addr').textContent = EMAIL;
   })();
 
+  /* ---------- sound: off by default, one switch in the top bar (or the M key) ---------- */
+  (function () {
+    var btn = $('sound'), A = window.BCSfx; if (!btn) return;
+    if (!A || !A.supported) { btn.hidden = true; return; }
+    var icon = btn.querySelector('canvas'), word = btn.querySelector('b');
+    function show(on) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); word.textContent = on ? 'on' : 'off'; icon.dataset.sprite = on ? 'snd_on' : 'snd_off'; paint(icon, 'idle', 0); }
+    function flip() { show(A.set(!(A.isOn() || A.wanted()))); }
+    A.onchange = show; show(A.wanted());   /* a returning visitor who left it on sees it on; audio starts at their first tap */
+    btn.addEventListener('click', flip);
+    document.addEventListener('keydown', function (e) { if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) flip(); });
+    /* small interface sounds: a blip when the mouse lands on something clickable, a tick when it is pressed */
+    var HOT = 'a, button, .chip, .coinopt, .pin', lastHot = null;
+    document.addEventListener('mouseover', function (e) { var t = e.target.closest ? e.target.closest(HOT) : null; if (t === lastHot) return; lastHot = t; if (t) sfx('hover'); });
+    document.addEventListener('click', function (e) { var t = e.target.closest ? e.target.closest('a, button') : null; if (!t || t === btn || t.matches('.arena, .minion, .throw button, [data-newgame], [data-close], .boss-cta')) return; sfx('tap'); });
+  })();
+
   /* ---------- easter egg: the Konami code starts a boss rush ---------- */
   var code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'], at = 0;
   function toast(msg) { var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3600); }
   document.addEventListener('keydown', function (e) {
     at = (e.key === code[at] || e.key.toLowerCase() === code[at]) ? at + 1 : (e.key === code[0] ? 1 : 0);
-    if (at === code.length) { at = 0; window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); scene.rush(10); toast('Boss rush! Blue Cursor has this.'); }
+    if (at === code.length) { at = 0; window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); scene.rush(10); sfx('fanfare'); toast('Boss rush! Blue Cursor has this.'); }
   });
 })();

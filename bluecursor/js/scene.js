@@ -223,6 +223,7 @@
     var fresh = ok.filter(function (m) { return m !== self.lastMove; }), m = pick(fresh.length ? fresh : ok);
     this.lastMove = m; return m;
   };
+  P.sfx = function (name) { if (this.opts.onSfx) this.opts.onSfx(name); };
   P.say = function (who, str) { this.bubbles = [{ who: who, str: str, life: 2.2 }]; };
   P.resolve = function (e) {
     this.fixed++;
@@ -238,7 +239,7 @@
     var bm = sprite('cursor_buff').meta || {}; REACH.punch = bm.fist ? bm.fist[0] - (bm.ground ? bm.ground[0] : cb.ax) - 1 : REACH.kick; REACH.trash = REACH.click;
     /* stages */
     var stage = Math.max(0, Math.floor((this.scroll + this.youX - 300) / 620));
-    if (stage !== this.stage) { if (this.stage != null) { this.banner = { str: 'LEVEL ' + (stage + 1) + ': ' + STAGES[stage % STAGES.length].name, t: 0 }; this.say('you', STAGES[stage % STAGES.length].line); this.youTalk = 8; if (this.opts.onStage) this.opts.onStage(stage, STAGES[stage % STAGES.length].name); if (!sprite(BOSSES[(stage - 1) % BOSSES.length]).placeholder) this.queue.push({ type: BOSSES[(stage - 1) % BOSSES.length] }); } this.prevStage = this.stage == null ? stage : this.stage; this.stage = stage; this.stageT = this.prevStage === stage ? 9 : 0; }
+    if (stage !== this.stage) { if (this.stage != null) { this.banner = { str: 'LEVEL ' + (stage + 1) + ': ' + STAGES[stage % STAGES.length].name, t: 0 }; this.say('you', STAGES[stage % STAGES.length].line); this.sfx('level'); this.youTalk = 8; if (this.opts.onStage) this.opts.onStage(stage, STAGES[stage % STAGES.length].name); if (!sprite(BOSSES[(stage - 1) % BOSSES.length]).placeholder) this.queue.push({ type: BOSSES[(stage - 1) % BOSSES.length] }); } this.prevStage = this.stage == null ? stage : this.stage; this.stage = stage; this.stageT = this.prevStage === stage ? 9 : 0; }
     this.stageT += dt; if (this.banner) { this.banner.t += dt; if (this.banner.t > 3) this.banner = null; }
     function contact(en) { return (REACH[en.move] || 20) + box(en.sprite).hw; }
     function alive(en) { return en.state === 'walk' || en.state === 'wait'; }
@@ -260,13 +261,13 @@
     /* the ultimate: too many at once (or a burst of clicks) and Blue Cursor selects all and fires */
     this.ultCool = Math.max(0, (this.ultCool || 0) - dt);
     if ((bc.state === 'escort' || bc.state === 'return' || bc.state === 'dash') && this.ultCool <= 0 && (live.length >= 5 || (this.ultAsk && live.length >= 2))) {
-      bc.state = 'ult'; bc.t = 0; bc.done = false; bc.flex = 0; this.ultAsk = false; this.ultN = 0; this.queue = this.queue.filter(function (q) { return q.mine; }); this.rushing = 0; this.spawnIn = 3.2;
+      bc.state = 'ult'; this.sfx('charge'); bc.t = 0; bc.done = false; bc.flex = 0; this.ultAsk = false; this.ultN = 0; this.queue = this.queue.filter(function (q) { return q.mine; }); this.rushing = 0; this.spawnIn = 3.2;
       live.forEach(function (en) { en.state = 'frozen'; en.t = 0; en.priority = false; }); live = [];
       this.say('bc', 'enough.');
     } else if (this.ultAsk && live.length < 2) this.ultAsk = false;
     if (bc.state === 'ult') {
       bc.x -= V * dt;
-      if (!bc.done && bc.t >= .55) { bc.done = true; this.shake = .45; this.flash = .14; if (this.opts.onUlt) this.opts.onUlt(); }
+      if (!bc.done && bc.t >= .55) { bc.done = true; this.sfx('beam'); this.shake = .45; this.flash = .14; if (this.opts.onUlt) this.opts.onUlt(); }
       if (bc.t >= 1.5) { bc.state = 'return'; this.ultCool = 4; if (this.ultN) { this.words.push({ str: 'ALL CLEAR!', x: Math.min(this.W - 40, bc.x + 70), y: this.ground - 62, vy: -14, life: 1.3, color: PAL.k, font: 'small', pop: true }); this.words.push({ str: '+' + this.ultN, x: bc.x + 6, y: this.ground - sprite('cursor').h - 22, vy: -14, life: 1.1, color: PAL.b || '#2a5bff', font: 'small' }); this.say('you', 'was that lightning?'); this.youTalk = 8; } }
     }
     this.flash = Math.max(0, (this.flash || 0) - dt);
@@ -286,29 +287,29 @@
       }
     } else if (bc.state === 'kick') {
       e = bc.target; bc.x -= V * dt; e.x -= V * dt;
-      if (!bc.done && bc.t >= .09) { bc.done = true; this.launch(e); this.shake = .14; this.fx.push({ sprite: 'pow', anim: 'idle', x: bc.x + REACH.kick + 2, y: this.ground - 13, t: 0, fps: 12, center: true }); this.words.push({ str: pick(IMPACT), x: Math.min(this.W - 24, e.x + 14), y: this.ground - box(e.sprite).tall - 30, vy: -20, life: .8, color: PAL.k, font: 'small', pop: true }); this.resolve(e); }
+      if (!bc.done && bc.t >= .09) { bc.done = true; this.sfx('kick'); this.launch(e); this.shake = .14; this.fx.push({ sprite: 'pow', anim: 'idle', x: bc.x + REACH.kick + 2, y: this.ground - 13, t: 0, fps: 12, center: true }); this.words.push({ str: pick(IMPACT), x: Math.min(this.W - 24, e.x + 14), y: this.ground - box(e.sprite).tall - 30, vy: -20, life: .8, color: PAL.k, font: 'small', pop: true }); this.resolve(e); }
       if (bc.t >= .46) bc.state = 'return';
     } else if (bc.state === 'punch') {
       e = bc.target; bc.x -= V * dt; e.x -= V * dt;
-      if (!bc.done && bc.t >= .09) { bc.done = true; this.launch(e, true); this.shake = .2; this.fx.push({ sprite: sprite('fist_pow').placeholder ? 'pow' : 'fist_pow', anim: 'idle', x: bc.x + REACH.punch + 4, y: this.ground - (bm.fist ? sprite('cursor_buff').h - bm.fist[1] : 20), t: 0, fps: 12, center: true }); this.words.push({ str: pick(PUNCH), x: Math.min(this.W - 28, e.x + 16), y: this.ground - box(e.sprite).tall - 30, vy: -20, life: .8, color: PAL.k, font: 'small', pop: true }); this.resolve(e); }
+      if (!bc.done && bc.t >= .09) { bc.done = true; this.sfx('punch'); this.launch(e, true); this.shake = .2; this.fx.push({ sprite: sprite('fist_pow').placeholder ? 'pow' : 'fist_pow', anim: 'idle', x: bc.x + REACH.punch + 4, y: this.ground - (bm.fist ? sprite('cursor_buff').h - bm.fist[1] : 20), t: 0, fps: 12, center: true }); this.words.push({ str: pick(PUNCH), x: Math.min(this.W - 28, e.x + 16), y: this.ground - box(e.sprite).tall - 30, vy: -20, life: .8, color: PAL.k, font: 'small', pop: true }); this.resolve(e); }
       if (bc.t >= .5) bc.state = 'return';
     } else if (bc.state === 'trash') {
       e = bc.target; bc.x -= V * dt;
       if (!this.bin) { this.bin = { x: e.x + box(e.sprite).hw + 15, t: 0, shut: -1 }; this.fx.push({ sprite: 'dust', anim: 'idle', x: this.bin.x, y: this.ground - 5, t: 0, fps: 12, center: true }); }
       if (e.state === 'held') e.x -= V * dt;
-      if (!bc.done && bc.t >= .16) { bc.done = true; e.state = 'dragged'; e.t = 0; e.off = e.x - this.bin.x; }
+      if (!bc.done && bc.t >= .16) { bc.done = true; this.sfx('grab'); e.state = 'dragged'; e.t = 0; e.off = e.x - this.bin.x; }
       if (bc.t >= .78) bc.state = 'return';
     } else if (bc.state === 'undo') {
       e = bc.target; bc.x -= V * dt; if (e.state === 'held') e.x -= V * dt;
-      if (!bc.done && bc.t >= .4) { bc.done = true; e.state = 'rewind'; e.t = 0; this.words.push({ str: 'UNDO', x: e.x, y: this.ground - box(e.sprite).tall - 24, vy: -18, life: .8, color: PAL.b, font: 'small' }); }
+      if (!bc.done && bc.t >= .4) { bc.done = true; this.sfx('undo'); e.state = 'rewind'; e.t = 0; this.words.push({ str: 'UNDO', x: e.x, y: this.ground - box(e.sprite).tall - 24, vy: -18, life: .8, color: PAL.b, font: 'small' }); }
       if (bc.t >= .7) bc.state = 'return';
     } else if (bc.state === 'click') {
       e = bc.target; bc.x -= V * dt; if (e.state === 'held' || e.state === 'hit') e.x -= V * dt;
-      if (!bc.done && bc.t >= .12) { bc.done = true; e.state = 'hit'; e.t = 0; this.fx.push({ sprite: 'ring', anim: 'idle', x: bc.x + REACH.click + 2, y: this.ground - (meta.clickTip ? sprite('cursor').h - meta.clickTip[1] : 20), t: 0, fps: 14, center: true }); this.words.push({ str: 'CLICK', x: Math.min(this.W - 14, e.x + 10), y: this.ground - box(e.sprite).tall - 24, vy: -18, life: .7, color: PAL.b, font: 'small' }); }
+      if (!bc.done && bc.t >= .12) { bc.done = true; this.sfx('click'); e.state = 'hit'; e.t = 0; this.fx.push({ sprite: 'ring', anim: 'idle', x: bc.x + REACH.click + 2, y: this.ground - (meta.clickTip ? sprite('cursor').h - meta.clickTip[1] : 20), t: 0, fps: 14, center: true }); this.words.push({ str: 'CLICK', x: Math.min(this.W - 14, e.x + 10), y: this.ground - box(e.sprite).tall - 24, vy: -18, life: .7, color: PAL.b, font: 'small' }); }
       if (bc.t >= .56) bc.state = 'return';
     } else if (bc.state === 'select' || bc.state === 'shrink') {
       e = bc.target; bc.x -= V * dt; if (e.state !== 'gone') e.x -= V * dt;
-      if (!bc.done && bc.t >= .1) { bc.done = true; e.state = bc.state === 'shrink' ? 'shrinking' : 'selected'; e.t = 0; }
+      if (!bc.done && bc.t >= .1) { bc.done = true; this.sfx(bc.state === 'shrink' ? 'shrink' : 'marquee'); e.state = bc.state === 'shrink' ? 'shrinking' : 'selected'; e.t = 0; }
       if (bc.t >= 1.05) bc.state = 'return';
     }
     /* enemies */
@@ -337,17 +338,17 @@
       } else if (en.state === 'dragged') {
         var bin = self.bin, dp = Math.min(1, en.t / .42);
         if (bin) { en.x = bin.x + en.off * (1 - dp); en.alt = Math.sin(dp * Math.PI) * 20 + dp * 8; en.scale = dp > .55 ? Math.max(.25, 1 - (dp - .55) / .45 * .75) : 1; }
-        if (dp >= 1) { en.state = 'gone'; if (bin) { bin.shut = bin.t; self.fx.push({ sprite: 'dust', anim: 'idle', x: bin.x, y: self.ground - sprite('bin').h - 2, t: 0, fps: 12, center: true }); self.words.push({ str: 'TRASHED', x: bin.x, y: self.ground - sprite('bin').h - 16, vy: -16, life: .9, color: PAL.K, font: 'small' }); } self.resolve(en); }
+        if (dp >= 1) { en.state = 'gone'; self.sfx('trash'); if (bin) { bin.shut = bin.t; self.fx.push({ sprite: 'dust', anim: 'idle', x: bin.x, y: self.ground - sprite('bin').h - 2, t: 0, fps: 12, center: true }); self.words.push({ str: 'TRASHED', x: bin.x, y: self.ground - sprite('bin').h - 16, vy: -16, life: .9, color: PAL.K, font: 'small' }); } self.resolve(en); }
       } else if (en.state === 'rewind') {
         en.x += 150 * dt;
         if (en.x > self.W + 30) { en.state = 'gone'; self.resolve(en); }
       } else if (en.state === 'hit') {
-        if (en.t > .4) { en.state = 'gone'; self.poof(en); self.resolve(en); }
+        if (en.t > .4) { en.state = 'gone'; self.sfx('pop'); self.poof(en); self.resolve(en); }
       } else if (en.state === 'selected') {
-        if (en.t > .78) { en.state = 'gone'; self.poof(en, true); self.resolve(en); }
+        if (en.t > .78) { en.state = 'gone'; self.sfx('delete'); self.poof(en, true); self.resolve(en); }
       } else if (en.state === 'shrinking') {
         if (en.t > .42) en.scale = Math.max(.18, 1 - (en.t - .42) / .34 * .82);
-        if (en.t > .86) { en.state = 'gone'; self.poof(en, true); self.words.push({ str: 'LOGO: FINE.', x: en.x, y: self.ground - 24, vy: -16, life: 1.2, color: PAL.K, font: 'small' }); self.resolve(en); }
+        if (en.t > .86) { en.state = 'gone'; self.sfx('pop'); self.poof(en, true); self.words.push({ str: 'LOGO: FINE.', x: en.x, y: self.ground - 24, vy: -16, life: 1.2, color: PAL.K, font: 'small' }); self.resolve(en); }
       }
     });
     this.enemies = this.enemies.filter(function (en) { return en.state !== 'gone'; });

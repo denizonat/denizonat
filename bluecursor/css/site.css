@@ -74,6 +74,12 @@ canvas.px { image-rendering: pixelated; image-rendering: crisp-edges; display: b
 .bar nav a:not(.nav-cta):hover::after { opacity: 1; animation: ants .4s steps(4) infinite; }
 @keyframes blinkon { 50% { opacity: 0; } }
 @keyframes ants { to { background-position: 8px 0; } }
+.snd { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; border: 0; background: none; padding: 8px 4px; font: inherit; letter-spacing: inherit; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; }
+.snd b { font-weight: 400; display: inline-block; min-width: 2.1ch; text-align: left; }
+.snd:hover { color: var(--ink); }
+.snd:hover canvas { animation: hop .36s steps(3) infinite; }
+.snd[aria-pressed="true"] { color: var(--ink); } .snd[aria-pressed="true"] b { color: var(--blue); }
+.snd[hidden] { display: none; }
 .bar nav .nav-cta { --b: 3px; background: var(--ink); color: #fff; padding: 7px 12px; margin-left: 4px; }
 .bar nav .nav-cta { transition: transform .08s steps(1); }
 .bar nav .nav-cta:hover { background: var(--blue); color: #fff; transform: translate(-1px, -1px); filter: drop-shadow(3px 3px 0 var(--ink)); }
@@ -430,6 +436,7 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 @media (max-width: 760px) {
   :root { --bar-h: 52px; }
   .bar nav a:not(.nav-cta) { display: none; }
+  .snd span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .snd { min-width: 44px; justify-content: center; }
   h1 { font-size: min(11.6vw, 4.4rem); }
   .lede { font-size: .95rem; }
   .console { grid-template-columns: 1fr 1fr; gap: 8px 12px; padding-top: 10px; }
@@ -447,5 +454,5 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
   .reveal, .type { opacity: 1 !important; animation: none !important; }
   .item.reveal .slot canvas, .stop.reveal .pin { transform: none; opacity: 1; }
   .btn, .boss, .minion, .chip span, .coinopt span { transition: none; }
-  .btn:hover::after, .arena:hover .mon, .arena:hover::before, .arena.shake, .arena.ulting, .boss .pow, .minion:hover canvas, .item:hover .slot canvas, .stop:hover .pin canvas, .coin-op.in, .ng[open], .ng-field.bad, .type::after, .boss .fresh { animation: none; }
+  .btn:hover::after, .snd:hover canvas, .arena:hover .mon, .arena:hover::before, .arena.shake, .arena.ulting, .boss .pow, .minion:hover canvas, .item:hover .slot canvas, .stop:hover .pin canvas, .coin-op.in, .ng[open], .ng-field.bad, .type::after, .boss .fresh { animation: none; }
 }

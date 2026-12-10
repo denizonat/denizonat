@@ -10,6 +10,7 @@ Open `index.html` in a browser. There is no build step for the page itself.
 - `index.html`, `css/site.css`: the page and its styles.
 - `js/scene.js`: the walking scene (canvas). Enemy names, quips and lines are at the top of the file.
 - `js/site.js`: boss cards and monster files, pixel icons, the "throw a problem" form, mouse cursors, easter egg.
+- `js/sfx.js`: the sound effects, synthesised in the browser (no audio files).
 - `js/sprites.js`: generated from `art/*.js`. Do not edit by hand.
 - `art/`: the pixel art, as text. One character is one pixel; `art/palette.js` lists the colours.
 
@@ -37,6 +38,7 @@ They are set once as `--display`, `--label`, `--body` and `--mono` at the top of
 - World map: a winding road with three level tiles (left to right on wide screens, a zigzag down on phones). Blue Cursor walks it as you scroll, turns the road blue behind him and picks up the coins; point at a level and he walks there. The layout, the props and the road are all in the `worldMap` block of `js/site.js`; the props are in `art/map.js`.
 - The bosses also visit the hero: one walks in at the start of every level, and typed problems that sound like one ("signups", "demo", "devs are waiting") summon it. The word lists are `KEYWORDS` in `js/scene.js`.
 - "Start a project" opens the New game form (company, email, needs, budget, optional note).
+- Sound effects are off until the visitor turns them on with the Sound button in the top bar or the M key. The choice is remembered (`bc-sound` in localStorage) and, for returning visitors, starts on their first click or key press. Each sound is a few lines in `SOUNDS` in `js/sfx.js`; the overall volume is the master gain in `boot()`. The hero only makes noise while it is on screen.
 - The Konami code starts a boss rush.
 - With reduced motion turned on, the scene is a still frame, nothing loops and sections simply appear.
 
