@@ -110,6 +110,7 @@ h1 { font-size: min(clamp(3.2rem, 1.4rem + 7.4vw, 8.5rem), 13svh); line-height: 
 .btn:hover { transform: translate(-2px, -2px); filter: drop-shadow(4px 4px 0 var(--ink)); }
 .btn:hover::after { animation: sheen .42s steps(7) 1; }
 .btn:active { transform: translate(2px, 2px); filter: none; }
+.btn:disabled { opacity: .6; cursor: wait; transform: none; filter: none; }
 @keyframes sheen { from { left: -30%; } to { left: 120%; } }
 .btn-blue:active { box-shadow: calc(var(--b) * -1) 0 0 0 var(--ink), var(--b) 0 0 0 var(--ink), 0 calc(var(--b) * -1) 0 0 var(--ink), 0 var(--b) 0 0 var(--ink), inset var(--u) var(--u) 0 0 var(--blue-d), inset calc(var(--u) * -1) calc(var(--u) * -1) 0 0 var(--blue-l); }
 .btn-big { font-size: 24px; padding: 16px 30px 18px; }

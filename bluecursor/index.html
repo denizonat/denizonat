@@ -501,6 +501,8 @@
         <textarea id="ng-boss" name="boss" rows="2" maxlength="600" placeholder="What keeps getting in the way?"></textarea>
       </div>
     </div>
+      <!-- a trap for bots: people never see or reach this field -->
+      <input class="sr-only" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
     <footer class="ng-foot">
       <p class="ng-status" id="ng-status" role="status"></p>
       <button class="btn btn-blue" type="submit">Press start</button>

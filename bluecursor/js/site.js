@@ -490,7 +490,9 @@
   }
 
   /* ---------- New game: the project form ---------- */
-  var FORM_ENDPOINT = '';   /* optional: a URL that accepts a JSON POST (Formspree, your own API). Empty = build an email instead. */
+  /* Where the form goes: a Formspree address (https://formspree.io/f/...) or any URL that accepts a JSON POST.
+     Empty = nothing is sent; the visitor gets an email draft instead. If sending fails, the email draft is the fallback too. */
+  var FORM_ENDPOINT = '';
   (function () {
     var dlg = $('newgame'); if (!dlg) return;
     var form = $('ng-form'), done = $('ng-done'), say = $('ng-say'), status = $('ng-status'), opener = null;
@@ -563,6 +565,7 @@
       var fd = new FormData(form);
       return { company: (fd.get('company') || '').trim(), email: (fd.get('email') || '').trim(), needs: fd.getAll('needs'), budget: fd.get('budget') || '', boss: (fd.get('boss') || '').trim() };
     }
+    var sending = false;
     function saveFile(v) { return ['NEW GAME · Blue Cursor', 'Player:  ' + v.company, 'Email:   ' + v.email, 'Quests:  ' + v.needs.join(', '), 'Coins:   ' + v.budget, 'Boss:    ' + (v.boss || 'not described yet')].join('\n'); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -577,18 +580,24 @@
         form.hidden = true; done.hidden = false; sfx('fanfare');
         $('ng-save').textContent = text;
         $('ng-done-title').textContent = sent ? 'Quest accepted.' : 'Quest ready.';
-        $('ng-done-lede').textContent = sent ? 'We have your save file. We reply by email with a plan, a timeline and a price.' : 'One step left: send this save file to us and we take it from there.';
+        $('ng-done-lede').textContent = sent ? 'We have your save file. We reply by email with a plan, a timeline and a price.' : FORM_ENDPOINT ? 'We could not send it from here. One step left: email this save file to us and we take it from there.' : 'One step left: send this save file to us and we take it from there.';
         $('ng-mail').hidden = sent; $('ng-addr').parentNode.hidden = sent;
         $('ng-mail').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('New project: ' + v.company) + '&body=' + encodeURIComponent(text);
         var ch = $('ng-cheer'); if (buff) { ch.dataset.sprite = 'cursor_buff'; ch.dataset.anim = 'flex'; ch.width = 0; }
         $('ng-done-title').focus();
       }
-      if (FORM_ENDPOINT) {
-        status.textContent = 'Saving...';
-        fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(v) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); finish(true); })
-          .catch(function () { status.textContent = 'Could not send it from here. Use email instead.'; finish(false); });
-      } else finish(false);
+      if (!FORM_ENDPOINT || !window.fetch) { finish(false); return; }
+      if (form.elements._gotcha && form.elements._gotcha.value) { finish(true); return; }   /* a bot filled the hidden field: say thanks, send nothing */
+      if (sending) return;
+      var btn = form.querySelector('[type=submit]'), ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+      sending = true; btn.disabled = true; status.textContent = 'Saving...';
+      function settle(ok) { clearTimeout(timer); sending = false; btn.disabled = false; status.textContent = ''; finish(ok); }
+      fetch(FORM_ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctl ? ctl.signal : undefined,
+        /* "email" is what Formspree replies to, "_subject" is the subject of the mail that lands in the inbox */
+        body: JSON.stringify({ company: v.company, email: v.email, quests: v.needs.join(', '), budget: v.budget, boss: v.boss || 'not described yet', _subject: 'New project: ' + v.company })
+      }).then(function (r) { if (!r.ok) throw new Error(r.status); settle(true); })
+        .catch(function () { settle(false); });
     });
     $('ng-copy').addEventListener('click', function () {
       var btn = this, text = $('ng-save').textContent;
