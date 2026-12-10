@@ -54,16 +54,17 @@
 
   /* ---------- high scores: results. Edit the rows here. ----------
      SAMPLE DATA. Replace with real results, then set SCORES_ARE_SAMPLE to false (that removes the "Demo mode" tag).
-     boss = which boss was beaten (an id from BOSSES), score = the number, unit = what it measures, time = how long it took */
+     slug = its case file, the <article data-case="..."> in index.html, boss = which boss was beaten (an id from BOSSES),
+     score = the number, unit = what it measures, time = how long it took */
   var SCORES_ARE_SAMPLE = true;
   var SCORES = [
-    { player: 'Fintech app', quest: 'Onboarding flow', boss: 'boss_funnel', score: '+38%', unit: 'signups that finish setup', time: '6 weeks',
+    { slug: 'fintech-app', player: 'Fintech app', quest: 'Onboarding flow', boss: 'boss_funnel', score: '+38%', unit: 'signups that finish setup', time: '6 weeks',
       quote: 'We were losing half our signups before they saw the product. Six weeks later the funnel was the thing we stopped talking about.', who: 'Founder, fintech app' },
-    { player: 'B2B dashboard', quest: 'Design system', boss: 'boss_franken', score: '3x', unit: 'faster from design to build', time: '8 weeks',
+    { slug: 'b2b-dashboard', player: 'B2B dashboard', quest: 'Design system', boss: 'boss_franken', score: '3x', unit: 'faster from design to build', time: '8 weeks',
       quote: 'Four designers had built four products. Now a new screen takes an afternoon and nobody can tell who made it.', who: 'Head of product, B2B dashboard' },
-    { player: 'Health startup', quest: 'Prototype', boss: 'boss_demo', score: '9 days', unit: 'from idea to investor demo', time: '9 days',
+    { slug: 'health-startup', player: 'Health startup', quest: 'Prototype', boss: 'boss_demo', score: '9 days', unit: 'from idea to investor demo', time: '9 days',
       quote: 'We walked into the pitch with something people could click. Nobody asked to see the slides.', who: 'CEO, health startup' },
-    { player: 'Developer tool', quest: 'Product UI', boss: 'boss_pile', score: '-41%', unit: 'fewer "where is it" tickets', time: '5 weeks',
+    { slug: 'developer-tool', player: 'Developer tool', quest: 'Product UI', boss: 'boss_pile', score: '-41%', unit: 'fewer "where is it" tickets', time: '5 weeks',
       quote: 'Same features, a third of the menu. Support noticed before we announced anything.', who: 'CTO, developer tool' }
   ];
 
@@ -201,18 +202,18 @@
   beasts.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; noteFor = null; minionNote.innerHTML = noteHome; });
 
   /* ---------- high scores ----------
-     An arcade table. Point at a row (or focus it, or use the arrow keys) and the card next to it replays that fight.
-     The last row is the visitor's: it opens the form. */
+     An arcade table. Point at a row (or focus it, or use the arrow keys) and the card next to it replays that fight;
+     click it and its case file opens. The last row is the visitor's: it opens the form. */
   var scoreboard = (function () {
     var list = $('score-rows'), card = $('replay'); if (!list || !card) return null;
     var RANK = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'], cur = -1, rows = [];
     function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
     function bossName(id) { for (var i = 0; i < BOSSES.length; i++) if (BOSSES[i].id === id) return BOSSES[i].name; return 'Boss'; }
-    if (!SCORES_ARE_SAMPLE && $('demo-tag')) $('demo-tag').hidden = true;
+    if (!SCORES_ARE_SAMPLE) document.querySelectorAll('.demo').forEach(function (d) { d.hidden = true; });
     SCORES.forEach(function (r, i) {
       var li = document.createElement('li');
-      li.innerHTML = '<button class="score" type="button" aria-pressed="false"><span class="rk">' + RANK[i] + '</span><span class="pl">' + esc(r.player) + '</span><span class="qs">' + esc(r.quest) + '</span>' +
-        '<b class="sc">' + esc(r.score) + '</b><span class="un">' + esc(r.unit) + '</span></button>';
+      li.innerHTML = '<a class="score" href="#case-' + r.slug + '"><span class="rk">' + RANK[i] + '</span><span class="pl">' + esc(r.player) + '</span><span class="qs">' + esc(r.quest) + '</span>' +
+        '<b class="sc">' + esc(r.score) + '</b><span class="un">' + esc(r.unit) + '</span></a>';
       list.appendChild(li); rows.push(li.firstChild);
     });
     var you = document.createElement('li');
@@ -220,7 +221,7 @@
       '<b class="sc">???</b><span class="un"><i>Insert coin</i></span></a>';
     list.appendChild(you); rows.push(you.firstChild);
 
-    var foe = $('ko-foe'), ko = card.querySelector('.ko'), kicker = $('rp-kicker'), name = $('rp-name'), quote = $('rp-quote'), who = $('rp-who'), meta = $('rp-meta'), cta = $('rp-cta');
+    var foe = $('ko-foe'), ko = card.querySelector('.ko'), kicker = $('rp-kicker'), name = $('rp-name'), quote = $('rp-quote'), who = $('rp-who'), meta = $('rp-meta'), cta = $('rp-cta'), more = $('rp-open');
     var champ = card.querySelector('.ko-champ'), youSprite = card.querySelector('.ko-you'), fallT = 0;
     var gaps = {};
     function gap(id) {   /* empty columns on the right of the knocked-out frame: tipped over, that is how far it floats above the ground */
@@ -231,9 +232,9 @@
     }
     function select(i, quiet) {
       if (i === cur) return; cur = i;
-      rows.forEach(function (b, k) { b.classList.toggle('on', k === i); if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      rows.forEach(function (b, k) { b.classList.toggle('on', k === i); });
       var r = SCORES[i], open = !r;
-      ko.classList.toggle('open', open); youSprite.hidden = !open; cta.hidden = !open; who.hidden = open; meta.hidden = open;
+      ko.classList.toggle('open', open); youSprite.hidden = !open; cta.hidden = !open; who.hidden = open; meta.hidden = open; more.hidden = open;
       champ.dataset.anim = open ? 'idle' : 'cheer';
       if (open) {
         kicker.textContent = 'Open slot'; name.textContent = 'Your boss here';
@@ -242,6 +243,7 @@
         kicker.textContent = 'Boss beaten'; name.textContent = bossName(r.boss);
         quote.textContent = '\u201C' + r.quote + '\u201D'; who.textContent = r.who;
         meta.innerHTML = '<span>' + esc(r.quest) + '</span><span>Cleared in ' + esc(r.time) + '</span>';
+        more.href = '#case-' + r.slug;
         foe.dataset.sprite = r.boss; foe.dataset.anim = 'hit'; paint(foe, 'hit', 0);
         ko.style.setProperty('--drop', gap(r.boss) * (+foe.dataset.scale || 2) + 'px');
         clearTimeout(fallT); ko.classList.remove('down');
@@ -252,7 +254,6 @@
     }
     rows.forEach(function (b, i) {
       b.addEventListener('focus', function () { select(i); });
-      b.addEventListener('click', function () { select(i); });
       if (fine) b.addEventListener('mouseenter', function () { select(i); });
       b.addEventListener('keydown', function (e) {
         var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
@@ -291,7 +292,7 @@
   function bump() { total++; footScore.textContent = total; hudFixed.textContent = ('000' + total).slice(-4); }
   var scene = new window.BCScene($('scene'), {
     hud: false,
-    onSfx: function (name) { if (!document.hidden && window.scrollY < innerHeight * .7) sfx(name); },
+    onSfx: function (name) { if (!document.hidden && window.scrollY < innerHeight * .7 && !document.body.classList.contains('casing')) sfx(name); },
     onUlt: function () { var c = document.querySelector('.console'); if (!c || reduce) return; c.classList.remove('ult'); void c.offsetWidth; c.classList.add('ult'); note.innerHTML = '<b>ULTIMATE.</b> Select all. Delete.'; },
     onFix: function (n, e) {
       bump();
@@ -596,6 +597,39 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
     });
     $('ng-addr').textContent = EMAIL;
+  })();
+
+  /* ---------- case files: every high score opens as its own page ----------
+     The pages are the <article class="case"> blocks in index.html. A link to #case-... swaps the main page for that article,
+     Back (the link, the browser button or Esc) brings the main page back where it was left. */
+  (function () {
+    var all = document.querySelectorAll('.case'); if (!all.length) return;
+    var cur = null, backY = null, home = document.title;
+    function jump(y) { try { window.scrollTo({ left: 0, top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); } }   /* no smooth scrolling between pages */
+    function wanted() { var m = /^#case-([\w-]+)$/.exec(location.hash); return m ? document.querySelector('.case[data-case="' + m[1] + '"]') : null; }
+    function route(first) {
+      var next = wanted(); if (next === cur) return;
+      if (cur) cur.classList.remove('open');
+      if (next) {
+        if (!cur) backY = first ? null : window.scrollY;
+        next.classList.add('open'); document.body.classList.add('casing'); document.title = next.dataset.title + ' · Blue Cursor';
+        jump(0);
+        var h = next.querySelector('.case-title'); if (h && !first) h.focus({ preventScroll: true });
+        if (!first) sfx('open');
+      } else {
+        document.body.classList.remove('casing'); document.title = home;
+        window.dispatchEvent(new Event('resize'));   /* the map lays itself out again now that it has a size */
+        var t = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+        if (t && t.id === 'scores' && backY !== null) jump(backY);
+        else if (t) jump(Math.max(0, t.getBoundingClientRect().top + window.scrollY));
+        else jump(0);
+        sfx('close');
+      }
+      cur = next;
+    }
+    window.addEventListener('hashchange', function () { route(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur && !document.querySelector('dialog[open]')) location.hash = '#scores'; });
+    route(true);
   })();
 
   /* ---------- sound: off by default, one switch in the top bar (or the M key) ---------- */

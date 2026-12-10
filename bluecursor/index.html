@@ -160,7 +160,7 @@
     <header class="block-head reveal">
       <p class="kicker type">High scores</p>
       <h2 id="scores-h">Bosses already beaten</h2>
-      <p class="block-lede">Every row is a team we walked next to, the boss that stood in their way and what changed after.</p>
+      <p class="block-lede">Every row is a team we walked next to, the boss that stood in their way and what changed after. Open a row for the full case file.</p>
     </header>
     <div class="hiscore reveal" id="hiscore">
       <div class="board">
@@ -185,6 +185,7 @@
         <p class="rp-quote" id="rp-quote"></p>
         <p class="rp-who" id="rp-who"></p>
         <p class="rp-meta" id="rp-meta"></p>
+        <a class="btn btn-ink rp-open" id="rp-open" href="#scores">Open the case file</a>
         <a class="btn btn-blue rp-cta" id="rp-cta" href="#contact" data-newgame hidden>Claim this row</a>
       </aside>
     </div>
@@ -205,6 +206,242 @@
     <p class="mail reveal">or write to <a href="mailto:hello@bluecursor.agency">hello@bluecursor.agency</a></p>
   </section>
 </main>
+
+  <!-- ===== CASE FILES =====
+       One page per high score. A row in the table links to #case-<data-case>; js/site.js then shows that article in place of the main page.
+       SAMPLE DATA: the stories, numbers and pictures are stand-ins. The pictures are drawn by tools/shots.js into img/cases/;
+       replace an <img src> with a real screenshot or photo and it takes the same frame. -->
+  <div class="cases" id="cases">
+    <article class="case wrap" id="file-fintech-app" data-case="fintech-app" data-title="Fintech app: onboarding flow" aria-labelledby="file-fintech-app-h">
+      <p class="case-top"><a class="back" href="#scores">Back to high scores</a><b class="demo">Demo mode: sample case</b></p>
+      <header class="case-head">
+        <p class="kicker">Case file 01 · Onboarding flow</p>
+        <h2 class="case-title" id="file-fintech-app-h" tabindex="-1">Half the signups never saw the product</h2>
+        <p class="case-lede">A fintech app was paying for every signup and losing most of them on a twelve-field form. We rebuilt the first five minutes.</p>
+      </header>
+      <figure class="shot cover"><img src="img/cases/fintech-cover.svg" width="240" height="135" alt="Three phone screens: the new signup in three short steps"></figure>
+      <dl class="facts">
+        <div><dt>Player</dt><dd>Fintech app</dd></div>
+        <div><dt>Quest</dt><dd>Onboarding flow</dd></div>
+        <div><dt>Time</dt><dd>6 weeks</dd></div>
+        <div><dt>Party</dt><dd>2 designers, their 3 developers</dd></div>
+        <div class="fact-score"><dt>Score</dt><dd>+38%</dd></div>
+      </dl>
+
+      <section class="case-sec">
+        <h3><span>01</span>The boss</h3>
+        <div class="sec-body bossbox">
+          <div class="lair" aria-hidden="true"><canvas class="px" data-sprite="boss_funnel" data-anim="move" data-fps="6" data-scale="3"></canvas><b>The Leaky Funnel</b></div>
+          <div class="boss-text">
+            <p>The signup asked for everything up front: company details, an ID check, a bank connection and a password with rules nobody could guess. People who came for a quick look left before any screen showed them what the product could do.</p>
+            <ul class="found"><li>12 fields before the first useful screen</li><li>ID check placed before anyone knew why</li><li>No way to stop and come back later</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <h3><span>02</span>The run</h3>
+        <div class="sec-body">
+          <ol class="run">
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_talk" data-scale="2" aria-hidden="true"></canvas></span><b>Level 1 · Talk</b><p>One call with the founders, then a week inside the numbers. We mapped every step from ad click to first transfer and marked where people gave up.</p></li>
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_design" data-scale="2" aria-hidden="true"></canvas></span><b>Level 2 · Design</b><p>Three short steps instead of one long form. The ID check moved to the moment it is actually needed. Weekly rounds with real screens, each tested with five new users.</p></li>
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_ship" data-scale="2" aria-hidden="true"></canvas></span><b>Level 3 · Ship</b><p>Specs and components went to the developers step by step, so the new flow went live in pieces instead of one risky release.</p></li>
+          </ol>
+          <div class="pair">
+            <figure class="shot"><img src="img/cases/fintech-before.svg" width="160" height="120" loading="lazy" alt="Before: Twelve fields, zero reasons to fill them in."><figcaption><b class="was">Before</b> Twelve fields, zero reasons to fill them in.</figcaption></figure>
+            <figure class="shot"><img src="img/cases/fintech-after.svg" width="160" height="120" loading="lazy" alt="After: One question at a time, and a way to come back later."><figcaption><b>After</b> One question at a time, and a way to come back later.</figcaption></figure>
+          </div>
+          <figure class="shot"><img src="img/cases/fintech-detail.svg" width="240" height="135" loading="lazy" alt="Bar chart of drop-off per signup step, before and after"><figcaption>Who is still there after each step, before and after the redesign.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <h3><span>03</span>The loot</h3>
+        <div class="sec-body">
+          <ul class="loot"><li><b>+38%</b><span>signups that finish setup</span></li><li><b>3 steps</b><span>instead of twelve fields</span></li><li><b>2 min</b><span>from signup to the first screen that matters</span></li></ul>
+          <blockquote class="case-quote"><p>“We were losing half our signups before they saw the product. Six weeks later the funnel was the thing we stopped talking about.”</p><footer>Founder, fintech app</footer></blockquote>
+        </div>
+      </section>
+
+      <footer class="case-next">
+        <a class="next" href="#case-b2b-dashboard"><span>Next case file</span><b>Four designers had built four products</b></a>
+        <div class="again"><p>Is your boss next?</p><a class="btn btn-blue" href="#contact" data-newgame>Start a project</a></div>
+      </footer>
+    </article>
+
+    <article class="case wrap" id="file-b2b-dashboard" data-case="b2b-dashboard" data-title="B2B dashboard: design system" aria-labelledby="file-b2b-dashboard-h">
+      <p class="case-top"><a class="back" href="#scores">Back to high scores</a><b class="demo">Demo mode: sample case</b></p>
+      <header class="case-head">
+        <p class="kicker">Case file 02 · Design system</p>
+        <h2 class="case-title" id="file-b2b-dashboard-h" tabindex="-1">Four designers had built four products</h2>
+        <p class="case-lede">A B2B dashboard had grown feature by feature until no two screens matched. We turned it into one system the whole team builds from.</p>
+      </header>
+      <figure class="shot cover"><img src="img/cases/system-cover.svg" width="240" height="135" alt="A component sheet: buttons, inputs, colours, badges and a table"></figure>
+      <dl class="facts">
+        <div><dt>Player</dt><dd>B2B dashboard</dd></div>
+        <div><dt>Quest</dt><dd>Design system</dd></div>
+        <div><dt>Time</dt><dd>8 weeks</dd></div>
+        <div><dt>Party</dt><dd>2 designers, their front-end lead</dd></div>
+        <div class="fact-score"><dt>Score</dt><dd>3x</dd></div>
+      </dl>
+
+      <section class="case-sec">
+        <h3><span>01</span>The boss</h3>
+        <div class="sec-body bossbox">
+          <div class="lair" aria-hidden="true"><canvas class="px" data-sprite="boss_franken" data-anim="move" data-fps="6" data-scale="3"></canvas><b>The Frankenproduct</b></div>
+          <div class="boss-text">
+            <p>Every feature had shipped with its own buttons, its own tables and its own idea of blue. Developers rebuilt the same component again and again, and customers could see the seams.</p>
+            <ul class="found"><li>9 button styles and 14 shades of blue</li><li>Three different tables for the same data</li><li>Every new screen started from zero</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <h3><span>02</span>The run</h3>
+        <div class="sec-body">
+          <ol class="run">
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_talk" data-scale="2" aria-hidden="true"></canvas></span><b>Level 1 · Talk</b><p>We audited every screen and put them all on one wall. Seeing the product side by side made the decisions easy.</p></li>
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_design" data-scale="2" aria-hidden="true"></canvas></span><b>Level 2 · Design</b><p>Tokens first, then the 30 components that cover most of the product. Each one designed, named and documented together with the front-end lead.</p></li>
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_ship" data-scale="2" aria-hidden="true"></canvas></span><b>Level 3 · Ship</b><p>Components in code that match the design file one to one, plus a migration order so old screens get replaced without stopping feature work.</p></li>
+          </ol>
+          <div class="pair">
+            <figure class="shot"><img src="img/cases/system-before.svg" width="160" height="120" loading="lazy" alt="Before: Three screens from the same product. Nothing matches."><figcaption><b class="was">Before</b> Three screens from the same product. Nothing matches.</figcaption></figure>
+            <figure class="shot"><img src="img/cases/system-after.svg" width="160" height="120" loading="lazy" alt="After: One dashboard, one set of parts."><figcaption><b>After</b> One dashboard, one set of parts.</figcaption></figure>
+          </div>
+          <figure class="shot"><img src="img/cases/system-detail.svg" width="240" height="135" loading="lazy" alt="Design tokens for colour, spacing, type and corners"><figcaption>The foundations: colour, spacing and type, each with one source.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <h3><span>03</span>The loot</h3>
+        <div class="sec-body">
+          <ul class="loot"><li><b>3x</b><span>faster from design to build</span></li><li><b>30</b><span>components cover nine screens out of ten</span></li><li><b>1</b><span>shade of blue</span></li></ul>
+          <blockquote class="case-quote"><p>“Four designers had built four products. Now a new screen takes an afternoon and nobody can tell who made it.”</p><footer>Head of product, B2B dashboard</footer></blockquote>
+        </div>
+      </section>
+
+      <footer class="case-next">
+        <a class="next" href="#case-health-startup"><span>Next case file</span><b>Nine days to a demo people could click</b></a>
+        <div class="again"><p>Is your boss next?</p><a class="btn btn-blue" href="#contact" data-newgame>Start a project</a></div>
+      </footer>
+    </article>
+
+    <article class="case wrap" id="file-health-startup" data-case="health-startup" data-title="Health startup: prototype" aria-labelledby="file-health-startup-h">
+      <p class="case-top"><a class="back" href="#scores">Back to high scores</a><b class="demo">Demo mode: sample case</b></p>
+      <header class="case-head">
+        <p class="kicker">Case file 03 · Prototype</p>
+        <h2 class="case-title" id="file-health-startup-h" tabindex="-1">Nine days to a demo people could click</h2>
+        <p class="case-lede">A health startup had a pitch date and a slide deck. They walked in with a clickable prototype and a clear first version.</p>
+      </header>
+      <figure class="shot cover"><img src="img/cases/health-cover.svg" width="240" height="135" alt="Five phone screens linked into a clickable flow"></figure>
+      <dl class="facts">
+        <div><dt>Player</dt><dd>Health startup</dd></div>
+        <div><dt>Quest</dt><dd>Prototype</dd></div>
+        <div><dt>Time</dt><dd>9 days</dd></div>
+        <div><dt>Party</dt><dd>1 designer, the two founders</dd></div>
+        <div class="fact-score"><dt>Score</dt><dd>9 days</dd></div>
+      </dl>
+
+      <section class="case-sec">
+        <h3><span>01</span>The boss</h3>
+        <div class="sec-body bossbox">
+          <div class="lair" aria-hidden="true"><canvas class="px" data-sprite="boss_demo" data-anim="move" data-fps="6" data-scale="3"></canvas><b>The Demo Day Dragon</b></div>
+          <div class="boss-text">
+            <p>The date was fixed and the product lived only in the founders’ heads. Slides could explain the idea, but investors wanted to feel it in their hands.</p>
+            <ul class="found"><li>Pitch in nine days</li><li>No screens, only a deck</li><li>Three features fighting to go first</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <h3><span>02</span>The run</h3>
+        <div class="sec-body">
+          <ol class="run">
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_talk" data-scale="2" aria-hidden="true"></canvas></span><b>Level 1 · Talk</b><p>Day one: a long call to pick the single story the demo had to tell. Everything else went on a later list.</p></li>
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_design" data-scale="2" aria-hidden="true"></canvas></span><b>Level 2 · Design</b><p>Days two to seven: the core flow as a clickable prototype, reviewed with the founders every evening and tried by four patients.</p></li>
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_ship" data-scale="2" aria-hidden="true"></canvas></span><b>Level 3 · Ship</b><p>Days eight and nine: polish, a rehearsed demo path and a short spec of what to build first.</p></li>
+          </ol>
+          <div class="pair">
+            <figure class="shot"><img src="img/cases/health-before.svg" width="160" height="120" loading="lazy" alt="Before: Version seven of the deck. Still no product to show."><figcaption><b class="was">Before</b> Version seven of the deck. Still no product to show.</figcaption></figure>
+            <figure class="shot"><img src="img/cases/health-after.svg" width="160" height="120" loading="lazy" alt="After: Fourteen screens, every one of them clickable."><figcaption><b>After</b> Fourteen screens, every one of them clickable.</figcaption></figure>
+          </div>
+          <figure class="shot"><img src="img/cases/health-detail.svg" width="240" height="135" loading="lazy" alt="A nine-day timeline and four notes from user tests"><figcaption>The nine days, and what four patients told us on the way.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <h3><span>03</span>The loot</h3>
+        <div class="sec-body">
+          <ul class="loot"><li><b>9 days</b><span>from idea to investor demo</span></li><li><b>14</b><span>screens, all clickable</span></li><li><b>4</b><span>patients tried it before any investor did</span></li></ul>
+          <blockquote class="case-quote"><p>“We walked into the pitch with something people could click. Nobody asked to see the slides.”</p><footer>CEO, health startup</footer></blockquote>
+        </div>
+      </section>
+
+      <footer class="case-next">
+        <a class="next" href="#case-developer-tool"><span>Next case file</span><b>Same features, a third of the menu</b></a>
+        <div class="again"><p>Is your boss next?</p><a class="btn btn-blue" href="#contact" data-newgame>Start a project</a></div>
+      </footer>
+    </article>
+
+    <article class="case wrap" id="file-developer-tool" data-case="developer-tool" data-title="Developer tool: product ui" aria-labelledby="file-developer-tool-h">
+      <p class="case-top"><a class="back" href="#scores">Back to high scores</a><b class="demo">Demo mode: sample case</b></p>
+      <header class="case-head">
+        <p class="kicker">Case file 04 · Product UI</p>
+        <h2 class="case-title" id="file-developer-tool-h" tabindex="-1">Same features, a third of the menu</h2>
+        <p class="case-lede">A developer tool had added features for three years and never moved one. We made room to breathe without removing a thing.</p>
+      </header>
+      <figure class="shot cover"><img src="img/cases/devtool-cover.svg" width="240" height="135" alt="An app with a short sidebar and an open command bar"></figure>
+      <dl class="facts">
+        <div><dt>Player</dt><dd>Developer tool</dd></div>
+        <div><dt>Quest</dt><dd>Product UI</dd></div>
+        <div><dt>Time</dt><dd>5 weeks</dd></div>
+        <div><dt>Party</dt><dd>2 designers, their product lead</dd></div>
+        <div class="fact-score"><dt>Score</dt><dd>-41%</dd></div>
+      </dl>
+
+      <section class="case-sec">
+        <h3><span>01</span>The boss</h3>
+        <div class="sec-body bossbox">
+          <div class="lair" aria-hidden="true"><canvas class="px" data-sprite="boss_pile" data-anim="move" data-fps="6" data-scale="3"></canvas><b>The Feature Pile</b></div>
+          <div class="boss-text">
+            <p>Twenty-four items in the sidebar, settings in four places and a support queue full of people asking where things were.</p>
+            <ul class="found"><li>24 menu items, 7 of them used every week</li><li>Settings spread over four screens</li><li>One ticket in three asked &quot;where is it?&quot;</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <h3><span>02</span>The run</h3>
+        <div class="sec-body">
+          <ol class="run">
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_talk" data-scale="2" aria-hidden="true"></canvas></span><b>Level 1 · Talk</b><p>We read three months of support tickets and watched six people try to find things.</p></li>
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_design" data-scale="2" aria-hidden="true"></canvas></span><b>Level 2 · Design</b><p>Usage decided the order. Eight items stayed in the menu, the rest moved behind search and a command bar. Settings became one screen.</p></li>
+            <li><span class="run-icon"><canvas class="px" data-sprite="step_ship" data-scale="2" aria-hidden="true"></canvas></span><b>Level 3 · Ship</b><p>Rolled out behind a switch, with redirects from every old location so nobody’s muscle memory broke.</p></li>
+          </ol>
+          <div class="pair">
+            <figure class="shot"><img src="img/cases/devtool-before.svg" width="160" height="120" loading="lazy" alt="Before: Twenty-four items, two banners, no room."><figcaption><b class="was">Before</b> Twenty-four items, two banners, no room.</figcaption></figure>
+            <figure class="shot"><img src="img/cases/devtool-after.svg" width="160" height="120" loading="lazy" alt="After: Eight items and a search that finds the rest."><figcaption><b>After</b> Eight items and a search that finds the rest.</figcaption></figure>
+          </div>
+          <figure class="shot"><img src="img/cases/devtool-detail.svg" width="240" height="135" loading="lazy" alt="Bar chart of menu items by weekly use"><figcaption>Menu items sorted by weekly use. Eight stay, sixteen move one key away.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <h3><span>03</span>The loot</h3>
+        <div class="sec-body">
+          <ul class="loot"><li><b>-41%</b><span>fewer &quot;where is it&quot; tickets</span></li><li><b>8 items</b><span>in the menu instead of 24</span></li><li><b>1</b><span>settings screen instead of four</span></li></ul>
+          <blockquote class="case-quote"><p>“Same features, a third of the menu. Support noticed before we announced anything.”</p><footer>CTO, developer tool</footer></blockquote>
+        </div>
+      </section>
+
+      <footer class="case-next">
+        <a class="next" href="#case-fintech-app"><span>Next case file</span><b>Half the signups never saw the product</b></a>
+        <div class="again"><p>Is your boss next?</p><a class="btn btn-blue" href="#contact" data-newgame>Start a project</a></div>
+      </footer>
+    </article>
+
+  </div>
+
 
 <!-- ===== NEW GAME: the project form ===== -->
 <dialog class="ng" id="newgame" aria-labelledby="ng-title">

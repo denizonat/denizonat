@@ -12,6 +12,7 @@ Open `index.html` in a browser. There is no build step for the page itself.
 - `js/site.js`: boss cards and monster files, the high score table, pixel icons, the "throw a problem" form, mouse cursors, easter egg.
 - `js/sfx.js`: the sound effects, synthesised in the browser (no audio files).
 - `js/sprites.js`: generated from `art/*.js`. Do not edit by hand.
+- `img/cases/`: the pictures in the case files. For now they are sample pictures drawn by `tools/shots.js`.
 - `art/`: the pixel art, as text. One character is one pixel; `art/palette.js` lists the colours.
 
 ## Type
@@ -25,8 +26,10 @@ They are set once as `--display`, `--label`, `--body` and `--mono` at the top of
 - Art: edit a file in `art/`, then run `node tools/build.js`.
   Preview a sheet with `node tools/sheet.js out.png art/cursor.js --scale 8`.
 - High scores: the four rows in `SCORES` are sample data. Replace them with real results (client, what we did, the boss it was, the number, a quote), then set `SCORES_ARE_SAMPLE` to `false` to remove the red "Demo mode" tag.
+- Case files: each high score row opens a case study page. The pages are the `<article class="case" data-case="...">` blocks at the end of `index.html`; a row finds its page through `slug` in `SCORES`. The stories and numbers are sample data too. To add a case, copy an article, give it a new `data-case` and add a row with that `slug`.
+- Case pictures: swap any `<img src>` in a case for a real screenshot or photo (jpg, png, webp or svg). Wide frames are 16:9, the before/after pair is 4:3; other shapes are cropped to fit. `node tools/shots.js` redraws the sample pictures.
 - Email: `hello@bluecursor.agency` is a placeholder in `index.html` and `js/site.js`.
-- Single file for sharing: `node tools/single.js dist.html`.
+- Single file for sharing: `node tools/single.js dist.html` (pictures are inlined too).
 
 ## Interactions
 
@@ -38,7 +41,7 @@ They are set once as `--display`, `--label`, `--body` and `--mono` at the top of
 - Boss fights: click a boss's arena and Blue Cursor beats it its own way (`fight` in `BOSSES`, `js/site.js`): the funnel gets its leaks plugged, the blank stare is undone with Ctrl+Z, the Frankenproduct is selected and deleted, the bottleneck gets fists, the feature pile is scaled down and kicked, the demo dragon gets select-all and the rainbow beam. "This is our problem" opens the form with that problem filled in. On phones the six bosses are a swipeable row. The small monsters below show their file when you point at them and can be kicked one by one.
 - World map: a winding road with three level tiles (left to right on wide screens, a zigzag down on phones). Blue Cursor walks it as you scroll, turns the road blue behind him and picks up the coins; point at a level and he walks there. The layout, the props and the road are all in the `worldMap` block of `js/site.js`; the props are in `art/map.js`.
 - The bosses also visit the hero: one walks in at the start of every level, and typed problems that sound like one ("signups", "demo", "devs are waiting") summon it. The word lists are `KEYWORDS` in `js/scene.js`.
-- High scores: an arcade table of results. The numbers count up when it scrolls in; point at a row, focus it or use the arrow keys and the card next to it shows the boss that was beaten, knocked out, with the client's words. The last row is the visitor's and opens the form.
+- High scores: an arcade table of results. The numbers count up when it scrolls in; point at a row, focus it or use the arrow keys and the card next to it shows the boss that was beaten, knocked out, with the client's words. Clicking a row opens its case file: the brief, the boss, the three levels with before and after pictures, the results and a quote. Back, the browser's back button or Esc returns to the table where you left it; each case has its own link (`#case-fintech-app`). The last row is the visitor's and opens the form.
 - "Start a project" opens the New game form (company, email, needs, budget, optional note). "Not sure yet" stands alone: picking it clears the other needs, and picking a need clears it.
 - Sound effects are off until the visitor turns them on with the Sound button in the top bar or the M key. The choice is remembered (`bc-sound` in localStorage) and, for returning visitors, starts on their first click or key press. Each sound is a few lines in `SOUNDS` in `js/sfx.js`; the overall volume is the master gain in `boot()`. The hero only makes noise while it is on screen.
 - The Konami code starts a boss rush.
