@@ -27,6 +27,7 @@
     <a href="#bestiary">What we fix</a>
     <a href="#inventory">What we do</a>
     <a href="#levels">How it works</a>
+    <a href="#scores">High scores</a>
     <button class="snd" id="sound" type="button" aria-pressed="false" title="Sound effects (M)"><canvas class="px" data-sprite="snd_off" data-anim="idle" data-fps="3" data-scale="2" aria-hidden="true"></canvas><span>Sound <b>off</b></span></button>
     <a class="nav-cta" href="#contact" data-newgame>Start</a>
   </nav>
@@ -150,6 +151,42 @@
           </li>
         </ol>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== HIGH SCORES ===== -->
+  <!-- SAMPLE DATA: the rows are SCORES in js/site.js. Replace them with real results and set SCORES_ARE_SAMPLE to false; that removes the "Demo mode" tag. -->
+  <section class="block wrap" id="scores" aria-labelledby="scores-h">
+    <header class="block-head reveal">
+      <p class="kicker type">High scores</p>
+      <h2 id="scores-h">Bosses already beaten</h2>
+      <p class="block-lede">Every row is a team we walked next to, the boss that stood in their way and what changed after.</p>
+    </header>
+    <div class="hiscore reveal" id="hiscore">
+      <div class="board">
+        <p class="board-top">
+          <canvas class="px" data-sprite="trophy" data-scale="2" aria-hidden="true"></canvas>
+          <span>Hall of fame</span>
+          <b class="demo" id="demo-tag">Demo mode: sample scores</b>
+        </p>
+        <p class="board-cols" aria-hidden="true"><span>Rank</span><span>Player</span><span>Score</span></p>
+        <ol class="rows" id="score-rows"></ol>
+      </div>
+      <aside class="replay" id="replay" aria-live="polite">
+        <div class="ko" aria-hidden="true">
+          <canvas class="px ko-champ" data-sprite="cursor" data-anim="cheer" data-fps="3" data-scale="2"></canvas>
+          <canvas class="px ko-you" data-sprite="you" data-anim="sip" data-fps="2" data-scale="2" hidden></canvas>
+          <span class="ko-foe"><canvas class="px" id="ko-foe" data-sprite="boss_funnel" data-anim="hit" data-fps="6" data-scale="2"></canvas>
+            <canvas class="px ko-star" data-sprite="star" data-scale="2"></canvas><canvas class="px ko-star" data-sprite="star" data-scale="2"></canvas></span>
+          <span class="ko-stamp">K.O.</span>
+        </div>
+        <p class="rp-kicker" id="rp-kicker">Boss beaten</p>
+        <p class="rp-name" id="rp-name"></p>
+        <p class="rp-quote" id="rp-quote"></p>
+        <p class="rp-who" id="rp-who"></p>
+        <p class="rp-meta" id="rp-meta"></p>
+        <a class="btn btn-blue rp-cta" id="rp-cta" href="#contact" data-newgame hidden>Claim this row</a>
+      </aside>
     </div>
   </section>
 

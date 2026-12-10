@@ -52,6 +52,21 @@
   ];
   var openGame = null;   /* set by the New game form below */
 
+  /* ---------- high scores: results. Edit the rows here. ----------
+     SAMPLE DATA. Replace with real results, then set SCORES_ARE_SAMPLE to false (that removes the "Demo mode" tag).
+     boss = which boss was beaten (an id from BOSSES), score = the number, unit = what it measures, time = how long it took */
+  var SCORES_ARE_SAMPLE = true;
+  var SCORES = [
+    { player: 'Fintech app', quest: 'Onboarding flow', boss: 'boss_funnel', score: '+38%', unit: 'signups that finish setup', time: '6 weeks',
+      quote: 'We were losing half our signups before they saw the product. Six weeks later the funnel was the thing we stopped talking about.', who: 'Founder, fintech app' },
+    { player: 'B2B dashboard', quest: 'Design system', boss: 'boss_franken', score: '3x', unit: 'faster from design to build', time: '8 weeks',
+      quote: 'Four designers had built four products. Now a new screen takes an afternoon and nobody can tell who made it.', who: 'Head of product, B2B dashboard' },
+    { player: 'Health startup', quest: 'Prototype', boss: 'boss_demo', score: '9 days', unit: 'from idea to investor demo', time: '9 days',
+      quote: 'We walked into the pitch with something people could click. Nobody asked to see the slides.', who: 'CEO, health startup' },
+    { player: 'Developer tool', quest: 'Product UI', boss: 'boss_pile', score: '-41%', unit: 'fewer "where is it" tickets', time: '5 weeks',
+      quote: 'Same features, a third of the menu. Support noticed before we announced anything.', who: 'CTO, developer tool' }
+  ];
+
   /* ---------- pixel canvases: <canvas class="px" data-sprite data-anim data-fps data-scale> ---------- */
   var animated = [];
   function paint(c, anim, i) {
@@ -184,6 +199,88 @@
     beasts.appendChild(el);
   });
   beasts.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; noteFor = null; minionNote.innerHTML = noteHome; });
+
+  /* ---------- high scores ----------
+     An arcade table. Point at a row (or focus it, or use the arrow keys) and the card next to it replays that fight.
+     The last row is the visitor's: it opens the form. */
+  var scoreboard = (function () {
+    var list = $('score-rows'), card = $('replay'); if (!list || !card) return null;
+    var RANK = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'], cur = -1, rows = [];
+    function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+    function bossName(id) { for (var i = 0; i < BOSSES.length; i++) if (BOSSES[i].id === id) return BOSSES[i].name; return 'Boss'; }
+    if (!SCORES_ARE_SAMPLE && $('demo-tag')) $('demo-tag').hidden = true;
+    SCORES.forEach(function (r, i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<button class="score" type="button" aria-pressed="false"><span class="rk">' + RANK[i] + '</span><span class="pl">' + esc(r.player) + '</span><span class="qs">' + esc(r.quest) + '</span>' +
+        '<b class="sc">' + esc(r.score) + '</b><span class="un">' + esc(r.unit) + '</span></button>';
+      list.appendChild(li); rows.push(li.firstChild);
+    });
+    var you = document.createElement('li');
+    you.innerHTML = '<a class="score you" href="#contact" data-newgame><span class="rk">' + RANK[SCORES.length] + '</span><span class="pl">You</span><span class="qs">Your product</span>' +
+      '<b class="sc">???</b><span class="un"><i>Insert coin</i></span></a>';
+    list.appendChild(you); rows.push(you.firstChild);
+
+    var foe = $('ko-foe'), ko = card.querySelector('.ko'), kicker = $('rp-kicker'), name = $('rp-name'), quote = $('rp-quote'), who = $('rp-who'), meta = $('rp-meta'), cta = $('rp-cta');
+    var champ = card.querySelector('.ko-champ'), youSprite = card.querySelector('.ko-you'), fallT = 0;
+    var gaps = {};
+    function gap(id) {   /* empty columns on the right of the knocked-out frame: tipped over, that is how far it floats above the ground */
+      if (id in gaps) return gaps[id];
+      var c = PX.frameCanvas(id, 'hit', 0), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, x, y;
+      for (x = c.width - 1; x >= 0; x--) for (y = 0; y < c.height; y++) if (d[(y * c.width + x) * 4 + 3]) return (gaps[id] = c.width - 1 - x);
+      return (gaps[id] = 0);
+    }
+    function select(i, quiet) {
+      if (i === cur) return; cur = i;
+      rows.forEach(function (b, k) { b.classList.toggle('on', k === i); if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      var r = SCORES[i], open = !r;
+      ko.classList.toggle('open', open); youSprite.hidden = !open; cta.hidden = !open; who.hidden = open; meta.hidden = open;
+      champ.dataset.anim = open ? 'idle' : 'cheer';
+      if (open) {
+        kicker.textContent = 'Open slot'; name.textContent = 'Your boss here';
+        quote.textContent = 'This row is free. Tell us what stands in your way and we will put a number next to your name.';
+      } else {
+        kicker.textContent = 'Boss beaten'; name.textContent = bossName(r.boss);
+        quote.textContent = '\u201C' + r.quote + '\u201D'; who.textContent = r.who;
+        meta.innerHTML = '<span>' + esc(r.quest) + '</span><span>Cleared in ' + esc(r.time) + '</span>';
+        foe.dataset.sprite = r.boss; foe.dataset.anim = 'hit'; paint(foe, 'hit', 0);
+        ko.style.setProperty('--drop', gap(r.boss) * (+foe.dataset.scale || 2) + 'px');
+        clearTimeout(fallT); ko.classList.remove('down');
+        if (reduce || quiet) ko.classList.add('down');
+        else { void ko.offsetWidth; fallT = setTimeout(function () { ko.classList.add('down'); }, 200); }   /* one last hit, then it tips over */
+      }
+      if (!quiet && !reduce) { card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
+    }
+    rows.forEach(function (b, i) {
+      b.addEventListener('focus', function () { select(i); });
+      b.addEventListener('click', function () { select(i); });
+      if (fine) b.addEventListener('mouseenter', function () { select(i); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
+        e.preventDefault(); rows[(i + d + rows.length) % rows.length].focus();
+      });
+    });
+    select(0, true);
+
+    /* the numbers count up when the board scrolls in */
+    var cells = rows.slice(0, SCORES.length).map(function (b, i) {
+      var m = /^(\D*)(\d+)(.*)$/.exec(SCORES[i].score); return m ? { el: b.querySelector('.sc'), pre: m[1], n: +m[2], post: m[3] } : null;
+    });
+    var counting = !reduce && 'IntersectionObserver' in window;
+    if (counting) cells.forEach(function (c) { if (c) c.el.textContent = c.pre + '0' + c.post; });
+    function arrive(delay) {
+      if (!counting) return; counting = false;
+      cells.forEach(function (c, i) {
+        if (!c) return;
+        setTimeout(function () {
+          var k = 0, N = 12, t = setInterval(function () {
+            k++; c.el.textContent = c.pre + Math.round(c.n * k / N) + c.post;
+            if (k >= N) { clearInterval(t); sfx('coin'); c.el.classList.add('hit'); }
+          }, 45);
+        }, delay + 420 + i * 240);
+      });
+    }
+    return { arrive: arrive };
+  })();
 
   document.querySelectorAll('canvas[data-sprite]').forEach(mount);
   if (!reduce) requestAnimationFrame(tick);
@@ -377,6 +474,7 @@
   /* loading in: scanline reveals, typed labels, silhouettes that become monsters */
   function arrived(e, delay) {
     e.style.setProperty('--d', delay + 'ms'); e.classList.add('in');
+    if (e.id === 'hiscore' && scoreboard) scoreboard.arrive(delay);
     if (e.classList.contains('boss')) {
       var mon = e.querySelector('.mon');
       setTimeout(function () { mon.dataset.variant = 'white'; }, delay + 520);
@@ -423,6 +521,10 @@
       if (e.target.name === 'budget') { sfx('coin'); speak(COINS[e.target.value] || 'Noted.'); }
       if (e.target.name === 'needs') {
         sfx(e.target.checked ? 'select' : 'drop');
+        if (e.target.checked) {   /* "Not sure yet" stands alone: picking it clears the rest, picking anything else clears it */
+          var unsure = e.target.value === 'Not sure yet';
+          form.querySelectorAll('input[name=needs]:checked').forEach(function (o) { if (o !== e.target && (unsure || o.value === 'Not sure yet')) o.checked = false; });
+        }
         var picked = form.querySelectorAll('input[name=needs]:checked').length;
         if (!e.target.checked) speak(picked ? 'Dropped. Lighter backpack.' : 'Empty backpack. Pick at least one.');
         else if (picked >= 4) speak('That is a full campaign. I brought snacks.');
