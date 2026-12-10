@@ -223,13 +223,6 @@
 
     var foe = $('ko-foe'), ko = card.querySelector('.ko'), kicker = $('rp-kicker'), name = $('rp-name'), quote = $('rp-quote'), who = $('rp-who'), meta = $('rp-meta'), cta = $('rp-cta'), more = $('rp-open');
     var champ = card.querySelector('.ko-champ'), youSprite = card.querySelector('.ko-you'), fallT = 0;
-    var gaps = {};
-    function gap(id) {   /* empty columns on the right of the knocked-out frame: tipped over, that is how far it floats above the ground */
-      if (id in gaps) return gaps[id];
-      var c = PX.frameCanvas(id, 'hit', 0), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, x, y;
-      for (x = c.width - 1; x >= 0; x--) for (y = 0; y < c.height; y++) if (d[(y * c.width + x) * 4 + 3]) return (gaps[id] = c.width - 1 - x);
-      return (gaps[id] = 0);
-    }
     function select(i, quiet) {
       if (i === cur) return; cur = i;
       rows.forEach(function (b, k) { b.classList.toggle('on', k === i); });
@@ -245,10 +238,9 @@
         meta.innerHTML = '<span>' + esc(r.quest) + '</span><span>Cleared in ' + esc(r.time) + '</span>';
         more.href = '#case-' + r.slug;
         foe.dataset.sprite = r.boss; foe.dataset.anim = 'hit'; paint(foe, 'hit', 0);
-        ko.style.setProperty('--drop', gap(r.boss) * (+foe.dataset.scale || 2) + 'px');
         clearTimeout(fallT); ko.classList.remove('down');
         if (reduce || quiet) ko.classList.add('down');
-        else { void ko.offsetWidth; fallT = setTimeout(function () { ko.classList.add('down'); }, 200); }   /* one last hit, then it tips over */
+        else { void ko.offsetWidth; fallT = setTimeout(function () { ko.classList.add('down'); }, 200); }   /* one last hit, then it sags */
       }
       if (!quiet && !reduce) { card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
     }

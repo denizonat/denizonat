@@ -74,7 +74,7 @@ P.svg = function () {
   }
   let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" shape-rendering="crispEdges">';
   if (this.dots) s += '<defs><pattern id="d" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="1" height="1" fill="' + this.dots + '"/></pattern></defs>';
-  s += '<rect width="' + W + '" height="' + H + '" fill="' + this.bg + '"/>';
+  if (this.bg) s += '<rect width="' + W + '" height="' + H + '" fill="' + this.bg + '"/>';
   if (this.dots) s += '<rect width="' + W + '" height="' + H + '" fill="url(#d)"/>';
   Object.keys(paths).forEach(c => { s += '<path fill="' + c + '" d="' + paths[c].join('') + '"/>'; });
   return s + '</svg>\n';
@@ -319,6 +319,34 @@ pic('../unplugged', [160, 64], 'p', 'e', p => {
   p.box(140, 34, 8, 8, 'G'); p.r(148, 36, 3, 1, 'k').r(148, 39, 3, 1, 'k');
   p.txt('?', 150, 22, 'r', 'big');
 });
+
+/* ============ the fine print pages (privacy.html, terms.html): they run without JavaScript, so their art is pictures ============ */
+function padlock(p, x, y) { p.r(x + 2, y, 8, 2, 'k').r(x + 2, y, 2, 7, 'k').r(x + 8, y, 2, 7, 'k'); p.box(x, y + 6, 12, 10, 'y'); p.r(x + 5, y + 9, 2, 4, 'k'); }
+/* privacy: Blue Cursor guards your folder, the cookie banner does not get in */
+pic('../privacy', [160, 64], 'p', 'e', p => {
+  p.spr('cloud_b', 10, 5).spr('cloud_a', 58, 2).spr('star_far', 150, 22);
+  ground(p, 46);
+  p.r(15, 21, 12, 4, 'k').r(16, 22, 10, 3, 'l'); p.card(14, 24, 30, 22, 'l', 2, 'B'); p.r(15, 25, 28, 2, 'L');
+  padlock(p, 23, 26);
+  p.spr('cursor', 46, 4, { anim: 'idle' });
+  p.dashV(100, 12, 34, 'b'); p.r(98, 10, 5, 2, 'b');
+  p.spr('cookie_banner', 116, 10, { anim: 'hit', flip: true });
+  p.tag('No cookies', 104, 0, 'k'); p.r(126, 9, 3, 2, 'k');
+  p.txt('!', 110, 20, 'r', 'big');
+  p.spr('sparkle', 6, 30);
+});
+/* terms: YOU and Blue Cursor agree on the rulebook */
+pic('../terms', [160, 64], 'p', 'e', p => {
+  p.spr('sun', 12, 5).spr('cloud_b', 118, 6).spr('bird', 96, 4);
+  ground(p, 46);
+  p.spr('you', 34, 10, { anim: 'sip' });
+  p.card(68, 12, 26, 32, 'w', 2, 'b'); p.r(69, 13, 24, 4, 'b'); p.r(71, 14, 10, 2, 'w');
+  p.lines(71, 20, 20, 3, 'G'); p.spr('check', 75, 29);
+  p.spr('cursor', 98, 4, { anim: 'cheer', flip: true });
+  p.spr('heart', 60, 4).spr('sparkle', 148, 24).spr('sparkle', 22, 26);
+});
+/* the logo as a picture, for pages that draw nothing with canvas */
+pic('../logo', [16, 16], null, null, p => { p.spr('logo', 0, 0); });
 
 fs.mkdirSync(outDir, { recursive: true });
 let total = 0;

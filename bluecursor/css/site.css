@@ -374,7 +374,8 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 .ko { position: relative; height: 150px; margin: 0 -20px 12px; padding: 0 20px 16px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; gap: 26px; background: linear-gradient(var(--paper-2) 0 0) bottom / 100% 16px no-repeat, var(--paper); border-bottom: 3px solid var(--ink); }
 .ko-foe { position: relative; display: block; }
 .ko-foe > canvas:first-child { transition: transform .2s steps(3); }
-.ko.down .ko-foe > canvas:first-child { transform: translateY(var(--drop, 0px)) rotate(90deg); }   /* --drop puts its side on the ground; site.js measures it per boss */
+.ko-foe > canvas:first-child { transform-origin: 50% 100%; }
+.ko.down .ko-foe > canvas:first-child { transform: scale(1.08, .86); }   /* beaten: stays upright, sags a little, sees stars */
 .ko-star { position: absolute; top: -2px; left: 18%; opacity: 0; }
 .ko-star + .ko-star { left: 64%; top: 8px; }
 .ko.down .ko-star { opacity: 1; animation: hop .5s steps(2) infinite; }
@@ -401,6 +402,66 @@ h3 { font-size: clamp(1.75rem, 1.5rem + .7vw, 2.2rem); line-height: .95; }
 }
 
 /* ---------- 404.html ---------- */
+/* ---------- the fine print: privacy.html and terms.html. No JavaScript there, so the logo and the scenes are pictures ---------- */
+.bar.still { position: sticky; top: 0; background: var(--paper); box-shadow: 0 var(--u) 0 0 var(--ink); }
+.bar.still nav a[aria-current] { color: var(--ink); box-shadow: 0 3px 0 0 var(--blue); }
+.brand img { width: 32px; height: 32px; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.fine { overflow-x: visible; }   /* a clipped body would stop the list of sections from sticking */
+.legal { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 36px clamp(32px, 6vw, 96px); max-width: 1200px; margin-inline: auto; padding-block: clamp(32px, 5vw, 64px) var(--section); }
+.legal-head { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 32px; padding-bottom: 28px; box-shadow: 0 3px 0 0 var(--ink); }
+.legal-head h1 { margin-top: 12px; font-size: clamp(3.2rem, 1.8rem + 6vw, 6.5rem); line-height: .84; }
+.legal-head img { width: min(400px, 38vw); height: auto; image-rendering: pixelated; image-rendering: crisp-edges; box-shadow: -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink); }
+.legal-meta { margin: 16px 0 0; font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
+.toc { position: sticky; top: calc(var(--bar-h) + 24px); align-self: start; font-family: var(--label); font-size: 17px; letter-spacing: .03em; text-transform: uppercase; }
+.toc-title { margin: 0 0 8px; color: var(--blue); }
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.toc a { display: flex; gap: 10px; padding: 4px 0; text-decoration: none; color: var(--ink-soft); line-height: 1.15; }
+.toc a::before { counter-increment: toc; content: counter(toc, decimal-leading-zero); color: var(--line); flex: 0 0 18px; }
+.toc a:hover, .toc a:focus-visible { color: var(--ink); } .toc a:hover::before, .toc a:focus-visible::before { color: var(--blue); }
+.legal-body { min-width: 0; max-width: 72ch; counter-reset: sec; overflow-wrap: break-word; }
+.legal-body section { padding-top: 44px; scroll-margin-top: calc(var(--bar-h) + 4px); }
+.legal-body section > h2 { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); line-height: .92; }
+.legal-body section > h2::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); flex: 0 0 auto; font-family: var(--label); font-size: .56em; color: var(--blue); }
+.legal-body h3 { margin: 26px 0 8px; font-family: var(--label); font-size: 20px; letter-spacing: .03em; text-transform: uppercase; }
+.legal-body p, .legal-body ul { margin: 0 0 14px; }
+.legal-body ul { padding-left: 22px; list-style: square; } .legal-body li { margin-bottom: 7px; padding-left: 4px; } .legal-body li::marker { color: var(--blue); }
+.legal-body a:not(.btn) { color: var(--blue-d); text-decoration-thickness: 2px; text-underline-offset: 3px; } .legal-body a:not(.btn):hover { color: var(--blue); }
+.legal-body b { font-weight: 500; color: var(--ink); }
+.legal-body code { font-family: var(--mono); font-size: .9em; background: var(--paper-2); padding: 1px 5px; }
+.legal-body address { font-style: normal; background: #fff; padding: 16px 20px; width: fit-content; max-width: 100%; margin: 3px; box-shadow: -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink); }
+.tldr { margin: 3px 9px 0 3px; padding: 20px 24px 8px; background: #fff; box-shadow: -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), 9px 9px 0 0 var(--blue); }
+.tldr h2 { margin-bottom: 12px; font-family: var(--label); font-size: 22px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; color: var(--blue); }
+.tldr p:last-child { font-size: 14.5px; color: var(--ink-soft); }
+/* the parts a reader must not miss: set apart in a box and in heavier type */
+.loud { margin: 3px 3px 17px; padding: 16px 20px 4px; background: var(--paper-2); font-weight: 500; box-shadow: -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink); }
+.ptable-wrap { margin: 3px 3px 20px; background: #fff; box-shadow: -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink); }
+.ptable { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.ptable th, .ptable td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 2px solid var(--paper-2); }
+.ptable tbody tr:last-child > * { border-bottom: 0; }
+.ptable thead th { font-family: var(--label); font-size: 16px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--ink); border-bottom: 0; }
+.ptable tbody th { width: 24%; font-weight: 500; } .ptable td:last-child { width: 24%; color: var(--ink-soft); }
+.legal-body .legal-end { display: flex; flex-wrap: wrap; gap: 16px 20px; margin: 52px 3px 0; padding-top: 30px; box-shadow: 0 -3px 0 0 var(--paper-2); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.foot-links a { padding: 6px 0; color: var(--ink-soft); text-underline-offset: 3px; } .foot-links a:hover, .foot-links a[aria-current] { color: var(--ink); }
+.ng-msg { display: grid; gap: 4px; min-width: 0; }
+.ng-legal { margin: 0; font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); } .ng-legal a { text-underline-offset: 2px; }
+@media (max-width: 900px) {
+  .bar.still nav a:not(.nav-cta) { display: inline; }   /* these pages have only two links: keep them */
+  .legal { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .toc { position: static; padding: 16px 18px; margin: 3px; background: #fff; box-shadow: -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink); }
+  .toc ol { columns: 2; column-gap: 24px; } .toc li { break-inside: avoid; }
+  .legal-body section { padding-top: 36px; }
+}
+@media (max-width: 700px) {
+  .legal-head { grid-template-columns: minmax(0, 1fr); } .legal-head img { width: calc(100% - 6px); margin: 3px; order: -1; }
+  .bar.still .brand span { display: none; }
+  .ptable thead { display: none; } .ptable, .ptable tbody, .ptable tr, .ptable th, .ptable td { display: block; width: auto !important; }
+  .ptable tr { padding: 12px 14px; border-bottom: 3px solid var(--ink); } .ptable tbody tr:last-child { border-bottom: 0; }
+  .ptable th, .ptable td { padding: 0 0 8px; border: 0; } .ptable tbody th { font-family: var(--label); font-size: 18px; font-weight: 400; letter-spacing: .03em; text-transform: uppercase; color: var(--blue); }
+  .ptable td::before { content: attr(data-th); display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+}
+@media (max-width: 420px) { .toc ol { columns: 1; } }
+
 .lost { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 18px; text-align: center; padding-block: 48px; }
 .lost img { width: min(560px, 100%); height: auto; }
 .lost h1 { font-size: clamp(2.8rem, 1.6rem + 5vw, 5.5rem); line-height: .86; max-width: 14ch; }

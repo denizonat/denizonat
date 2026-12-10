@@ -8,6 +8,7 @@ Open `index.html` in a browser. There is no build step for the page itself.
 ## Files
 
 - `index.html`, `css/site.css`: the page and its styles. `css/fonts.css` and `fonts/` hold the fonts; `css/nojs.css` is the fallback when JavaScript is off.
+- `privacy.html`, `terms.html`: the Privacy Policy and the Terms of Use. Plain pages with no JavaScript; the footer and the project form link to them.
 - `404.html`, `robots.txt`, `sitemap.xml`, `_headers`: the not-found page, search engine files and the security headers for the host.
 - `js/scene.js`: the walking scene (canvas). Enemy names, quips and lines are at the top of the file.
 - `js/site.js`: boss cards and monster files, the high score table, pixel icons, the "throw a problem" form, mouse cursors, easter egg.
@@ -30,7 +31,7 @@ They are set once as `--display`, `--label`, `--body` and `--mono` at the top of
 - Case files: each high score row opens a case study page. The pages are the `<article class="case" data-case="...">` blocks at the end of `index.html`; a row finds its page through `slug` in `SCORES`. The stories and numbers are sample data too. To add a case, copy an article, give it a new `data-case` and add a row with that `slug`.
 - Case pictures: swap any `<img src>` in a case for a real screenshot or photo (jpg, png, webp or svg). Wide frames are 16:9, the before/after pair is 4:3; other shapes are cropped to fit. `node tools/shots.js` redraws the sample pictures.
 - Email: the contact address is in `index.html` and in `js/site.js` (`EMAIL`). Change it in both.
-- Single file for sharing: `node tools/single.js dist.html` (pictures are inlined too).
+- Single file for sharing: `node tools/single.js dist.html` (pictures are inlined too). Add `--page privacy.html` or `--page terms.html` for the fine print pages.
 
 ## Interactions
 
@@ -57,6 +58,21 @@ They are set once as `--display`, `--label`, `--body` and `--mono` at the top of
 - Text typed by a visitor is always inserted as text, never as HTML.
 - Nothing in this repository is secret. The Formspree address is public by design; restrict it to the site's domain in the Formspree settings.
 - `node tools/single.js` drops the policy and uses Google Fonts, because a single shared file cannot carry either.
+
+## The fine print
+
+`privacy.html` and `terms.html` are written for the site as it is today: no cookies, no analytics, no third party scripts, one form that goes to Formspree, one browser setting (`bc-sound`). They are a careful draft, not legal advice. Have a lawyer read them before relying on them.
+
+Keep them true. Update the text and both dates at the top of the page when any of this changes:
+
+- you add analytics, a cookie, an embed, a chat widget, a newsletter or any other third party code (the policy says there is none);
+- you change the form fields, the form service or the email provider;
+- you pick a host (the policy says "our web hosting provider"; name it if you like);
+- the company name or address changes. The pages say "Blue Cursor, Wyoming, United States"; put the registered name and a mailing address there once you have them.
+
+The policy also makes promises someone has to keep: answer privacy requests within 30 days, and delete enquiries that did not become a project 24 months after the last contact, from the inbox and from Formspree.
+
+The scenes at the top (`img/privacy.svg`, `img/terms.svg`) and `img/logo.svg` are drawn by `tools/shots.js`.
 
 ## Going live
 

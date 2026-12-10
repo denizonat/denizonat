@@ -524,7 +524,10 @@
       <!-- a trap for bots: people never see or reach this field -->
       <input class="sr-only" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
     <footer class="ng-foot">
-      <p class="ng-status" id="ng-status" role="status"></p>
+      <div class="ng-msg">
+        <p class="ng-status" id="ng-status" role="status"></p>
+        <p class="ng-legal">We use this only to reply to you. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms</a>.</p>
+      </div>
       <button class="btn btn-blue" type="submit">Press start</button>
     </footer>
   </form>
@@ -553,6 +556,7 @@
 <footer class="foot wrap">
   <a class="brand" href="#top"><canvas class="px" data-sprite="logo" data-scale="2" aria-hidden="true"></canvas><span>Blue Cursor</span></a>
   <p>Problems fixed on this visit: <b id="foot-score">0</b>. Your effort: <b>0</b>.</p>
+  <nav class="foot-links" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
   <p>© 2026 Blue Cursor · Wyoming, USA</p>
 </footer>
 
